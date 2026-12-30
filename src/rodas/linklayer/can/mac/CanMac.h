@@ -124,6 +124,7 @@ class INET_API CanMac : public MacProtocolBase, public IMacProtocol, public queu
     static simsignal_t canArbitrationLostSignal;                       ///< Emitted (1) when an arbitration bid loses to a higher-priority frame.
     static simsignal_t canArbitrationAttemptSignal;                    ///< Emitted (1) on each arbitration bid submitted.
     static simsignal_t canArbitrationWonSignal;                        ///< Emitted (1) when an arbitration bid wins the bus.
+    simtime_t timestamp() const;
     static simsignal_t canTxDelaySignal;                               ///< Time from currentFrameStartTime to successful transmission confirmation.
     static simsignal_t canRetransmissionsSignal;                       ///< Emitted (1) on each retry attempt after an initial failure.
     static simsignal_t canTransmissionConfirmedSignal;                 ///< Tree ID after acknowledgement or internal loopback.

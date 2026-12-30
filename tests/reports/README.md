@@ -2,6 +2,8 @@
 
 Use [test status and quality](../STATUS.md) to see what the current suite checks. Use these reports to find the test inputs, observations and limits behind an earlier result.
 
+The [end-station and receiver review](black-box/28/README.md) assesses each TSN endpoint separately and follows three competing queues, beacon loss, clock failover, CAN aborts, PC5 admission, network shutdown and station credentials through to observable results.
+
 The [vehicle network and facilities review](black-box/27/README.md) traces 64 stream paths, clock selection, CAN service metadata, ISO-TP deadlines, PC5 capacity, AUTOSAR restart and independently generated messages to recorded inputs and results.
 
 The [receiver and timing review](black-box/26/README.md) explains where Linux ISO-TP and 5G-LENA differ from RODAS, then traces station authorization, network management and wired timing to focused execution records.

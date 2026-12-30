@@ -8,6 +8,7 @@ simple PlcaStatus extends SimpleModule
 {
     parameters:
         string controlModule;
+        bool watchReceivedBeacons = default(false); // For non-coordinators, expire from the last received BEACON
         bool enabled = default(true); // Monitor enable, independent of the INET PHY.
         double holdTime @unit(s) = default(13009us); // 130090 bit times at 10 Mb/s
         @class(::inet::PlcaStatus);

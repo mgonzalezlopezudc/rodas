@@ -1,0 +1,59 @@
+table,item,feature,annex_status,ieee_8021dg_2025_reference,client_talker,server_listener,claims,evidence_and_limit
+A-1,C-VLAN,Customer VLAN tags,M,5.4.1(a),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,B-SR-A,Bridge SR-A,M,5.4.1(b),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,B-SR-B,Bridge SR-B,M,5.4.1(c),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,B-SR-C,Bridge SR-C,M,5.4.1(d),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,PCS-1,Learning process,M,5.4.1(e),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,PCS-2,Bridge maximum SDU size,M,5.4.1(f),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,PCS-3,Bridge ingress filtering,M,5.4.1(g),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,PCS-4,Bridge egress filtering,M,5.4.1(h),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,PCS-5,Bridge frame filtering,M,5.4.1(i),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,PCS-6,Filtering database capacity of at least 1024 entries,M,5.4.1(j),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,PCS-7,Static internal priority value configuration,M,5.4.1(k),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,PCS-8,Default-open bridge stream gates,M,5.4.1(l),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,B-TimeSync,Bridge time synchronization and solution details,SR-D-TimeSync:M,5.4.2(a),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,B-SR-D,Bridge SR-D,O,5.4.2(b),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,B-SR-E,Bridge SR-E,O,5.4.2(c),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-1,B-MACsec,Bridge MAC Security,O,5.4.2(d),Excluded,Excluded,,Separate bridge supplier role. The switch is fixture infrastructure.
+A-2,E-SR-B,End-station SR-B,M,5.5.1(a),No (X1),Partial,tsn27-ingress identity-27-001 identity-27-002,Client per-stream SDU filtering and metering are disabled. Listener shows size filtering and selected meter behavior. Acceptable frame types and complete metering remain open.
+A-2,PCS-9,Out-facing ingress stream identification,M,5.5.1(b),No (X1),Partial,identity-27-001,Client configures outgoing identification only. Listener matches UDP destination ports 1000–1063 and distinguished lengths reach indexed gates and sinks. The IEEE 802.1CB-2017 §9.1.1.5 placement and identification semantics require independent evidence.
+A-2,PCS-10,At least 64 stream identification functions and supported count,M,5.5.1(c),No (X1),Partial,tsn27-ingress identity-27-001,Listener has exactly 64 exercised ingress decoder entries and filter paths. This is the observed configured count. The count of qualifying functions depends on PCS-9 and the maximum supported count was not measured.
+A-2,PCS-11,Stream filter assignment,M,5.5.1(d),No (X1),Partial,identity-27-001,Listener maps distinct labels to 64 per-stream filters. The test leaves priority-qualified assignment and the matching and default cases of IEEE 802.1DC-2024 §7.2.1.2 open.
+A-2,PCS-12,Maximum SDU size filtering,M,5.5.1(e),No (X1),Partial,tsn27-ingress,"Listener admits 128 octets and rejects 129 octets on stream 63. Port-wide behavior, the supported size envelope and complete IEEE 802.1DC-2024 §7.2.1.2 behavior remain open."
+A-2,PCS-13,ATS talker behavior on one traffic class,M,5.5.2(a),Partial,No (X2),tsn27-egress eth28-shaping,Client class 0 admits nine arrivals spaced 50 µs apart to an eligibility queue and emits nine packets spaced at least 654 µs apart. The selected case leaves the full IEEE 802.1Q-2022 §47.1 behavior open.
+A-2,PCS-14,Credit-based shaping on the two highest traffic classes,M,5.5.2(b),Partial,No (X2),tsn27-egress eth28-shaping,Client classes 6 and 7 each use a 10 Mbit/s idle slope and show the selected burst delay. Both credits are checked at the first handoff. The full IEEE 802.1Q-2022 §34.6.1.1 procedure remains open.
+A-2,PCS-15,Frame queuing,M,5.5.2(c),Partial,Unverified,tsn27-egress identity-27-001,Ordered client queue inputs distinguish mapped paths. The assertions leave the frame-order and queuing rules referenced by IEEE 802.1DC-2024 §7.2.2 open. Server queue behavior was not exercised.
+A-2,PCS-16,Eight traffic classes,M,5.5.2(d),Yes,No (X2),tsn27-egress identity-27-001,Client has eight configured classes and the assertions distinguish traffic into all eight respective queues. Server has a single default egress queue in these configurations.
+A-2,PCS-17,Transmission selection,M,5.5.2(e),Partial,Unverified,tsn27-egress eth28-shaping,"Classes 7, 6 and 0 depart in priority order at first contention with two destination assignments. Later selection and complete IEEE 802.1DC-2024 §7.2.4 behavior remain open."
+A-2,E-TimeSync,End-station time synchronization and solution details,SR-D-TimeSync:M,5.5.3(a),N/A,N/A,,SR-D is not selected and neither station activates time synchronization in TSN27. No synchronization solution is declared.
+A-2,E-SR-D,End-station SR-D,O,5.5.3(b),No,No,,Optional profile not selected. ATS eligibility is distinct from a scheduled traffic option.
+A-2,E-SR-E,End-station SR-E,O,5.5.3(c),No,No,,Optional profile not selected. Frame preemption is disabled in this fixture.
+A-2,PCS-18,MAC Security,O,5.5.3(d),No,No,,MACsec processing is not configured in the declared endpoints.
+A-2,PCS-19,Ingress stream gating,O,5.5.3(e),No,No,,Neither endpoint configures time-dependent ingress gating. The listener's StreamAdmission gateFilter slots check SDU size in TSN27.
+A-2,PCS-20,Ingress flow metering option,O,5.5.3(f),No,Partial,identity-27-002,Server meter admits the three-frame burst at 25 Mbit/s and drops the middle frame downstream at 10 Mbit/s. This overlaps mandatory PCS-37 under SR-B. No separate optional declaration can waive PCS-37.
+A-3,PCS-21,Port-based VLAN classification,B-SR-A:M,5.6(a),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-3,PCS-22,Priority Code Point decoding,B-SR-A:M,5.6(b),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-3,PCS-23,Priority regeneration,B-SR-A:M,5.6(c),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-3,PCS-24,Ingress stream identification,B-SR-A:M,5.6(d),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-3,PCS-25,Bridge stream identification capacity and port count,B-SR-A:M,5.6(e),N/A,N/A,,"Bridge SR-A predicate does not apply. Quotas are 128 for fewer than five ports, 192 for five to nine ports and 256 for more than nine ports. No bridge counts are supplied."
+A-3,PCS-26,Active topology enforcement,B-SR-A:M,5.6(f),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-3,PCS-27,Port ingress filtering,B-SR-A:M,5.6(g),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-3,PCS-28,Port egress filtering,B-SR-A:M,5.6(h),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-3,PCS-29,Bridge frame queuing,B-SR-A:M,5.6(i),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-3,PCS-30,Eight bridge traffic classes,B-SR-A:M,5.6(j),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-3,PCS-31,Bridge port transmission selection,B-SR-A:M,5.6(k),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-3,PCS-32,Bridge ATS selection on one class,B-SR-A:M,5.6(l),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-3,PCS-33,Bridge CBS on the two highest classes,B-SR-A:M,5.6(m),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-3,PCS-34,Ingress and egress VLAN ID translation,B-SR-A:M,5.6(n),N/A,N/A,,Bridge SR-A predicate does not apply.
+A-4,PCS-35,Acceptable frame types filter,B-SR-B:M / E-SR-B:M,5.7(a),N/A (X1),Unverified,,"E-SR-B is No for client. Server receives the fixture's traffic, but the check does not vary acceptable frame type policy and tagged, priority-tagged or untagged traffic."
+A-4,PCS-36,SR-B maximum SDU size filtering,B-SR-B:M / E-SR-B:M,5.7(b),N/A (X1),Partial,tsn27-ingress,E-SR-B is No for client. Server evidence is the same 128/129-octet crossing as PCS-12. Supported limits and other configurations remain open.
+A-4,PCS-37,SR-B flow metering,B-SR-B:M / E-SR-B:M,5.7(c),N/A (X1),Partial,identity-27-002,E-SR-B is No for client. Server shows refill at two rates with a 128-octet burst allowance on one stream. Full IEEE 802.1Q-2022 §8.6.5.5 behavior remains open.
+A-5,SR-C-SP,Bridge strict-priority algorithm,B-SR-C:M,5.8(a),N/A,N/A,,Bridge SR-C predicate does not apply. End-station obligations are in Table A-2.
+A-5,SR-C-CBS,Bridge credit-based shaper,B-SR-C:M,5.8(b),N/A,N/A,,Bridge SR-C predicate does not apply. End-station obligations are in Table A-2.
+A-5,SR-C-ATS,Bridge asynchronous traffic shaper,B-SR-C:M,5.8(c),N/A,N/A,,Bridge SR-C predicate does not apply. End-station obligations are in Table A-2.
+A-6,SR-D-TimeSync,Activated port time synchronization,B-SR-D:M / E-SR-D:M,5.9(a),N/A,N/A,,E-SR-D is No. No synchronization is activated.
+A-6,PCS-38,Enhancements for scheduled traffic,B-SR-D:O / E-SR-D:M,5.9(b),N/A,N/A,,E-SR-D is No. No end-station scheduled transmission capability is declared.
+A-6,PCS-39,Ingress stream gates under SR-D,B-SR-D:O / E-SR-D:M,5.9(c),N/A,N/A,,E-SR-D is No. No time-dependent ingress gate is configured.
+A-6,PCS-40,Positive maximum stream gate control list length,B-SR-D:O / E-SR-D:M,5.9(d),N/A,N/A,,E-SR-D is No. No supported gate control list length is declared.
+A-7,SR-D-pMAC,Preemptable MAC,B-SR-E:M / E-SR-E:M,5.10(a),N/A,N/A,,E-SR-E is No. Frame preemption is disabled in these configurations.
+A-7,SR-D-eMAC,Express MAC,B-SR-E:M / E-SR-E:M,5.10(b),N/A,N/A,,E-SR-E is No. Frame preemption is disabled in these configurations.

@@ -41,6 +41,11 @@ simple CanMac extends MacProtocolBase like ICanMac
 {
     parameters:
         @class(CanMac);
+        string timestampClockModule = default(""); // Optional INET clock for successful TX and accepted RX
+        @signal[canTxTimestamp](type=simtime_t);
+        @signal[canRxTimestamp](type=simtime_t);
+        @statistic[canTxTimestamp](record=vector?; unit=s; interpolationmode=none);
+        @statistic[canRxTimestamp](record=vector?; unit=s; interpolationmode=none);
         @display("i=rodas/can_mac");
         double bitrate @unit(bps) = default(500kbps); // nominal CAN arbitration bit rate advertised on NetworkInterface
         string acceptanceFilter = default(""); // comma-separated "id/mask" (or "id/mask@vcid/mask:af/mask" for XL); empty accepts all frames

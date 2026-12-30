@@ -6,13 +6,35 @@
 #include <vector>
 #include "inet/linklayer/ieee8021as/Gptp.h"
 #include "inet/linklayer/common/InterfaceTag_m.h"
+#include "inet/linklayer/common/MacAddressTag_m.h"
 #include "inet/networklayer/common/NetworkInterface.h"
 
 namespace rodas {
 using namespace inet;
 
-// Experimental end-station adapter: it does not transmit or decode Announce.
-class SelectedGptp : public Gptp
+// INET's timestamp receiver only handles Sync and Pdelay messages. Announce
+// frames need no timestamps, but still generate physical-layer notifications.
+class AnnounceAwareGptp : public Gptp
+{
+  protected:
+    virtual void receiveSignal(cComponent *source, simsignal_t signal, cObject *object, cObject *details) override {
+        if (signal == receptionEndedSignal || signal == transmissionEndedSignal) {
+            auto frame = dynamic_cast<cPacket *>(object);
+            auto packet = frame ? dynamic_cast<Packet *>(frame->getEncapsulatedPacket()) : nullptr;
+            auto message = packet ? extractGptpMessage(packet) : nullptr;
+            if (message && message->getMessageType() == GPTPTYPE_ANNOUNCE) {
+                int port = getContainingNicModule(check_and_cast<cModule *>(source))->getInterfaceId();
+                if (signal == receptionEndedSignal) receptionStartTimestamps.erase(port);
+                else transmissionStartTimestamps.erase(port);
+                return;
+            }
+        }
+        Gptp::receiveSignal(source, signal, object, details);
+    }
+};
+
+// Bounded two-port end-station selection experiment.
+class SelectedGptp : public AnnounceAwareGptp
 {
     struct Candidate {
         int interfaceId = -1;
@@ -25,9 +47,12 @@ class SelectedGptp : public Gptp
     std::vector<Injection> injections;
     size_t next = 0;
     cMessage *timer = nullptr;
+    bool wireAnnounce = false;
+    simtime_t announceLifetime;
     int selected = -1;
     simsignal_t selectedSignal = registerSignal("selectedPort");
     simsignal_t syncSignal = registerSignal("observedFollowUpPort");
+    simsignal_t announceSignal = registerSignal("receivedAnnouncePort");
 
     void subscribePort(int id, bool subscribe) {
         auto nic = interfaceTable->getInterfaceById(id);
@@ -69,7 +94,10 @@ class SelectedGptp : public Gptp
     virtual void initialize(int stage) override {
         Gptp::initialize(stage);
         if (stage == INITSTAGE_LOCAL) {
-            timer = new cMessage("injectedAnnounce");
+            timer = new cMessage("announceExpiry");
+            wireAnnounce = par("wireAnnounce");
+            announceLifetime = par("announceLifetime");
+            if (wireAnnounce && announceLifetime <= SIMTIME_ZERO) throw cRuntimeError("announceLifetime must be positive");
             std::stringstream rows(par("injections").stdstringValue()); std::string row;
             while (std::getline(rows, row, ';')) {
                 std::replace(row.begin(), row.end(), ',', ' ');
@@ -91,6 +119,11 @@ class SelectedGptp : public Gptp
             if (std::getline(in, name, ',') || candidates[0].interfaceId == candidates[1].interfaceId || slavePortId != candidates[0].interfaceId)
                 throw cRuntimeError("invalid candidate ports or initial slavePort");
             subscribePort(slavePortId, false); slavePortId = -1;
+            // Passive candidates must receive multicast Announce frames too.
+            if (wireAnnounce) for (auto& c : candidates) {
+                auto nic = interfaceTable->getInterfaceById(c.interfaceId);
+                if (!nic->matchesMulticastMacAddress(GPTP_MULTICAST_ADDRESS)) nic->addMulticastMacAddress(GPTP_MULTICAST_ADDRESS);
+            }
             emit(selectedSignal, 0L); reschedule();
         }
     }
@@ -105,6 +138,27 @@ class SelectedGptp : public Gptp
         // This profile deliberately disables peer delay; no request can straddle a switch.
         else if (msg == pdelayTimer) scheduleClockEventAfter(pdelayInterval, pdelayTimer);
         else {
+            if (wireAnnounce && msg != syncTimer) {
+                auto packet = check_and_cast<Packet *>(msg);
+                auto base = packet->peekAtFront<GptpBase>();
+                if (base->getMessageType() == GPTPTYPE_ANNOUNCE) {
+                    auto announce = packet->peekAtFront<GptpAnnounce>();
+                    int port = packet->getTag<InterfaceInd>()->getInterfaceId();
+                    if (announce->getDomainNumber() == domainNumber && announce->getVersionPTP() == 2) {
+                        for (auto& c : candidates) if (c.interfaceId == port) {
+                            auto quality = announce->getGrandmasterClockQuality();
+                            auto source = announce->getSourcePortIdentity();
+                            c.vector = {announce->getGrandmasterPriority1(), quality >> 24, (quality >> 16) & 255,
+                                        quality & 65535, announce->getGrandmasterPriority2(), announce->getGrandmasterIdentity(),
+                                        announce->getStepsRemoved(), source.clockIdentity, source.portNumber};
+                            c.valid = true; c.expires = simTime() + announceLifetime;
+                            emit(announceSignal, (long)(&c - candidates.data() + 1));
+                            choose(); reschedule(); break;
+                        }
+                    }
+                    delete packet; return;
+                }
+            }
             if (msg != pdelayTimer && msg != syncTimer) {
                 auto packet = check_and_cast<Packet *>(msg);
                 if (packet->getTag<InterfaceInd>()->getInterfaceId() == slavePortId &&
@@ -118,4 +172,45 @@ class SelectedGptp : public Gptp
     virtual ~SelectedGptp() { cancelAndDelete(timer); }
 };
 Define_Module(SelectedGptp);
+
+// Traffic source for the bounded experiment; Sync remains INET's normal path.
+class AnnouncingGptp : public AnnounceAwareGptp
+{
+    cMessage *announceTimer = nullptr;
+    simtime_t announceInterval;
+  protected:
+    virtual void initialize(int stage) override {
+        Gptp::initialize(stage);
+        if (stage == INITSTAGE_LOCAL) announceTimer = new cMessage("announceTimer");
+        if (stage == INITSTAGE_LINK_LAYER) {
+            if (gptpNodeType != MASTER_NODE || masterPortIds.size() != 1) throw cRuntimeError("one master port required");
+            announceInterval = par("announceInterval").doubleValue();
+            if (announceInterval <= SIMTIME_ZERO)
+                throw cRuntimeError("announceInterval must be at least one simulation tick");
+            const auto priority = par("announcePriority1").intValue();
+            if (priority < 0 || priority > 255)
+                throw cRuntimeError("announcePriority1 must be in [0,255]");
+            scheduleAt(simTime() + par("announceStart").doubleValue(), announceTimer);
+        }
+    }
+    virtual void handleMessage(cMessage *msg) override {
+        if (msg != announceTimer) { Gptp::handleMessage(msg); return; }
+        auto a = makeShared<GptpAnnounce>();
+        a->setDomainNumber(domainNumber);
+        a->setGrandmasterPriority1(par("announcePriority1").intValue());
+        a->setGrandmasterClockQuality((248u << 24) | (254u << 16) | 65535u);
+        a->setGrandmasterPriority2(128);
+        a->setGrandmasterIdentity(par("announceIdentity").intValue());
+        PortIdentity source; source.clockIdentity = par("announceIdentity").intValue(); source.portNumber = 1;
+        a->setSourcePortIdentity(source);
+        auto packet = new Packet("GptpAnnounce");
+        packet->addTag<MacAddressReq>()->setDestAddress(GPTP_MULTICAST_ADDRESS);
+        packet->insertAtFront(a);
+        sendPacketToNic(packet, *masterPortIds.begin());
+        scheduleAt(simTime() + announceInterval, announceTimer);
+    }
+  public:
+    virtual ~AnnouncingGptp() { cancelAndDelete(announceTimer); }
+};
+Define_Module(AnnouncingGptp);
 }

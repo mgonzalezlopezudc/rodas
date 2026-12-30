@@ -32,6 +32,10 @@ simple J1939TransportApp like IApp
         string payloadHex = default(""); // optional application bytes as hexadecimal; empty preserves the generated sequence
         string alternatePayloadHex = default(""); // alternate equal-sized payload for repeated transfers
         double repeatInterval @unit(s) = default(0s); // opt in to subsequent transfers after successful completion
+        bool connectionAbort = default(false); // Send and process directed TP.CM aborts
+        int receiveLimit @unit(B) = default(1785B); // Admission limit for a new directed session
+        @signal[peerAbort](type=long);
+        @statistic[peerAbort](record=vector);
         int blockSize = default(255); // maximum number of packets per grant
         double startTime @unit(s) = default(1ms);
         double broadcastGap @unit(s) = default(50ms); // after MAC confirmation

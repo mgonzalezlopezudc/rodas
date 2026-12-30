@@ -130,13 +130,12 @@ def verify_tp(corpus, span, obligations):
 STATUSES = ("verified", "partial", "untested", "missing", "optional", "unresolved")
 
 
-def dependency_changes(out, archive, inet_tree):
+def dependency_changes(archive, inet_tree, checks):
     """Compare the recorded scenario inputs without treating file dates as evidence."""
     if inet_tree is not None and not re.fullmatch("[0-9a-f]{40}", inet_tree):
         raise ValueError("Expected the full INET tree ID")
     changed = {}
     seen = set()
-    checks = []
     for row in records(archive / "dependencies.csv"):
         name, path = row["group"], row["path"]
         if (name, path) in seen:
@@ -155,8 +154,7 @@ def dependency_changes(out, archive, inet_tree):
         state = "not checked" if current is None else "match" if current == row["digest"] else "changed"
         if state == "changed":
             changed[name].append(path)
-        checks.append((name, path, row["digest"], current, state))
-    write(out / "dependencies.csv", ["group", "path", "recorded", "current", "state"], checks)
+        checks.append((archive.name, name, path, row["digest"], current, state))
     return changed
 
 
@@ -180,16 +178,19 @@ def execution_history(claims, native, mode, out, inet_tree):
         add("review 23", "release", r["fixture"], r["sha256"], r["extended_release_exit"])
     for r in records(archive / "26/executions.csv"):
         add("review 26", r["mode"], r["fixture"], r["sha256"], r["exit"])
-    changes = dependency_changes(out, archive / "27", inet_tree)
-    for r in records(archive / "27/executions.csv"):
-        groups = r["groups"].split()
-        if not groups or any(name not in changes for name in groups):
-            raise ValueError(f"Unknown input group for {r['fixture']}")
-        drift = sorted({path for name in groups for path in changes[name]})
-        state = "changed inputs " + ", ".join(drift) if drift else "recorded files match"
-        if "inet" in groups and inet_tree is None:
-            state += " (INET unchecked)"
-        add("review 27", r["mode"], r["fixture"], r["sha256"], r["exit"], state)
+    checks = []
+    for review in ("27", "28"):
+        changes = dependency_changes(archive / review, inet_tree, checks)
+        for r in records(archive / review / "executions.csv"):
+            groups = r["groups"].split()
+            if not groups or any(name not in changes for name in groups):
+                raise ValueError(f"Unknown input group for {r['fixture']}")
+            drift = sorted({path for name in groups for path in changes[name]})
+            state = "changed inputs " + ", ".join(drift) if drift else "recorded files match"
+            if "inet" in groups and inet_tree is None:
+                state += " (INET unchecked)"
+            add(f"review {review}", r["mode"], r["fixture"], r["sha256"], r["exit"], state)
+    write(out / "dependencies.csv", ["review", "group", "path", "recorded", "current", "state"], checks)
     if native:
         seen = set()
         for line in native.read_text(encoding="utf-8").splitlines():

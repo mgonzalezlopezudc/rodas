@@ -21,8 +21,8 @@ class BrakeSecurity
     uint32_t checkpoint = 0;
     uint32_t reservedThrough = 0;
     uint32_t reservationSize = 0;
-    std::string reservationFile;
-    void saveReservation(uint32_t value);
+    std::string reservationFile, verifiedFile;
+    void saveCounter(const std::string& path, uint32_t value);
     omnetpp::simtime_t updateAt = -1;
     Bytes calculate(const Bytes& data, uint32_t counter) const;
     void applyTrustedUpdate();

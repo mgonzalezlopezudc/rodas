@@ -1,11 +1,12 @@
 # RODAS test status and quality
 
-**[Review 27](reports/black-box/27/README.md) adds 12 independently reviewed files and 28 claims on wired timing, PC5, AUTOSAR communication and facilities messages.** The [standards assessment](reports/conformance/README.md) distinguishes the seven unresolved test claims from open requirements across protocol roles. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
+**[Review 28](reports/black-box/28/README.md) adds seven independently reviewed files and 18 regression claims.** The [standards assessment](reports/conformance/README.md) distinguishes the seven unresolved test claims from open requirements across protocol roles. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
 
 ## Execution evidence
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [End-station and receiver evidence, 30 December 2026](reports/black-box/28/README.md) | All 223 native fixtures passed in both release and debug, along with 17 release checkers and a debug repeat of the PC5 checker. | Competing queues, beacon loss, packet-driven master selection, directed aborts, clocks, PC5 admission, restart and independent facilities messages. |
 | [Vehicle network and facilities evidence, 30 December 2026](reports/black-box/27/README.md) | All 222 native release fixtures, 14 release checkers and three debug fixtures passed. | Classical data lengths, transport deadlines, PLCA status, TSN paths, clock selection, sidelink capacity, restart and independent encodings. |
 | [Receiver behavior and standards evidence, 30 December 2026](reports/black-box/26/README.md) | 41 release and 14 debug fixtures passed on extended INET. | ISO-TP interruptions, PC5 feedback comparisons, IVIM station filtering, AUTOSAR profiles, CAN XL, FlexRay and TSN boundaries. |
 | [Signal bits, PC5 and vehicle profiles, 29 December 2026](reports/black-box/25/README.md) | Four independently reviewed files passed in extended debug and release. | Serial CRC order, late resource checks, feedback timing, IVIM bytes and speed requests, selective network wake-up and brake authentication. |
@@ -66,16 +67,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**98 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
+**105 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 34 | 332 |
-| Regression | 176 | 881 |
+| Regression | 183 | 899 |
 | Mixed | 87 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **304** | **1220** |
+| **Total** | **311** | **1238** |
 
 ## Open claims
 
@@ -129,9 +130,9 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [`examples/automotive`](#examplesautomotive) | 3 | 0 | 3 | 0 | 0 | 0 |
 | [`examples/automotive/acf`](#examplesautomotiveacf) | 1 | 0 | 1 | 0 | 0 | 0 |
-| [`examples/automotive/authentication`](#examplesautomotiveauthentication) | 4 | 0 | 4 | 0 | 0 | 0 |
+| [`examples/automotive/authentication`](#examplesautomotiveauthentication) | 5 | 0 | 5 | 0 | 0 | 0 |
 | [`examples/automotive/awareness`](#examplesautomotiveawareness) | 1 | 0 | 1 | 0 | 0 | 0 |
-| [`examples/automotive/backbone`](#examplesautomotivebackbone) | 2 | 0 | 2 | 0 | 0 | 0 |
+| [`examples/automotive/backbone`](#examplesautomotivebackbone) | 3 | 0 | 3 | 0 | 0 | 0 |
 | [`examples/automotive/connected`](#examplesautomotiveconnected) | 2 | 0 | 1 | 1 | 0 | 0 |
 | [`examples/automotive/ecu`](#examplesautomotiveecu) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/edge`](#examplesautomotiveedge) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -140,7 +141,8 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`examples/automotive/gateway`](#examplesautomotivegateway) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [`examples/automotive/import`](#examplesautomotiveimport) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/intersection`](#examplesautomotiveintersection) | 1 | 0 | 1 | 0 | 0 | 0 |
-| [`examples/automotive/ivim`](#examplesautomotiveivim) | 2 | 0 | 2 | 0 | 0 | 0 |
+| [`examples/automotive/ivim`](#examplesautomotiveivim) | 3 | 0 | 3 | 0 | 0 | 0 |
+| [`examples/automotive/j1939`](#examplesautomotivej1939) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/lin`](#examplesautomotivelin) | 1 | 0 | 0 | 1 | 0 | 0 |
 | [`examples/automotive/management`](#examplesautomotivemanagement) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [`examples/automotive/merge`](#examplesautomotivemerge) | 1 | 0 | 0 | 1 | 0 | 0 |
@@ -162,8 +164,8 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`showcases/wireless/itsg5/replay`](#showcaseswirelessitsg5replay) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`showcases/wireless/itsg5/salzburg`](#showcaseswirelessitsg5salzburg) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests`](#tests) | 1 | 0 | 1 | 0 | 0 | 0 |
-| [`tests/misc/automotive`](#testsmiscautomotive) | 5 | 0 | 5 | 0 | 0 | 0 |
-| [`tests/misc/cellular`](#testsmisccellular) | 5 | 0 | 5 | 0 | 0 | 0 |
+| [`tests/misc/automotive`](#testsmiscautomotive) | 6 | 0 | 6 | 0 | 0 | 0 |
+| [`tests/misc/cellular`](#testsmisccellular) | 6 | 0 | 6 | 0 | 0 | 0 |
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/someip`](#testsmiscsomeip) | 1 | 0 | 0 | 1 | 0 | 0 |
 | [`tests/misc/sumo`](#testsmiscsumo) | 31 | 0 | 30 | 1 | 0 | 0 |
@@ -177,7 +179,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 6 | 0 | 6 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 23 | 0 | 11 | 12 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 24 | 0 | 12 | 12 | 0 | 0 |
 
 ### `examples/automotive`
 
@@ -199,6 +201,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/authentication/check.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Source CAN FD brake snapshots match reference bytes for four protection choices in three route configurations |
 | [check_autosar27.py](../examples/automotive/authentication/check_autosar27.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Configured checkpoint and synthetic key switch and restart |
+| [check_autosar28.py](../examples/automotive/authentication/check_autosar28.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Lock preparation for CAN NM sleep across three configured peer scenarios |
 | [check_control_edges.py](../examples/automotive/authentication/check_control_edges.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Combined ready and repeat |
 | [check_reservation.py](../examples/automotive/authentication/check_reservation.py) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Reserved freshness on configured restart |
 
@@ -213,6 +216,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](../examples/automotive/backbone/check.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Both receiving applications reconcile every offered release by 30 ms in each scheduling case |
+| [check_announce.py](../examples/automotive/backbone/check_announce.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Ethernet capture of simulated Announce packets contains configured PTP priority and identity fields |
 | [check_selection.py](../examples/automotive/backbone/check_selection.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Selection follows injected priority change and tied candidate fields and candidate expiry |
 
 ### `examples/automotive/connected`
@@ -269,8 +273,15 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
+| [check_credentials.py](../examples/automotive/ivim/check_credentials.py) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Signed IVIM outcomes after station credential replacement with matching and different receiver roots |
 | [check_peer.py](../examples/automotive/ivim/check_peer.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Apply an independently signed Pycrate station sequence to a finite segment |
 | [check_signed.py](../examples/automotive/ivim/check_signed.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Signed allowlisted versus disallowed station |
+
+### `examples/automotive/j1939`
+
+| Test | Review | Classification | Supported | Regression | Open | Example claim |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| [check_abort.py](../examples/automotive/j1939/check_abort.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Refusal and missing grant produce directed aborts |
 
 ### `examples/automotive/lin`
 
@@ -417,6 +428,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
+| [check_ethernet28.py](misc/automotive/check_ethernet28.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Simultaneous ATS and two CBS bursts with swapped destination ports |
 | [check_facilities_peer.py](misc/automotive/check_facilities_peer.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Independent encoding of captured CAM |
 | [check_profiles.py](misc/automotive/check_profiles.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Repeat request during normal operation |
 | [check_stream_identity.py](misc/automotive/check_stream_identity.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Distinct path lengths |
@@ -429,6 +441,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [check.py](misc/cellular/check.py) | gpt-6.2-sol | Regression | 0 | 13 | 0 | Stationary and moving NR serving cells and bidirectional traffic |
 | [check_pc5_27.py](misc/cellular/check_pc5_27.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Selection changes with MCS in the configured pool |
+| [check_pc5_28.py](misc/cellular/check_pc5_28.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Restricted RRC pool encoding controls candidate count and SCI bytes |
 | [check_pc5_capacity_table.py](misc/cellular/check_pc5_capacity_table.py) | gpt-6.1-terra | Regression | 0 | 1 | 0 | Compare stored capacities against a native fixed-pool query |
 | [check_sidelink.py](misc/cellular/check_sidelink.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Priority-dependent candidates and slot clocks |
 | [check_window.py](misc/cellular/check_window.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Compare the slot 810 selection windows and reset decisions |
@@ -723,6 +736,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [CrossingTracks_1.test](unit/CrossingTracks_1.test) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Select a staggered pair of Type-A tracks together |
 | [DiagnosticWire_1.test](unit/DiagnosticWire_1.test) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Read, extended session refresh and expiry |
 | [E2eProtection_1.test](unit/E2eProtection_1.test) | gpt-6.2-sol | Mixed | 1 | 4 | 0 | Three first-counter CRC vectors |
+| [FacilitiesPeer28.test](unit/FacilitiesPeer28.test) | gpt-6.2-sol | Regression | 0 | 4 | 0 | CAM generation delta 65535 |
 | [FlexRayApplicationMessageCodec_1.test](unit/FlexRayApplicationMessageCodec_1.test) | Baseline | Regression | 0 | 2 | 0 | Big-endian minimum and invalid lengths |
 | [FlexRayClockCorrection_1.test](unit/FlexRayClockCorrection_1.test) | Baseline | Mixed | 5 | 2 | 0 | Trimming and signed truncation |
 | [FlexRayFrameCodec_1.test](unit/FlexRayFrameCodec_1.test) | Baseline | Mixed | 2 | 1 | 0 | Serialize five headers and calculate startup header CRC |

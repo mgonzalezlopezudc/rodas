@@ -19,6 +19,7 @@ simple Mode2Pool extends SimpleModule
         string poolBitmap = default("11101");
         string unavailableSlots = default(""); // S-SSB and non-SL slot indices in a 10,240 ms cycle.
         int subchannels = default(2);
+        string rrcPoolUper = default(""); // Restricted SL-ResourcePool-r16 UPER overrides subchannels.
         int selectionStartSlots = default(2);
         int selectionEndSlots = default(12);
         // Zero filters by completion before sensing. Values 1, 5, 10 and 20
@@ -35,6 +36,10 @@ simple Mode2Pool extends SimpleModule
         int sourcePriority = default(3);
         int competitorPriority = default(3);
         int destinationPriority = default(3);
+        // Static service provisioning: zero disables a station; matching IDs receive.
+        int sourceService = default(1);
+        int competitorService = default(1);
+        int destinationService = default(1);
         string rsrpThresholds = default(""); // 64 dBm values in receive-priority-first order, or the default table.
         double rsrpThresholdDbm = default(-90);
         int sourcePreference = default(-1); // -1 draws uniformly from the reported candidates.

@@ -118,3 +118,10 @@ The file supports the separate-process experiment in
 has no modeled power-loss durability, transactional recovery, concurrent
 writers, or key persistence. The second process needs a configured trusted
 receiver checkpoint when its resumed counter exceeds the receiver window.
+
+Use `verifiedFreshnessFile` to retain the receiver's last verified full
+counter across orderly restarts. Run `python3 check_autosar28.py` here to
+see the receiver reject a repeated sequence and accept the next one.
+The [checkpoint experiment](../../../tests/reports/conformance/autosar-28.md)
+also checks a bad tag, malformed state and a failed write. This local file
+requires a single writer and provides no authenticated peer synchronization.

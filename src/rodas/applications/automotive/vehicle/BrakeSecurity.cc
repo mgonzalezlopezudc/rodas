@@ -45,13 +45,18 @@ void BrakeSecurity::configureUpdate(cModule& endpoint)
     reservationSize = reservation;
     reservedThrough = freshness;
     reservationFile = endpoint.par("freshnessReservationFile").stdstringValue();
-    if (!reservationFile.empty()) {
-        if (!reservationSize) throw cRuntimeError("A reservation file requires a nonzero reservation size");
+    verifiedFile = endpoint.par("verifiedFreshnessFile").stdstringValue();
+    if (!reservationFile.empty() && !reservationSize)
+        throw cRuntimeError("A reservation file requires a nonzero reservation size");
+    if (!reservationFile.empty() && reservationFile == verifiedFile)
+        throw cRuntimeError("Reservation and verified freshness files must differ");
+    for (const auto& path : {reservationFile, verifiedFile}) {
+        if (path.empty()) continue;
         std::error_code error;
-        bool exists = std::filesystem::exists(reservationFile, error);
+        bool exists = std::filesystem::exists(path, error);
         if (error) throw cRuntimeError("Cannot inspect freshness reservation file");
         if (exists) {
-            std::ifstream input(reservationFile);
+            std::ifstream input(path);
             std::string token;
             if (!(input >> token))
                 throw cRuntimeError("Invalid freshness reservation file");
@@ -112,12 +117,12 @@ void BrakeSecurity::recoverAfterCrash()
     if (reservationSize) freshness = std::max(freshness, reservedThrough);
 }
 
-void BrakeSecurity::saveReservation(uint32_t value)
+void BrakeSecurity::saveCounter(const std::string& path, uint32_t value)
 {
-    if (reservationFile.empty()) return;
+    if (path.empty()) return;
     // This model assumes one writer. Rename prevents a partial decimal value
     // from replacing the previous fence, but does not model power-loss durability.
-    std::string temporary = reservationFile + ".tmp";
+    std::string temporary = path + ".tmp";
     {
         std::ofstream output(temporary, std::ios::trunc);
         if (!(output << value << "\n") || !output.flush())
@@ -125,7 +130,7 @@ void BrakeSecurity::saveReservation(uint32_t value)
         output.close();
         if (!output) throw cRuntimeError("Cannot close freshness reservation");
     }
-    if (std::rename(temporary.c_str(), reservationFile.c_str()) != 0)
+    if (std::rename(temporary.c_str(), path.c_str()) != 0)
         throw cRuntimeError("Cannot replace freshness reservation");
 }
 
@@ -137,7 +142,7 @@ void BrakeSecurity::protect(Bytes& data)
     if (reservationSize && freshness >= reservedThrough) {
         // Reserve before use: after a crash, never reuse a possibly sent value.
         auto nextFence = freshness + std::min(reservationSize, UINT32_MAX - freshness);
-        saveReservation(nextFence);
+        saveCounter(reservationFile, nextFence);
         reservedThrough = nextFence;
     }
     auto tag = calculate(data, freshness + 1);
@@ -162,6 +167,7 @@ BrakeSecurity::Result BrakeSecurity::verify(Bytes& data, size_t authenticSize)
 #else
     return BAD_TAG;
 #endif
+    saveCounter(verifiedFile, freshness + step);
     freshness += step;
     data.swap(authentic);
     return ACCEPTED;

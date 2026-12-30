@@ -1,0 +1,51 @@
+%description:
+Independent UPER inputs for four selected facilities profiles and truncated controls.
+
+%includes:
+#include "rodas/applications/its/CpmCodec.h"
+#include "rodas/applications/its/IvimCodec.h"
+
+%activity:
+using namespace inet::its;
+auto check = [](bool ok) {
+    ASSERT(ok);
+    if (!ok) throw cRuntimeError("Facilities peer vector mismatch");
+};
+auto read = [](const std::string& hex) {
+    std::vector<uint8_t> bytes;
+    for (size_t i = 0; i < hex.size(); i += 2)
+        bytes.push_back(std::stoul(hex.substr(i, 2), nullptr, 16));
+    return bytes;
+};
+auto negative = [&](auto bytes, auto decode) {
+    bytes.pop_back();
+    bool rejected = false;
+    try { decode(bytes); }
+    catch (const cRuntimeError&) { rejected = true; }
+    check(rejected);
+};
+
+// Reproduction and tool versions are in tests/reports/conformance/facilities-28.md.
+const auto camBytes = read("020205060708ffff00f9ca10bc0d929df41ffffffc22320c9e80");
+const auto denmBytes = read("020105060708c1028303847fff94a9e9884c452a7a621314e5085e06c94efa0ffffffe11dbba1f000f078e5e020009ffff7f9bd8ce00");
+const auto ivimBytes = read("020600000064aad401900000a54f4c41dc2953d313e208804db9760069153ec0ffffffe11dbba1f0040000c0e0effffc00b32e17880600000900d1a0009000");
+const auto cpmBytes = read("020e0000006502953d3104e5ad2862a35a4f33f7ffffff088c3507a0030708fc20600402210af00418008058050000beb20348fff7ba03ffc0003f0007ea041c60");
+
+auto cam = Cam::decode(camBytes);
+check(cam.stationId == 0x05060708 && cam.generationDeltaTime == 65535 && cam.encode() == camBytes);
+negative(camBytes, Cam::decode);
+auto denm = Denm::decode(denmBytes);
+check(denm.actionId.stationId == 0x05060708 && denm.actionId.sequenceNumber == 65535 && denm.encode() == denmBytes);
+negative(denmBytes, Denm::decode);
+auto c = cpm::decode(cpmBytes);
+check(c.station == 101 && c.objects.size() == 1 && c.objects.front().deltaMs == -42 &&
+      c.objects.front().eastCm == 840 && c.objects.front().northCm == -4480 && cpm::encode(c) == cpmBytes);
+negative(cpmBytes, cpm::decode);
+auto sign = ivim::decode(ivimBytes);
+check(sign.station == 100 && sign.status == 1 && sign.speedKph == 36 && sign.startLatitude == 1800 &&
+      sign.endLatitude == 1890 && ivim::encode(sign) == ivimBytes);
+negative(ivimBytes, ivim::decode);
+EV << "Four peer inputs and four truncation controls passed\n";
+
+%contains: stdout
+Four peer inputs and four truncation controls passed

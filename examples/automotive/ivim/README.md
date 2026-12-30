@@ -86,3 +86,9 @@ Run `python3 examples/automotive/ivim/check_peer.py` from the repository root wi
 A positive `ivimHalfWidth` selects a finite corridor. The receiver projects the two segment points into local metres, checks distance from the line and both endpoints, and compares vehicle heading with the segment direction. Zero retains the original x-axis check. The experiment uses a 5 m half-width and a slightly sloping segment. Both vehicles accept the lifecycle, but only the westbound vehicle requests 5 m/s, then 2.5 m/s, then releases the limit. Moving the segment roughly 20 m north leaves acceptance unchanged and removes both vehicles' speed requests.
 
 Changing one signature bit or signing station 101 with station 100's credential produces four trust rejections per receiver and no accepted advice or limit requests. The RIV1 envelope, fixed reference and local projection restrict this result to the simulated scenario. See [review 27](../../../tests/reports/black-box/27/README.md) for the other independent message comparisons.
+
+Run `python3 check_credentials.py` here to compare station 100 keeping its
+initial key with replacing it after one message. The matching-root receiver
+accepts the update and cancellation only after replacement. The
+[credential experiment](../../../tests/reports/conformance/facilities-28.md#replacing-the-ivim-station-credential)
+explains why the last rejection leaves replay and expiry indistinguishable.

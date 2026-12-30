@@ -6,6 +6,7 @@
 
 #include "rodas/linklayer/can/mac/CanMac.h"
 
+#include "inet/clock/contract/IClock.h"
 #include "inet/common/ProtocolTag_m.h"
 #include "inet/common/IProtocolRegistrationListener.h"
 #include "rodas/linklayer/can/common/CanBitTiming.h"
@@ -35,6 +36,15 @@ simsignal_t CanMac::canRecChangedSignal = registerSignal("canRecChanged");
 simsignal_t CanMac::canFrameDroppedSignal = registerSignal("canFrameDropped");
 simsignal_t CanMac::canTxAbortedSignal = registerSignal("canTxAborted");
 simsignal_t CanMac::canRxBufferOverflowSignal = registerSignal("canRxBufferOverflow");
+
+simtime_t CanMac::timestamp() const
+{
+    const char *path = par("timestampClockModule").stringValue();
+    if (!*path)
+        return simTime();
+    auto clock = check_and_cast<IClock *>(getModuleByPath(path));
+    return CLOCKTIME_AS_SIMTIME(clock->getClockTime());
+}
 
 CanMac::CanMac()
 {
@@ -296,6 +306,7 @@ void CanMac::tryStartArbitration()
             Packet *loopCopy = currentTxFrame->dup();
             deleteCurrentTxFrame();
             currentTxRequestedEsi = false;
+            emit(registerSignal("canTxTimestamp"), timestamp(), loopCopy);
             emit(canTransmissionConfirmedSignal, loopCopy->getTreeId());
             handleReceivedFrame(loopCopy, bitrate, true);
         }
@@ -476,6 +487,8 @@ void CanMac::handleLowerMessage(cMessage *message)
             }
             emit(canTxDelaySignal, simTime() - currentFrameStartTime);
             emit(canPayloadBytesSentSignal, sentPayloadBytes);
+            if (currentTxFrame)
+                emit(registerSignal("canTxTimestamp"), timestamp(), currentTxFrame);
             long confirmedTreeId = currentTxFrame ? currentTxFrame->getTreeId() : -1;
             currentFrameAttempts = 0;
             transmissionErrors = 0;
@@ -620,6 +633,7 @@ void CanMac::handleReceivedFrame(Packet *frame, bps rxBitrate, bool isLoopback)
     ind->setAf(popped->getAf());
     ind->setDlc(popped->getDlc());
     ind->setReceptionTime(simTime());
+    emit(registerSignal("canRxTimestamp"), timestamp(), frame);
     ind->setAcked(true);
     ind->setRxBitrate(rxBitrate);
 

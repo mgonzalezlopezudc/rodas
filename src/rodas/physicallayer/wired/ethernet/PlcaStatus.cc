@@ -8,13 +8,21 @@ class PlcaStatus : public SimpleModule, public cListener
 {
     cMessage *expiry = nullptr;
     bool ok = false;
+    simsignal_t rxCommand = registerSignal("rxCmd");
 
     void initialize() override
     {
         expiry = new cMessage("plcaStatusExpiry");
         emit(registerSignal("plcaStatus"), false);
-        if (par("enabled").boolValue())
-            getModuleByPath(par("controlModule").stringValue())->subscribe("controlStateChanged", this);
+        if (par("enabled").boolValue()) {
+            auto control = getModuleByPath(par("controlModule").stringValue());
+            control->subscribe("controlStateChanged", this);
+            if (par("watchReceivedBeacons").boolValue()) {
+                if (control->par("local_nodeID").intValue() == 0 || simtime_t(par("holdTime")) <= SIMTIME_ZERO)
+                    throw cRuntimeError("A beacon watchdog needs a non-coordinator and a positive hold time");
+                control->subscribe(rxCommand, this);
+            }
+        }
     }
 
     void update(bool value)
@@ -25,9 +33,19 @@ class PlcaStatus : public SimpleModule, public cListener
         }
     }
 
-    void receiveSignal(cComponent *, simsignal_t, intval_t state, cObject *) override
+    void receiveSignal(cComponent *, simsignal_t signal, intval_t state, cObject *) override
     {
         Enter_Method_Silent();
+        if (signal == rxCommand) {
+            if (state == EthernetPlca::CMD_BEACON) {
+                rescheduleAfter(par("holdTime"), expiry);
+                update(true);
+            }
+            return;
+        }
+        // A silent line need not cause a RESYNC transition in INET.
+        if (par("watchReceivedBeacons").boolValue() && state != EthernetPlca::CS_DISABLE)
+            return;
         if (state == EthernetPlca::CS_SYNCING) {
             cancelEvent(expiry);
             update(true);

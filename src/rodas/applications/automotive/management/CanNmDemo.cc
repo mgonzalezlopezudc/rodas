@@ -48,11 +48,20 @@ void CanNmDemo::initialize(int stage)
         repeatTime = par("repeatTime"); cycleTime = par("cycleTime");
         timeoutTime = par("nmTimeout"); waitTime = par("waitSleepTime");
         nmBase = par("nmBase").intValue();
-        if (par("waitForCoordinatorReady").boolValue() &&
-            (!nm.enabled() || par("coordinatorPeerNmId").intValue() < nmBase ||
-             par("coordinatorPeerNmId").intValue() > nmBase + 15 ||
-             par("coordinatorPeerNmId").intValue() == canId))
-            throw cRuntimeError("Coordinator gating requires a distinct peer NM identifier");
+        auto peerMask = par("coordinatorPeerMask").intValue();
+        auto peerId = par("coordinatorPeerNmId").intValue();
+        if (peerMask < 0 || peerMask > 0xffff || (peerMask && peerId != -1))
+            throw cRuntimeError("Invalid coordinator peer selection");
+        if (par("waitForCoordinatorReady").boolValue()) {
+            if (!nm.enabled() || canId < nmBase || canId > nmBase + 15 ||
+                (!peerMask && (peerId < nmBase || peerId > nmBase + 15)))
+                throw cRuntimeError("Coordinator gating requires peer NM identifiers");
+            coordinatorPeers = peerMask ? peerMask : (1u << (peerId - nmBase));
+            if (coordinatorPeers & (1u << (canId - nmBase)))
+                throw cRuntimeError("Coordinator peers cannot include the local NM identifier");
+        }
+        else if (peerMask)
+            throw cRuntimeError("Coordinator peer mask requires sleep gating");
         role = par("serviceRole").stdstringValue();
         startupPolicy = par("startupPolicy").stdstringValue();
         if (repeatTime <= SIMTIME_ZERO || cycleTime <= SIMTIME_ZERO || timeoutTime <= SIMTIME_ZERO || waitTime <= SIMTIME_ZERO || nmBase > 0x7f0 || canId < nmBase || canId > nmBase + 15 || frameFormat != CAN_CBFF || useIsoTp || !receiveEnabled || sendCount != 0 || (role != "none" && role != "body" && role != "lock") || par("serviceDelay").doubleValue() < 0)
@@ -95,7 +104,7 @@ void CanNmDemo::cancelEvents()
     pendingNmFrames.clear();
     if (txTimeoutEvent) cancelEvent(txTimeoutEvent);
     cancelEvent(repeatRequest); cancelEvent(coordinatorSet); cancelEvent(coordinatorClear);
-    coordinatorIndicated = waitingForCoordinator = false; nm.coordinatorReady = false;
+    coordinatorIndicated = waitingForCoordinator = false; readyPeers = 0; nm.coordinatorReady = false;
     if (clusterExpiry) cancelEvent(clusterExpiry);
     activeClusters = 0;
     for (auto& deadline : clusterDeadlines) deadline = SIMTIME_ZERO;
@@ -125,7 +134,7 @@ void CanNmDemo::changeState(State next)
         nm.activeWakeup = false;
     state = next;
     if (next != READY_SLEEP) waitingForCoordinator = false;
-    if (next == PREPARE_SLEEP || next == BUS_SLEEP) coordinatorIndicated = false;
+    if (next == PREPARE_SLEEP || next == BUS_SLEEP) { coordinatorIndicated = false; readyPeers = 0; }
     emit(stateSignal, static_cast<long>(state));
     EV_INFO << "NM state " << static_cast<int>(state) << endl;
 }
@@ -227,7 +236,7 @@ void CanNmDemo::requestFromDoor(uint8_t number)
     awaitingConfirmation = true;
     peerReady = false;
     requested = true;
-    if (par("waitForCoordinatorReady").boolValue()) coordinatorIndicated = false;
+    if (par("waitForCoordinatorReady").boolValue()) { coordinatorIndicated = false; readyPeers = 0; }
     if (state == BUS_SLEEP || state == PREPARE_SLEEP) enterRepeat();
     else if (state == READY_SLEEP) { changeState(NORMAL); scheduleAt(simTime(), cycleEvent); }
     scheduleAt(simTime() + simtime_t(par("serviceDelay")), serviceEvent);
@@ -243,7 +252,7 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
 {
     if (msg == requestEvent || msg == secondRequestEvent) {
         requested = true;
-        if (par("waitForCoordinatorReady").boolValue()) coordinatorIndicated = false;
+        if (par("waitForCoordinatorReady").boolValue()) { coordinatorIndicated = false; readyPeers = 0; }
         if (msg == requestEvent && role == "body") {
             requestTime = simTime();
             peerReady = false;
@@ -343,11 +352,16 @@ void CanNmDemo::handleMessageWhenUp(cMessage *msg)
                 auto bytes = packet->peekDataAsBytes()->getBytes();
                 if (bytes[1] & 0x40) updateClusterRequests(bytes[2] & nm.clusters);
             }
+            uint16_t peerBit = 1u << (ind->getCanId() - nmBase);
             if (nm.enabled() && (state == REPEAT || state == NORMAL || state == READY_SLEEP) &&
-                (!par("waitForCoordinatorReady").boolValue() ||
-                 ind->getCanId() == static_cast<uint32_t>(par("coordinatorPeerNmId").intValue()))) {
+                (!par("waitForCoordinatorReady").boolValue() || (coordinatorPeers & peerBit))) {
                 const auto control = packet->peekDataAsBytes()->getBytes()[1];
                 bool ready = control & 0x08;
+                if (par("waitForCoordinatorReady").boolValue()) {
+                    if (ready) readyPeers |= peerBit;
+                    else readyPeers &= ~peerBit;
+                    ready = (readyPeers & coordinatorPeers) == coordinatorPeers;
+                }
                 if (ready != coordinatorIndicated) {
                     coordinatorIndicated = ready;
                     emit(registerSignal("nmCoordinatorReady"), long(ready));

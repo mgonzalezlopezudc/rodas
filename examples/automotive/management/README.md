@@ -72,3 +72,10 @@ sleep preparation. This deliberately small single-channel model does not
 implement a multi-channel distributed coordinator or coordinated PNC shutdown.
 The paired examples and their bounds are checked by
 [`check_autosar27.py`](../authentication/check_autosar27.py).
+
+For two peers, `CoordinatorGroup` sets `coordinatorPeerMask` so that bit
+`n` selects CAN identifier `nmBase + n`. The lock needs both indications.
+`CoordinatorGroupMissing` omits one and `CoordinatorGroupRevoked` clears
+the earlier indication before the second arrives. In both cases the lock
+remains in ready sleep. Run `python3 ../authentication/check_autosar28.py`
+here to compare the capture with the [lock transitions](../../../tests/reports/conformance/autosar-28.md).

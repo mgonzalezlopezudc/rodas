@@ -136,3 +136,13 @@ and the replaced single-domain clock produce unused-entry warnings. The selected
 selection is not supported. Its fixed domain and port roles and manually
 changed `activeClockIndex` do not model IEEE 802.1AS election, and this result
 does not establish its conformance.
+
+## Selection driven by Announce packets
+
+Run `python3 check_announce.py` here to exercise a separate two-port receiver.
+With both directly connected masters sending Announce every 100 ms, loss of
+the preferred link lets a 250 ms timer expire. The receiver selects the
+backup at 460.00725 ms and returns to the primary at 810.00725 ms. The
+[selection experiment](../../../tests/reports/conformance/clock-28.md)
+explains the reversed-priority and wrong-domain controls, the limited packet
+format and the distinction between recorded bytes and receiver processing.

@@ -384,6 +384,7 @@ jobs:
             python3 tests/misc/cellular/check_window.py --mode "$MODE"
             python3 tests/misc/cellular/check_sidelink.py --mode "$MODE"
             python3 tests/misc/cellular/check_pc5_27.py --mode "$MODE"
+            python3 tests/misc/cellular/check_pc5_28.py --mode "$MODE"
           fi
       - name: Save Simu5G library
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && steps.simu5g.outputs.cache-hit != 'true'
@@ -460,10 +461,11 @@ jobs:
             /usr/bin/python3 -m pip install --target "$RUNNER_TEMP/reference" pycryptodomex==3.24.2 pycrate==0.8.1
             export PYTHONPATH="$RUNNER_TEMP/reference:$PYTHONPATH"
             for check in examples/automotive/management/check_autosar_next.py \
-                         examples/automotive/authentication/{check_reservation,check_autosar27,check_control_edges}.py \
-                         examples/automotive/ivim/{check_signed,check_peer}.py \
-                         examples/automotive/backbone/check_selection.py \
-                         tests/misc/automotive/{check_tsn_boundaries,check_tsn27,check_stream_identity}.py; do
+                         examples/automotive/authentication/{check_reservation,check_autosar27,check_autosar28,check_control_edges}.py \
+                         examples/automotive/ivim/{check_signed,check_peer,check_credentials}.py \
+                         examples/automotive/backbone/{check_selection,check_announce}.py \
+                         examples/automotive/j1939/check_abort.py \
+                         tests/misc/automotive/{check_tsn_boundaries,check_tsn27,check_stream_identity,check_ethernet28}.py; do
               python3 -u "$check" 2>&1 | tee -a "$RUNNER_TEMP/extensions.log"
             done
             mkdir "$RUNNER_TEMP/asn"

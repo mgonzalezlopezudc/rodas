@@ -17,6 +17,7 @@ class INET_API CanNmDemo : public CanApp, public cListener
     NmPdu nm;
     cMessage *repeatRequest = nullptr, *coordinatorSet = nullptr, *coordinatorClear = nullptr;
     bool coordinatorIndicated = false, waitingForCoordinator = false;
+    uint16_t coordinatorPeers = 0, readyPeers = 0;
     cMessage *clusterExpiry = nullptr;
     simtime_t clusterDeadlines[8] = {};
     uint8_t activeClusters = 0;

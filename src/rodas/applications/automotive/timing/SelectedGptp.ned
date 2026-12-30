@@ -3,13 +3,17 @@ package rodas.applications.automotive.timing;
 
 import inet.linklayer.ieee8021as.Gptp;
 
-// Two-port end-station experiment. Announce information is injected, not received.
+// Two-port end-station experiment with injected or received Announce information.
 module SelectedGptp extends Gptp
 {
     parameters:
         string candidatePorts; // Comma-separated interface names, in local-port order
-        string injections; // Semicolon-separated time,port,priority1,class,accuracy,variance,priority2,gm,steps,source,sourcePort,lifetime
+        bool wireAnnounce = default(false);
+        double announceLifetime @unit(s) = default(300ms);
+        string injections = default(""); // Semicolon-separated time,port,priority1,class,accuracy,variance,priority2,gm,steps,source,sourcePort,lifetime
         @class(::rodas::SelectedGptp);
+        @signal[receivedAnnouncePort](type=long);
+        @statistic[receivedAnnouncePort](source=receivedAnnouncePort; record=vector; interpolationmode=none);
         @signal[selectedPort](type=long);
         @signal[observedFollowUpPort](type=long);
         @statistic[selectedPort](source=selectedPort; record=vector; interpolationmode=sample-hold);

@@ -11,6 +11,7 @@
 #include <string>
 #include <vector>
 
+#include "Pc5Sci.h"
 #include "inet/common/ModuleAccess.h"
 #include "inet/common/SimpleModule.h"
 #include "inet/common/packet/Packet.h"
@@ -52,10 +53,12 @@ class Mode2Pool : public SimpleModule
         opp_component_ptr<IMobility> mobility;
         int priority;
         int preference;
+        int service;
         std::deque<Slot> missed;
         std::deque<Observation> observations;
         std::optional<Grant> grant;
         bool pending = false;
+        std::array<bool, STATION_COUNT> peers{};
     };
     struct Transport {
         std::unique_ptr<Packet> packet;
@@ -165,6 +168,9 @@ void Mode2Pool::initialize()
         station.mobility = getModuleFromPar<IMobility>(par((name + "Mobility").c_str()), this);
         station.priority = par((name + "Priority").c_str());
         station.preference = par((name + "Preference").c_str());
+        station.service = par((name + "Service").c_str());
+        if (station.service < 0 || station.service > 255)
+            throw cRuntimeError("Mode 2 service must be in 0..255");
         if (station.priority < 1 || station.priority > 8 || station.preference < -1)
             throw cRuntimeError("Invalid Mode 2 priority or preference for %s", name.c_str());
         for (int previous = 0; previous < i; ++previous)
@@ -190,6 +196,19 @@ void Mode2Pool::initialize()
     packetDelayBudget = par("packetDelayBudget").doubleValue();
     sensingProcessingSlots = par("sensingProcessingSlots");
     subchannels = par("subchannels");
+    // Restricted UPER profile of SL-ResourcePool-r16: only n10 subchannel size
+    // and number of subchannels are present. Reject all other fields/extensions.
+    const std::string rrc = par("rrcPoolUper").stdstringValue();
+    if (!rrc.empty()) {
+        // The extension flag, 25 optional-field bits and n10 enum occupy the
+        // prefix. The remaining five-bit (count - 1) field ends at bit 34;
+        // reject nonzero padding and values outside this model's range.
+        if (rrc.size() != 10 || rrc.compare(0, 8, "04800000") != 0 ||
+            (rrc.substr(8) != "00" && rrc.substr(8) != "40"))
+            throw cRuntimeError("Unsupported or invalid SL-ResourcePool-r16 UPER profile");
+        subchannels = 1 + (rrc[8] - '0') / 4;
+        EV_INFO << "mode2 rrc encoding=uper subchannels=" << subchannels << " sizePrb=10" << endl;
+    }
     selectionStart = par("selectionStartSlots");
     selectionEnd = par("selectionEndSlots");
     selectionWindowMin = par("selectionWindowMinSlots");
@@ -221,7 +240,7 @@ void Mode2Pool::initialize()
     mcsDecoderEnabled = par("mcsDecoderEnabled");
     dataMcs = par("dataMcs");
     const double margin = par("mcsDecoderMarginDb");
-    if ((resourceCapacityEnabled || mcsDecoderEnabled) && (dataMcs < 0 || dataMcs > 28))
+    if (dataMcs < 0 || dataMcs > 28)
         throw cRuntimeError("Expected data MCS table 1 index from 0 to 28");
     if (!std::isfinite(margin) || std::abs(margin) > 100)
         throw cRuntimeError("Invalid MCS decoder margin");
@@ -540,11 +559,24 @@ void Mode2Pool::submit(Packet *packet)
     if (sender == STATION_COUNT)
         throw cRuntimeError("Mode 2 expected a configured DENM sender");
     auto& station = stations[sender];
+    if (station.service == 0) {
+        emit(droppedSignal, 1L);
+        EV_INFO << "mode2 drop tx=" << role(sender) << " tree=" << packet->getTreeId() << " reason=noService" << endl;
+        return;
+    }
     if (station.pending || (!resourceCapacityEnabled && packet->getDataLength() > B(maxPayloadBytes))) {
         emit(droppedSignal, 1L);
         EV_INFO << "mode2 drop tx=" << role(sender) << " tree=" << packet->getTreeId()
                 << " reason=" << (station.pending ? "busyHarqProcess" : "transportBlockSize") << endl;
         return;
+    }
+    // Provisioning is static; this local transition models admission, not PC5-S signaling.
+    for (int receiver = 0; receiver < STATION_COUNT; ++receiver) {
+        if (receiver == sender || station.peers[receiver]) continue;
+        const bool accepted = station.service == stations[receiver].service;
+        EV_INFO << "mode2 service tx=" << role(sender) << " rx=" << role(receiver)
+                << " service=" << station.service << " action=" << (accepted ? "established" : "rejected") << endl;
+        station.peers[receiver] = accepted;
     }
     const auto deadline = simTime() + packetDelayBudget;
     auto resource = select(sender, slotOf(simTime()), deadline, true, B(packet->getDataLength()).get());
@@ -679,6 +711,21 @@ void Mode2Pool::resolveData(Slot physical, const SlotWork& slot,
                 << " physical=" << physical << " logical=" << logicalSlot << " subchannel=" << attempt.subchannel
                 << " competing=" << competing << " remaining=" << station.grant->remaining << endl;
 
+        // Serialize once per air attempt, then consume decoded fields at each receiver.
+        const Pc5Sci1 sci1{uint8_t(station.priority), uint8_t(dataMcs), 0,
+                           uint16_t(reserve ? (sender == COMPETITOR ? competitorMs : reservationMs) : 0),
+                           uint16_t(subchannels), uint8_t(attempt.subchannel), 1, 2};
+        const Pc5Sci2 sci2{0, uint8_t(attempt.number == 0), 0, uint8_t(sender),
+                           uint16_t(feedbackEnabled ? target(sender) : 65535),
+                           uint8_t(feedbackEnabled), uint8_t(feedbackEnabled ? 2 : 0), 0};
+        const auto firstBytes = sci1.encode();
+        const auto secondBytes = sci2.encode();
+        EV_INFO << "mode2 sci tx=" << role(sender) << " first=";
+        static const char hex[] = "0123456789abcdef";
+        for (auto byte : firstBytes) EV_INFO << hex[byte >> 4] << hex[byte & 15];
+        EV_INFO << " second=";
+        for (auto byte : secondBytes) EV_INFO << hex[byte >> 4] << hex[byte & 15];
+        EV_INFO << endl;
         FeedbackResult response = DTX;
         for (int receiver = 0; receiver < STATION_COUNT; ++receiver) {
             if (receiver == sender)
@@ -693,11 +740,14 @@ void Mode2Pool::resolveData(Slot physical, const SlotWork& slot,
             const double sinr = linear(receivedDbm) / interference;
             const bool control = !busy[receiver] && sinr >= controlThreshold;
             const bool secondStage = control && sinr >= secondStageThreshold;
-            const bool addressed = !feedbackEnabled || receiver == target(sender);
+            const auto decoded1 = Pc5Sci1::decode(firstBytes);
+            const auto decoded2 = Pc5Sci2::decode(secondBytes);
+            const bool addressed = (decoded2.destination == 65535 || receiver == decoded2.destination) &&
+                                   station.peers[receiver];
             const auto rsrp = receivedDbm - decibels(SUBCHANNEL_SUBCARRIERS);
-            if (control && reserve)
-                stations[receiver].observations.push_back({physical, {logicalSlot, attempt.subchannel},
-                                                          station.priority, period(sender), rsrp});
+            if (control && decoded1.periodMs != 0)
+                stations[receiver].observations.push_back({physical, {logicalSlot, decoded1.start},
+                                                          decoded1.priority, int(physicalIndices.size() * decoded1.periodMs / CYCLE_MS), rsrp});
             if (secondStage && feedbackEnabled && addressed)
                 transport.combinedSinr += sinr;
             const double decoderSinr = feedbackEnabled && addressed ? transport.combinedSinr : sinr;

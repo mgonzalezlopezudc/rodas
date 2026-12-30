@@ -24,7 +24,7 @@ namespace inet::can {
 class J1939TransportApp : public ApplicationBase, public cListener
 {
     using Bytes = std::vector<uint8_t>;
-    enum Control { RTS = 0x10, CTS = 0x11, EOM = 0x13, BAM = 0x20 };
+    enum Control { RTS = 0x10, CTS = 0x11, EOM = 0x13, BAM = 0x20, ABORT = 0xff };
     enum State { IDLE, WAIT_CTS, SEND_DATA, WAIT_EOM, RECEIVE_DATA, FINISHED };
     static constexpr uint32_t CM = 0x18ec0000, DT = 0x18eb0000;
     State state = IDLE;
@@ -66,6 +66,9 @@ class J1939TransportApp : public ApplicationBase, public cListener
         ApplicationBase::initialize(stage);
         if (stage == INITSTAGE_LOCAL) {
             sender = par("sender");
+            int limit = par("receiveLimit");
+            if (limit < 0 || limit > 1785)
+                throw cRuntimeError("J1939 receiveLimit must be in 0..1785 bytes");
             source = par("sourceAddress");
             destination = par("destinationAddress");
             pgn = par("pgn");
@@ -194,6 +197,17 @@ class J1939TransportApp : public ApplicationBase, public cListener
         send(packet, "socketOut");
     }
 
+    void abortSession(int reason, const char *description)
+    {
+        fail(description);
+        if (!broadcast() && par("connectionAbort").boolValue()) {
+            // Terminal control only. A late confirmation must not restart this record.
+            transmit(CM, {ABORT, uint8_t(reason), 0xff, 0xff, 0xff,
+                          uint8_t(pgn), uint8_t(pgn >> 8), uint8_t(pgn >> 16)});
+            stop();
+        }
+    }
+
     void control(Control kind)
     {
         Bytes data = {uint8_t(kind), uint8_t(length), uint8_t(length >> 8), uint8_t(packets),
@@ -257,6 +271,13 @@ class J1939TransportApp : public ApplicationBase, public cListener
     {
         if ((data[5] | (data[6] << 8) | (data[7] << 16)) != pgn)
             return;
+        if (data[0] == ABORT && par("connectionAbort").boolValue()) {
+            if (!broadcast() && state != IDLE) {
+                emit(registerSignal("peerAbort"), long(data[1]));
+                fail("peer abort");
+            }
+            return; // Never answer an abort with another abort.
+        }
         int size = data[1] | (data[2] << 8);
         if (!sender && state == IDLE) {
             if (data[0] != (broadcast() ? BAM : RTS))
@@ -264,6 +285,8 @@ class J1939TransportApp : public ApplicationBase, public cListener
             if (size < 9 || size > 1785 || data[3] != (size + 6) / 7 ||
                 (broadcast() ? data[4] != 255 : data[4] == 0))
                 return fail("invalid announcement");
+            if (!broadcast() && size > par("receiveLimit").intValue())
+                return abortSession(2, "record exceeds receive limit");
             length = size;
             packets = data[3];
             grantLimit = std::min<int>(blockSize, data[4]);
@@ -295,7 +318,7 @@ class J1939TransportApp : public ApplicationBase, public cListener
         if (state != RECEIVE_DATA)
             return;
         if (pending != -1 || data[0] != next)
-            return fail("unexpected data packet");
+            return abortSession(7, "unexpected data packet");
         int count = std::min(7, length - int(record.size()));
         record.insert(record.end(), data.begin() + 1, data.begin() + 1 + count);
         ++next;
@@ -350,7 +373,7 @@ class J1939TransportApp : public ApplicationBase, public cListener
         if (msg == release)
             return sendNext();
         if (msg == timeout)
-            return fail("inactivity");
+            return state == FINISHED ? fail("inactivity") : abortSession(3, "inactivity");
         auto packet = check_and_cast<Packet *>(msg);
         auto ind = packet->findTag<CanInd>();
         if (dynamicName && ind && ind->getFrameFormat() == CAN_CEFF && packet->getDataLength() == B(8) &&
