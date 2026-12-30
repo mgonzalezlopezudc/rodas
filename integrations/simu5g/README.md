@@ -26,6 +26,8 @@ make simu5g MODE=release -j4
 (cd integrations/simu5g/examples/braking && rodas --release --simu5g -u Cmdenv -c NrEdge -r 0)
 ```
 
+If several RODAS worktrees share those frameworks, the [local build helper](../../_scripts/simu5g.md#optional-local-build-reuse) can reuse a matching Simu5G tree. You still build the RODAS adapter in each worktree.
+
 Stock INET 4.8.0 initializes the physical environment before single-node mobility. Simu5G 1.9.0 orders its channel and user setup after mobility, then adds a demonstration dependency that places the physical environment after that setup. The resulting cycle prevents the first event from running. The [stock compatibility patch](inet-4.8.patch) removes only that optional dependency in Simu5G. The same fix appears in [upstream PR 362](https://github.com/Unipisa/Simu5G/pull/362). Keep Simu5G unmodified for the extended 4.7.0 build.
 
 The optional target builds RODAS, the UDP applications and the direct bearer. The launcher loads Simu5G and these adapters only with `--simu5g`. It includes upstream simulation networks but excludes the two Veins car packages. RODAS already controls the traffic simulation. In a new shell, select the same `INET_ROOT`, source `setenv` and set `SIMU5G_ROOT` again if it differs from the sibling directory `../Simu5G`.

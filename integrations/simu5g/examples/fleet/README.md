@@ -59,6 +59,48 @@ population levels. Regenerate its files by copying the contents of
 `results` and the supplementary `usage.csv` into that directory. The two
 [replay exporters](../../../../showcases/wireless/cellular/) use separate inputs.
 
+### Repeat only the work that changed
+
+For a new analysis of the same experiment, rerun `analysis.py` on the saved
+campaign directories. A PC5 investigation can use `--paths PC5 --roads
+highway --sizes 500 --seeds 1` for one diagnostic run. A paired comparison
+still requires all four paths in each trial.
+
+If another build may replace RODAS during a long run, add `--isolate` to
+each campaign. The following Bash example starts a short pilot and records
+its directory on the first line of `pilot.log`. The process exits as soon
+as the work finishes. During a long case, `--progress 60` reports the number
+of outstanding cases on stderr after a minute without a case completion.
+
+```bash
+set -o pipefail
+python3 campaign.py --isolate --sizes 10 --roads highway --seeds 1 --progress 60 | tee pilot.log
+```
+
+Once `manifest.json` exists, a stopped campaign can continue from its last
+completed path. Use the same checkout and environment. The worker count
+and progress interval may change on resume.
+
+```bash
+pilot=$(head -n 1 pilot.log)
+python3 campaign.py --resume "$pilot" --jobs 2 --progress 60
+```
+
+The private `.runtime` directory holds copies of the RODAS launcher,
+libraries, network descriptions and fleet configuration. A resume runs
+those copies even after a local rebuild. Start a new campaign to measure
+changed code. Keep OMNeT++, INET, Simu5G, SUMO and the campaign scripts
+stable throughout the experiment. These dependencies remain external.
+The runner checks their fingerprints and the recorded design before
+resuming. Only resume a directory you trust, as it contains executable code.
+
+After each completed radio path, the runner saves the run ID and hashes of
+the command, log and event file. Missing or changed evidence causes that
+path to run again. A change to the shared traffic or motion inputs causes
+the whole trial to run again. Superseded files remain under
+`.previous-*` directories. The analyzer accepts complete campaigns with
+matching runtime fingerprints and keeps older campaigns separate.
+
 ## What changes between runs?
 
 [traffic.py](traffic.py) builds the SUMO roads and samples positions every

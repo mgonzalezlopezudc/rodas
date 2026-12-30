@@ -131,6 +131,32 @@ python3 "$reference_driver/compare.py" "$reference_root/isolated/candidates" \
 cmp "$reference_root/isolated/comparison.json" "$reference_driver/observations.json"
 ```
 
+### Reuse the native reference programs
+
+For repeated comparisons, keep the pinned ns-3 and NR build from [the full procedure](#reproduce-the-comparison). With that tree and the RODAS logs available, run the following from the RODAS root with Python 3.11 or later. Set `ns3_root` to the retained build if it lives outside this worktree. Give the helper an empty directory on first use and keep it for later runs.
+
+```sh
+(
+    set -e
+    ns3_root="$PWD/out/lena/ns-3"
+    driver="$PWD/integrations/simu5g/sidelink/reference"
+    native="$PWD/out/lena/native-incremental"
+    python3 "$driver/build-native.py" "$ns3_root" "$native"
+    mkdir -p "$native/verification"
+    NS_LOG=NrSlSensingTest=level_debug "$native/test-runner" --suite=nr-sl-sensing --verbose \
+        > "$native/nr-sl-sensing.log" 2>&1
+    "$native/test-runner" --suite=nr-sl-sensing-verification --verbose \
+        --tempdir="$native/verification" > "$native/nr-sl-sensing-verification.log" 2>&1
+    python3 "$driver/compare.py" "$native/candidates" \
+        out/lena/rodas/sensing/run.log out/lena/rodas/history/run.log > "$native/comparison.json"
+    cmp "$native/comparison.json" "$driver/observations.json"
+)
+```
+
+The helper checks the pinned revisions, tracked sources and debug configuration, including sidelink, assertions, logs and tests. A clean checkout alone cannot establish which sources produced a library. Rebuild NR after any changes to its inputs or toolchain and keep the native tree stable throughout validation.
+
+The helper checks the compiler and build settings, source and header contents, native libraries and saved programs. It serializes builds in the same directory and stages new files before replacing the previous programs. Use separate directories for simultaneous validations to keep their logs separate. Run both suites and the comparison each time, regenerating the RODAS logs whenever their scenario changes.
+
 [lena-pool]: https://gitlab.com/cttc-lena/nr/-/blob/d69b728da75e9be36a2f25f9e141106fef78ecf6/model/sidelink/nr-sl-comm-resource-pool.cc#L513
 [lena-sensing]: https://gitlab.com/cttc-lena/nr/-/blob/d69b728da75e9be36a2f25f9e141106fef78ecf6/test/sidelink/nr-sl-sensing-test.cc
 [lena-verification]: https://gitlab.com/cttc-lena/nr/-/blob/d69b728da75e9be36a2f25f9e141106fef78ecf6/test/sidelink/nr-sl-sensing-verification-test.cc

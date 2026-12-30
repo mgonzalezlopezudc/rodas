@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Build or reuse a private Simu5G tree. Print its absolute path on stdout."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent.parent
+TOOLS = ('make', 'git', 'python3', 'clang', 'clang++', 'gcc', 'g++', 'cc', 'c++',
+         'ccache', 'ld', 'ld.lld', 'ar', 'as', 'opp_makemake', 'opp_msgtool', 'opp_featuretool')
+
+
+def digest_file(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def inventory(path, exclude=(), include=None):
+    """Record names, link targets and file contents, without following links."""
+    result = {}
+    for base, dirs, files in os.walk(path, followlinks=False):
+        dirs[:] = sorted(d for d in dirs if d not in exclude)
+        for name in sorted(dirs + files):
+            p = Path(base) / name
+            rel = str(p.relative_to(path))
+            if p.is_symlink():
+                result[rel] = ['link', os.readlink(p)]
+            elif p.is_file():
+                if include is not None and not include(p):
+                    continue
+                result[rel] = ['file', digest_file(p), p.stat().st_mode & 0o777]
+            elif not p.is_dir():
+                raise ValueError(f'unsupported file in input: {p}')
+    return result
+
+
+def regular_file(path):
+    return path.is_file() and not path.is_symlink()
+
+
+def run(cmd, **kwargs):
+    return subprocess.run(cmd, check=True, **kwargs)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('cache', help='private persistent cache directory')
+    parser.add_argument('variant', choices=('stock', 'extended'))
+    parser.add_argument('mode', choices=('debug', 'release'))
+    parser.add_argument('--jobs', type=int, default=1)
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error('--jobs must be positive')
+    makemake = shutil.which('opp_makemake')
+    if not os.environ.get('INET_ROOT') or not makemake:
+        parser.error('source RODAS setenv with built OMNeT++ and INET frameworks first')
+    inet = Path(os.environ['INET_ROOT']).resolve()
+    omnet = Path(os.environ.get('OMNETPP_ROOT') or Path(makemake).resolve().parents[1]).resolve()
+    suffix = '_dbg' if args.mode == 'debug' else ''
+    omnet_libs = [omnet / f'lib/libopp{name}{suffix}.so' for name in ('sim', 'envir', 'common', 'nedxml')]
+    for p in (inet / 'src/inet/features.h', inet / f'src/libINET{suffix}.so',
+              omnet / 'Makefile.inc', omnet / 'bin/opp_makemake', omnet / 'include', *omnet_libs):
+        if not p.exists():
+            raise ValueError(f'missing build input: {p}')
+    extended = (inet / 'src/inet/physicallayer/wireless/ieee80211/mode/Ieee80211NgvMode.h').is_file()
+    if extended != (args.variant == 'extended'):
+        raise ValueError('variant does not match INET_ROOT')
+    if not os.path.samefile(makemake, omnet / 'bin/opp_makemake'):
+        raise ValueError('source the selected OMNeT++ environment first')
+    # Build with a small, explicit environment so unrelated session state,
+    # credentials and disposable RODAS paths do not change the cache key.
+    names = ('HOME', 'USER', 'LANG', 'LC_ALL', 'LD_LIBRARY_PATH',
+             'PKG_CONFIG_PATH', 'CC', 'CXX', 'CFLAGS', 'CXXFLAGS', 'CPPFLAGS',
+             'LDFLAGS', 'CFLAGS_EXTRA', 'LDFLAGS_EXTRA',
+             'CCACHE_DIR', 'CCACHE_BASEDIR', 'CCACHE_DISABLE', 'CCACHE_CONFIGPATH')
+    env = {name: os.environ[name] for name in names if name in os.environ}
+    tool_dirs = {str(Path(path).parent) for name in TOOLS if (path := shutil.which(name))}
+    env['PATH'] = os.pathsep.join(p for p in os.get_exec_path() if p in tool_dirs) + os.pathsep + os.defpath
+    env['INET_ROOT'], env['OMNETPP_ROOT'] = str(inet), str(omnet)
+    # The package database covers the normal distribution compiler and system
+    # libraries. Refuse systems for which that information is unavailable.
+    def inputs():
+        packages = run(['dpkg-query', '-W', '-f=${binary:Package}=${Version}\\n'],
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.decode()
+        if not packages:
+            raise ValueError('empty package inventory')
+        tools = {}
+        for name in TOOLS:
+            executable = shutil.which(name, path=env['PATH'])
+            if executable:
+                tools[name] = [str(Path(executable).resolve()), digest_file(Path(executable))]
+        if not all(name in tools for name in ('make', 'git', 'opp_makemake', 'opp_msgtool', 'opp_featuretool')):
+            raise ValueError('missing build tools on PATH')
+        return {'helper': digest_file(Path(__file__)), 'variant': args.variant, 'mode': args.mode,
+                'prepare': digest_file(ROOT / '_scripts/prepare-simu5g'),
+                'fetch': digest_file(ROOT / '_scripts/ci-fetch'),
+                'patch': digest_file(ROOT / 'integrations/simu5g/inet-4.8.patch'),
+                'environment': env, 'packages': hashlib.sha256(packages.encode()).hexdigest(),
+                'tools': tools, 'inet_path': str(inet), 'omnet_path': str(omnet),
+                'inet_src': inventory(inet / 'src', ('.git', 'out'),
+                    lambda p: p.suffix.lower() not in ('.so', '.a', '.o', '.d') or p.name == f'libINET{suffix}.so'),
+                'omnet_makefile': digest_file(omnet / 'Makefile.inc'),
+                'omnet_include': inventory(omnet / 'include'),
+                'omnet_lib': {p.name: digest_file(p) for p in omnet_libs}}
+
+    cache = Path(args.cache).expanduser().resolve()
+    cache.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if cache.stat().st_uid != os.getuid() or cache.stat().st_mode & 0o022:
+        raise ValueError('cache must be owned by you and not group/world writable')
+    # Different variants and modes can still build in parallel.
+    with (cache / f'.{args.variant}-{args.mode}.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        before = inputs()
+        key = hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest()
+        pointer = cache / (key + '.entry')
+        try:
+            name = pointer.read_text().strip()
+            if not name.startswith(key + '-') or '/' in name:
+                raise ValueError('invalid cache pointer')
+            entry = cache / name
+            tree = entry / 'source'
+            saved = json.loads((entry / 'manifest.json').read_text())
+            if (saved == inventory(tree, ('.git', 'out'))
+                    and regular_file(tree / f'src/libsimu5g{suffix}.so')
+                    and regular_file(tree / 'src/simu5g/common/features.h')):
+                print(f'Simu5G cache hit: {key}', file=sys.stderr)
+                print(tree)
+                return
+            print(f'Changed cache entry left in place: {entry}', file=sys.stderr)
+        except (OSError, ValueError):
+            if pointer.exists():
+                print(f'Incomplete cache entry left in place for {key}', file=sys.stderr)
+        entry = Path(tempfile.mkdtemp(prefix=key + '-', dir=cache))
+        tree = entry / 'source'
+        manifest = entry / 'manifest.json'
+        try:
+            run([str(ROOT / '_scripts/prepare-simu5g'), str(tree), args.variant], env=env, stdout=sys.stderr)
+            run(['make', '-C', str(tree), f'MODE={args.mode}', f'-j{args.jobs}'], env=env, stdout=sys.stderr)
+            if not regular_file(tree / f'src/libsimu5g{suffix}.so') or not regular_file(tree / 'src/simu5g/common/features.h'):
+                raise ValueError('build did not produce the expected library and features header')
+            missing = [p for p in (tree / 'src').rglob('*.msg') if not regular_file(p.with_name(p.stem + '_m.h'))]
+            if missing:
+                raise ValueError(f'generated message header missing for {missing[0]}')
+            if inputs() != before:
+                raise ValueError('framework inputs changed during the build')
+            shutil.rmtree(tree / 'out', ignore_errors=True)
+            manifest.write_text(json.dumps(inventory(tree, ('.git', 'out')), sort_keys=True))
+            temporary_pointer = entry / 'pointer'
+            temporary_pointer.write_text(entry.name + '\n')
+            os.replace(temporary_pointer, pointer)
+        except BaseException:
+            shutil.rmtree(entry)
+            raise
+        print(f'Simu5G cache built: {key}', file=sys.stderr)
+        print(tree)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(f'build-simu5g: {error}', file=sys.stderr)
+        sys.exit(1)

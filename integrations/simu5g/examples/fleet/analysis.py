@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 from scipy.stats import t as student
 
 from campaign import PATHS, digest
+import snapshot
 from traffic import LOAD
 
 
@@ -108,11 +109,12 @@ def measures(offers, arrivals, horizon, speeds):
                 age_ms=average(age), projected_m=average(distances))
 
 
-def trial(folder, case, periods):
+def trial(folder, case, periods, plan):
     meta = json.loads((folder / "trial.json").read_text())
     road, cars, seed = case
     check((meta["scenario"], meta["cars"], meta["seed"], meta["periods"]) == (*case, periods), folder)
     check(set(meta["runs"]) == set(PATHS), folder)
+    check(meta.get("plan") == plan, folder)
     for name in ("traffic.csv", "mobility.csv", "motion.txt", "collisions.xml"):
         check(meta["inputs"][name] == digest(folder / name), folder / name)
     collisions = len(ET.parse(folder / "collisions.xml").findall("collision"))
@@ -123,8 +125,11 @@ def trial(folder, case, periods):
     paths = {}
     for path, run in meta["runs"].items():
         target = folder / path
-        check(digest(target / "events.csv") == run["sha256"] and run["id"].startswith(path + "-0-")
-              and f"Assigned runID={run['id']}\n" in (target / "run.log").read_text(), target)
+        if plan:
+            check(snapshot.reusable(target, run), target)
+        else:
+            check(digest(target / "events.csv") == run["sha256"] and run["id"].startswith(path + "-0-")
+                  and f"Assigned runID={run['id']}\n" in (target / "run.log").read_text(), target)
         paths[path] = deliveries(target, offers, horizon)
     g5, uu = paths["G5"][0], paths["Uu"][0]
     paths["Hybrid"] = {k: min(p[k] for p in (g5, uu) if k in p) for k in g5.keys() | uu.keys()}, None
@@ -159,6 +164,9 @@ def main():
     for root, manifest in zip(args.campaigns, manifests):
         for key in ("libraries", "sumo"):
             check(manifest[key] == manifests[0][key], root)
+        check(manifest.get("runtime") == manifests[0].get("runtime"), root)
+        plan = snapshot.plan_id(manifest) if "runtime" in manifest else None
+        check(manifest.get("plan") == plan, root)
         design = manifest["args"]
         expected = set(product(design["roads"], design["sizes"], design["seeds"]))
         check(expected == {tuple(case) for case in manifest["cases"]}, root)
@@ -168,7 +176,7 @@ def main():
             check(tuple(case) not in cases, case)
             cases.add(tuple(case))
             folder = root / "{}-{}-{}".format(*case)
-            records.extend(trial(folder, case, periods))
+            records.extend(trial(folder, case, periods, plan))
             provenance.append(json.loads((folder / "trial.json").read_text()))
     for r in records:
         groups[r["road"], r["cars"], r["kind"], r["path"]].append(r)

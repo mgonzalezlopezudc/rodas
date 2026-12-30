@@ -24,3 +24,40 @@ that upstream describes as demonstrative and that closes an initialization
 cycle with stock INET 4.8. The same change is proposed in
 [Simu5G PR 362](https://github.com/Unipisa/Simu5G/pull/362). See [the integration guide](../integrations/simu5g/README.md)
 for the scenarios and their modeling limits.
+
+## Optional local build reuse
+
+When several RODAS worktrees share the same built OMNeT++ and INET trees,
+they can also share a Simu5G build. Use a private cache on a Debian-based
+system with Python 3.11 or later. Run the following in Bash from the
+RODAS root after setting any framework overrides.
+
+```bash
+source setenv || exit 1
+variant=stock
+if [[ $("$INET_ROOT/bin/inet_version") == 4.7.0 ]]; then variant=extended; fi
+SIMU5G_ROOT=$(_scripts/build-simu5g "$HOME/.cache/rodas-simu5g" "$variant" release --jobs 4) || exit 1
+export SIMU5G_ROOT
+make simu5g MODE=release -j4
+```
+
+The helper prints the selected directory on stdout and progress on stderr.
+On a miss it uses the same pinned source and stock patch as the fresh build
+above. Keep the build mode consistent across projects. Requests for the same
+variant and mode wait for each other, while different variants or modes may
+build concurrently.
+
+The helper checks the framework paths, INET sources and selected library,
+OMNeT++ headers, build settings and selected libraries, preparation scripts,
+patch, build tools, selected environment variables and Debian package versions.
+It repeats these checks before publishing a build. On a hit it compares the
+retained tree with its recorded contents, including the library and generated
+headers. A changed entry stays in place while the helper builds a replacement
+at a new path. Treat returned trees as read-only and delete unused entries
+only when their consumers have finished.
+
+The helper restricts the build environment to reduce misses between shells.
+Use a fresh build for custom toolchains, flags that refer to external inputs
+or locally edited system headers and libraries. Package versions alone cannot
+identify these changes. Only use a cache you control, since the simulation
+will execute its binaries.
