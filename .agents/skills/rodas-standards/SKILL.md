@@ -9,21 +9,21 @@ Start with the requested edition, role and operating conditions. For a black-box
 
 ## Locate the source
 
-From the RODAS root, use the supplied archive path or look for the sibling `../inet-standards`. If a linked worktree has no sibling archive, use `git worktree list` to locate the main checkout and check beside it. Use `process-standards` on PATH or look for `standards-tools/bin/process-standards` beside the archive. Inspect the relevant `processed/<index>/corpus.json` for the document ID, source and edition.
+From the RODAS root, use the supplied archive path or look for the sibling `../rodas-standards`. If a linked worktree has no sibling archive, use `git worktree list` to locate the main checkout and check beside it. Use `process-standards` on PATH or look for `standards-tools/bin/process-standards` beside the archive. Find originals in `source/<organization>/` and check `processed/<organization>/corpus.json` for the document ID, source and edition.
 
 | Subject | Index under `processed/` |
 | --- | --- |
-| CAN, FlexRay, LIN | `iso-11898-1-2024`, `flexray`, `lin` |
+| CAN, FlexRay, LIN | `iso`, `bosch`, `flexray`, `lin` |
 | IEEE networking and time synchronization | `ieee` |
-| ETSI ITS specifications and message definitions | `etsi`, `etsi-asn1` |
-| 5G NR and AUTOSAR | `etsi-nr`, `autosar` |
+| ETSI ITS specifications, ASN.1 message definitions and 5G NR | `etsi` |
+| AUTOSAR | `autosar` |
 
 For example, check the exact LIN source before retrieving its checksum clause.
 
 ```bash
-archive=$(realpath -e ../inet-standards) || exit 1
+archive=$(realpath -e ../rodas-standards) || exit 1
 index="$archive/processed/lin"
-source_file="$archive/LIN_Specification_Package_2.2A.pdf"
+source_file="$archive/source/lin/LIN_Specification_Package_2.2A.pdf"
 process-standards check-clauses --clause "$source_file" "$index" lin-2.2a 2.3.1.5 || exit 1
 process-standards get clause 2.3.1.5 --document lin-2.2a --output "$index"
 ```
