@@ -1,0 +1,14 @@
+mode,fixture,sha256,exit,groups,native_runs,command
+debug,tests/misc/cellular/check_pc5_27.py,7b5678d2317a1a2bb139addd9e59f6c29dbc302c79b25de283501e969bc23b9a,0,inet launcher pc5,,python3 tests/misc/cellular/check_pc5_27.py --mode debug
+debug,tests/misc/cellular/check_pc5_28.py,210e4bc1c98e059f6fba0affcdd8ddb95930d42cd38f7605dc43fdd6a2004955,0,inet launcher pc5,,python3 tests/misc/cellular/check_pc5_28.py --mode debug
+debug,tests/misc/cellular/check_pc5_29.py,184ee655f07170ef2eb4739e7fcfcb1fe1c013e4d52af127f0e2f55dad97b1be,0,inet launcher pc5,,python3 tests/misc/cellular/check_pc5_29.py --mode debug
+debug,tests/misc/cellular/check_pc5_30.py,9a234d2305e3c3b5fda3a01f22ad8537779cba8ef0aba0994b6482f2b8a523ce,0,inet launcher pc5,,python3 tests/misc/cellular/check_pc5_30.py --mode debug
+debug,tests/misc/cellular/check_pc5_messages.py,d5ee8d8bab8b68465fbb152f781be5d425610cadfbf0f971954ba98e2970d706,0,inet launcher pc5,,python3 tests/misc/cellular/check_pc5_messages.py --mode debug
+debug,tests/misc/cellular/check_sidelink.py,0908caa0b3a1f387e10fccb5cde07c3cb061c9d8a116af54c8bdfe70730db8d5,0,inet launcher pc5,,python3 tests/misc/cellular/check_sidelink.py --mode debug
+release,tests/misc/cellular/check_pc5_27.py,7b5678d2317a1a2bb139addd9e59f6c29dbc302c79b25de283501e969bc23b9a,0,inet launcher pc5,,python3 tests/misc/cellular/check_pc5_27.py --mode release
+release,tests/misc/cellular/check_pc5_28.py,210e4bc1c98e059f6fba0affcdd8ddb95930d42cd38f7605dc43fdd6a2004955,0,inet launcher pc5,,python3 tests/misc/cellular/check_pc5_28.py --mode release
+release,tests/misc/cellular/check_pc5_29.py,184ee655f07170ef2eb4739e7fcfcb1fe1c013e4d52af127f0e2f55dad97b1be,0,inet launcher pc5,,python3 tests/misc/cellular/check_pc5_29.py --mode release
+release,tests/misc/cellular/check_pc5_30.py,9a234d2305e3c3b5fda3a01f22ad8537779cba8ef0aba0994b6482f2b8a523ce,0,inet launcher pc5,,python3 tests/misc/cellular/check_pc5_30.py --mode release
+reference,tests/misc/cellular/check_pc5_capacity_table.py,2abb4febd3b7a46821445759eda67b454f0ee5bb8fc9114f15d46c04410e1aff,0,reference,,python3 tests/misc/cellular/check_pc5_capacity_table.py out/reviews32/native-tbs
+release,tests/misc/cellular/check_pc5_messages.py,d5ee8d8bab8b68465fbb152f781be5d425610cadfbf0f971954ba98e2970d706,0,inet launcher pc5,,python3 tests/misc/cellular/check_pc5_messages.py --mode release
+release,tests/misc/cellular/check_sidelink.py,0908caa0b3a1f387e10fccb5cde07c3cb061c9d8a116af54c8bdfe70730db8d5,0,inet launcher pc5,,python3 tests/misc/cellular/check_sidelink.py --mode release

@@ -1,0 +1,76 @@
+%description:
+Concurrent SOME/IP-TP clients, invalid spans and descending duplicate handling
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+
+%activity:
+using namespace inet::someip;
+auto require = [](bool ok, const char *detail) {
+    if (!ok)
+        throw cRuntimeError("Failed %s", detail);
+};
+struct Client { uint32_t ip; uint16_t port, id; uint8_t tag; };
+const Client a{1, 30502, 7, 10}, b{1, 30503, 7, 20}, c{1, 30502, 8, 30}, d{2, 30502, 7, 40};
+auto send = [](Assembler& receiver, Client peer, uint32_t header, Bytes data, uint16_t session = 1) {
+    Frame frame{0x1234, 0x3210, peer.id, session, 0x20, 0,
+                {uint8_t(header >> 24), uint8_t(header >> 16), uint8_t(header >> 8), uint8_t(header)}};
+    frame.payload.insert(frame.payload.end(), data.begin(), data.end());
+    return receiver.accept(peer.ip, peer.port, frame, 0);
+};
+auto complete = [](const std::optional<Frame>& result, Client peer, uint16_t session, Bytes expected) {
+    return result && result->service == 0x1234 && result->method == 0x3210 &&
+           result->client == peer.id && result->session == session && result->type == 0 &&
+           result->code == 0 && result->payload == expected;
+};
+for (unsigned reserved = 0; reserved <= 14; reserved += 2) {
+    Assembler receiver(0x1234, 0x3210, 0, {48, 4});
+    for (auto peer : {a, b, c, d})
+        require(!send(receiver, peer, 1 | reserved, Bytes(16, peer.tag)), "premature prefix");
+    for (auto peer : {b, d, a, c})
+        require(!send(receiver, peer, 17 | (reserved ^ 6), Bytes(16, peer.tag + 2)), "premature middle");
+    for (auto peer : {c, b, d, a}) {
+        Bytes expected(16, peer.tag);
+        expected.insert(expected.end(), 16, peer.tag + 2);
+        expected.push_back(peer.tag + 1);
+        require(complete(send(receiver, peer, 32 | (reserved ^ 14), {uint8_t(peer.tag + 1)}), peer, 1, expected),
+                "client isolation or reserved field");
+    }
+}
+for (int fault = 0; fault < 4; ++fault) {
+    Assembler receiver(0x1234, 0x3210, 0, {48, 2});
+    require(!send(receiver, a, 1, Bytes(16, 1)), "first client starts");
+    require(!send(receiver, b, 32, Bytes(16, 4)), "second client starts backwards");
+    if (fault == 0)
+        require(!send(receiver, a, 32, Bytes(16, 1)), "gap at capacity");
+    else if (fault == 1)
+        require(!send(receiver, a, 16, {}), "empty final");
+    else if (fault == 2)
+        require(!send(receiver, a, 0xfffffff0, {1}), "large offset");
+    else
+        require(!send(receiver, a, 17, Bytes(15, 1)), "misaligned nonfinal");
+    require(!send(receiver, a, 17, Bytes(16, 1)), "late middle");
+    require(!send(receiver, a, 32, Bytes(16, 1)), "old prefix must be gone");
+    require(complete(send(receiver, b, 1, Bytes(32, 4)), b, 1, Bytes(48, 4)), "other client survives");
+    require(!send(receiver, a, 1, Bytes(32, 5), 2), "fresh start");
+    require(complete(send(receiver, a, 32, Bytes(16, 5), 2), a, 2, Bytes(48, 5)), "fresh completion");
+}
+for (bool cancel : {false, true}) {
+    for (size_t changed : {0, 15}) {
+        Assembler receiver(0x1234, 0x3210, 0, {32, 1, cancel});
+        require(!send(receiver, a, 16, Bytes(16, 8)), "last piece first");
+        Bytes replacement(16, 8);
+        replacement[changed] = 9;
+        require(!send(receiver, a, 16, replacement), "changed duplicate");
+        auto result = send(receiver, a, 1, Bytes(16, 7));
+        Bytes expected(16, 7);
+        expected.insert(expected.end(), replacement.begin(), replacement.end());
+        require(cancel ? !result : complete(result, a, 1, expected), "descending conflict");
+        require(!send(receiver, a, 16, replacement), "no replay completion");
+        require(!send(receiver, a, 1, Bytes(16, 7)), "no replay after conflict");
+    }
+}
+EV << "Verified TP isolation\n";
+
+%contains: stdout
+Verified TP isolation

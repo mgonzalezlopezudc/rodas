@@ -1,0 +1,10 @@
+mode,fixture,sha256,exit,groups,native_runs,command
+debug,tests/unit/DiagnosticWire_1.test,6a39210d342cc040e815e42afe5906948c53f18ce028ea35ca16508e3a51232b,0,inet native autosar can isotp codec,,MODE=debug tests/run-test tests/unit/DiagnosticWire_1.test
+debug,tests/unit/E2eProtection_1.test,050828cdc371156cf151cc49c9e06389f07c6c148070cda7887a88593cb10c5f,0,inet native autosar can isotp codec,,MODE=debug tests/run-test tests/unit/E2eProtection_1.test
+release,examples/automotive/authentication/check_autosar27.py,0f8445479b86f7e47f1ca32e71e6e13efd9cb4baeaa6b64d5d6e59f1e93f3f6d,0,inet launcher autosar can isotp codec,,python3 examples/automotive/authentication/check_autosar27.py
+release,examples/automotive/authentication/check_autosar28.py,5b62607ccafcb9139713b997351c85ea8ea78fe09314c6eb0b33b04936b91451,0,inet launcher autosar can isotp codec,,python3 examples/automotive/authentication/check_autosar28.py
+release,examples/automotive/authentication/check_control_edges.py,46a0b8c7c6f9c52c60d8ad63c42b77b723dc4595398ef336eeee7a6cab40ba7a,0,inet launcher autosar can isotp codec,,python3 examples/automotive/authentication/check_control_edges.py
+release,examples/automotive/authentication/check_sync29.py,c5dbc854f6d903084d1d19f3ab4cc4719c5b0a44b02d81f4c15265c594a74289,0,inet launcher autosar can isotp codec,,python3 examples/automotive/authentication/check_sync29.py
+release,examples/automotive/authentication/check_sync30.py,e97cb2243bdb3237a75b0a9a1598c7632dd1f3af26fe1832a296246009260c8f,0,inet launcher autosar can isotp codec,,python3 examples/automotive/authentication/check_sync30.py
+release,tests/unit/DiagnosticWire_1.test,6a39210d342cc040e815e42afe5906948c53f18ce028ea35ca16508e3a51232b,0,inet native autosar can isotp codec,,MODE=release tests/run-test tests/unit/DiagnosticWire_1.test
+release,tests/unit/E2eProtection_1.test,050828cdc371156cf151cc49c9e06389f07c6c148070cda7887a88593cb10c5f,0,inet native autosar can isotp codec,,MODE=release tests/run-test tests/unit/E2eProtection_1.test

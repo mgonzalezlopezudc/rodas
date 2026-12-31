@@ -1,5 +1,14 @@
 # Independent test reviews
 
+[Reviews 32–44](black-box/34/README.md) link executions to 217 of 227 assessments.
+The series covers [SOME/IP-TP sender policy](black-box/32/README.md),
+[receiver isolation](black-box/33/README.md), [CAN errors](black-box/35/README.md),
+[redundancy and rollover](black-box/36/README.md), [duplex links and clocks](black-box/37/README.md),
+[ISO-TP WAIT budgets](black-box/38/README.md), [FlexRay timing](black-box/39/README.md),
+[PC5 selection](black-box/40/README.md), [AUTOSAR](black-box/41/README.md),
+[ITS-G5](black-box/42/README.md), [J1939](black-box/43/README.md) and
+[electrical model sensitivity](black-box/44/README.md).
+
 [Review 31](black-box/31/README.md) checks serialized SOME/IP-TP responses around the two-segment boundary. Four unit fixtures and the wheel-event capture checker passed in both extended builds.
 
 [Review 30](black-box/30/README.md) verifies the extended Flow Control target and two bounded PC5 encodings. It also examines bridge scale, clock handover, diagnostic broadcasts, distributed shutdown, trust updates and an offline waveform replay.

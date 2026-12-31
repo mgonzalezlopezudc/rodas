@@ -1,11 +1,12 @@
 # RODAS test status and quality
 
-**[Review 31](reports/black-box/31/README.md) adds an independently reviewed SOME/IP-TP sender check.** The [standards assessment](reports/conformance/README.md) distinguishes the seven unresolved test claims from open requirements across protocol roles. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
+**[Reviews 32–44](reports/black-box/34/README.md) bring the number of assessments with execution evidence to 217 of 227.** Five new tests received independent reviews. The [standards assessment](reports/conformance/README.md) distinguishes the seven unresolved test claims from open requirements across protocol roles. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
 
 ## Execution evidence
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Standards reviews 32–44, 31 December 2026](reports/black-box/34/README.md) | Five new tests passed in both builds. | [Sender permission](reports/black-box/32/README.md), [concurrent reassembly](reports/black-box/33/README.md), [redundant paths](reports/black-box/36/README.md), [duplex timing](reports/black-box/37/README.md) and [WAIT budgets](reports/black-box/38/README.md). |
 | [SOME/IP-TP boundary and captures, 31 December 2026](reports/black-box/31/README.md) | Four unit fixtures and the capture checker passed in extended debug and release. | Seven serialized pieces across three response lengths. The capture checks event headers and delivery counts separately. |
 | [Bridge, handover and receiver evidence, 30 December 2026](reports/black-box/30/README.md) | All 225 native fixtures passed in release and debug, along with 30 release checkers and two debug PC5 checks. | Indexed gates, clock recovery, PC5 signaling, CAN diagnostics, network readiness, freshness, revocation and waveform replay. |
 | [Vehicle networks and receiver behavior, 30 December 2026](reports/black-box/29/README.md) | All 224 native fixtures passed in release and debug, along with 21 release checkers and a debug repeat of the new PC5 checker. | Bidirectional streams, multicast lookups, Announce qualification, sidelink control bits, Linux transport, paired shutdown, freshness and key revocation. |
@@ -70,16 +71,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**125 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
+**130 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
-| Supported | 36 | 336 |
-| Regression | 199 | 940 |
-| Mixed | 89 | — |
+| Supported | 37 | 341 |
+| Regression | 202 | 945 |
+| Mixed | 90 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **331** | **1283** |
+| **Total** | **336** | **1293** |
 
 ## Open claims
 
@@ -169,22 +170,22 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`showcases/wireless/itsg5/replay`](#showcaseswirelessitsg5replay) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`showcases/wireless/itsg5/salzburg`](#showcaseswirelessitsg5salzburg) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests`](#tests) | 1 | 0 | 1 | 0 | 0 | 0 |
-| [`tests/misc/automotive`](#testsmiscautomotive) | 7 | 0 | 7 | 0 | 0 | 0 |
+| [`tests/misc/automotive`](#testsmiscautomotive) | 9 | 0 | 9 | 0 | 0 | 0 |
 | [`tests/misc/cellular`](#testsmisccellular) | 9 | 1 | 7 | 1 | 0 | 0 |
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
-| [`tests/misc/someip`](#testsmiscsomeip) | 1 | 0 | 0 | 1 | 0 | 0 |
+| [`tests/misc/someip`](#testsmiscsomeip) | 2 | 1 | 0 | 1 | 0 | 0 |
 | [`tests/misc/sumo`](#testsmiscsumo) | 31 | 0 | 30 | 1 | 0 | 0 |
 | [`tests/module`](#testsmodule) | 22 | 0 | 21 | 1 | 0 | 0 |
 | [`tests/protocol/can`](#testsprotocolcan) | 41 | 5 | 8 | 28 | 0 | 0 |
 | [`tests/protocol/flexray`](#testsprotocolflexray) | 70 | 28 | 28 | 14 | 0 | 0 |
-| [`tests/protocol/isotp`](#testsprotocolisotp) | 12 | 1 | 6 | 3 | 0 | 2 |
+| [`tests/protocol/isotp`](#testsprotocolisotp) | 13 | 1 | 7 | 3 | 0 | 2 |
 | [`tests/protocol/itsg5`](#testsprotocolitsg5) | 14 | 0 | 3 | 8 | 0 | 3 |
 | [`tests/protocol/itsg5/vanetza`](#testsprotocolitsg5vanetza) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/protocol/lin`](#testsprotocollin) | 3 | 0 | 0 | 3 | 0 | 0 |
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 7 | 0 | 7 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 25 | 1 | 12 | 12 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 26 | 1 | 12 | 13 | 0 | 0 |
 
 ### `examples/automotive`
 
@@ -455,9 +456,11 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
+| [check_duplex.py](misc/automotive/check_duplex.py) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Observe overlapping opposite transmissions on a 100 Mbps bridge to station link and separate them by changing the server launch |
 | [check_ethernet28.py](misc/automotive/check_ethernet28.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Simultaneous ATS and two CBS bursts with swapped destination ports |
 | [check_facilities_peer.py](misc/automotive/check_facilities_peer.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Independent encoding of captured CAM |
 | [check_profiles.py](misc/automotive/check_profiles.py) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Repeat request during normal operation |
+| [check_redundancy.py](misc/automotive/check_redundancy.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Separate the configured wheel stream from camera and radar traffic on two zonal paths |
 | [check_stream_identity.py](misc/automotive/check_stream_identity.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Distinct path lengths |
 | [check_tsn27.py](misc/automotive/check_tsn27.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | 64 end-station filters and SDU boundary |
 | [check_tsn29.py](misc/automotive/check_tsn29.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Bidirectional VLAN admission for untagged, priority tagged, and VLAN 10 frames |
@@ -487,6 +490,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
+| [check_policy.py](misc/someip/check_policy.py) | gpt-6.2-sol | Supported | 2 | 0 | 0 | Segment wheel telemetry only when enabled in the configured unicast scenario |
 | [check_tp.py](misc/someip/check_tp.py) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | Distinct sessions per segmented wheel event |
 
 ### `tests/misc/sumo`
@@ -689,6 +693,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [Iso15765WrongSequence.test](protocol/isotp/Iso15765WrongSequence.test) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Reject a skipped or repeated consecutive frame and accept a fresh segmented message |
 | [IsoTpLinkLengths.test](protocol/isotp/IsoTpLinkLengths.test) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Malformed FFs during reassembly |
 | [IsoTpPciAndTiming.test](protocol/isotp/IsoTpPciAndTiming.test) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Compact and escaped First Frame lengths at 4095 and 4096 bytes |
+| [IsoTpWaitLimit.test](protocol/isotp/IsoTpWaitLimit.test) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Apply sender WAIT budgets of zero and two to five WAIT and CTS sequences for a 16-byte Classical CAN transfer |
 
 ### `tests/protocol/itsg5`
 
@@ -783,6 +788,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [SomeIpMessageTypes_1.test](unit/SomeIpMessageTypes_1.test) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | Plain and segmented message type octets |
 | [SomeIpReassembly_1.test](unit/SomeIpReassembly_1.test) | gpt-6.2-sol | Mixed | 4 | 1 | 0 | Active session boundaries and rejection of zero |
 | [SomeIpTpBoundary_1.test](unit/SomeIpTpBoundary_1.test) | gpt-6.1-terra | Supported | 1 | 0 | 0 | Serialized TP response bytes across two full payload segments |
+| [SomeIpTpIsolation_1.test](unit/SomeIpTpIsolation_1.test) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | Reassemble four concurrent requests distinguished by IP address or port or client ID while ignoring the reserved bits |
 | [SomeIpTransport_1.test](unit/SomeIpTransport_1.test) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Subscription option index and selected fields |
 | [SumoRoadGeometry.test](unit/SumoRoadGeometry.test) | Baseline | Regression | 0 | 4 | 0 | Normal lane and junction geometry retains signed XY and drops elevation without reapplying offset |
 | [VamCodec_1.test](unit/VamCodec_1.test) | gpt-6.1-terra | Mixed | 1 | 3 | 0 | Encode one cyclist VAM and read its principal fields |

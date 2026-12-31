@@ -11,6 +11,9 @@ simple WheelSpeed extends SimpleModule like IApp
         bool provider = default(false);
         string peer = default("server");
         string transport = default("udp") @enum(udp,tp,tcp);
+        // The protected telemetry message exceeds one UDP payload. A provider
+        // without segmentation permission drops it before sending any pieces.
+        bool tpSegmentationEnabled = default(true);
         // Receiver policy for protected telemetry, including the E2E header.
         int tpMaxPayloadBytes = default(65528);
         bool tpCancelOnConflict = default(false);
@@ -28,12 +31,14 @@ simple WheelSpeed extends SimpleModule like IApp
         double offerInterval @unit(s) = default(400ms);
         double samplePeriod @unit(s) = default(10ms);
         @signal[sampleCreated](type=long);
+        @signal[tpRejectedBytes](type=long);
         @signal[sampleAccepted](type=long);
         @signal[sampleDelay](type=simtime_t);
         @signal[subscriptionCount](type=long);
         @signal[subscribeSent](type=long);
         @signal[rebootDetected](type=long);
         @statistic[sampleCreated](record=count,vector);
+        @statistic[tpRejectedBytes](record=vector);
         @statistic[sampleAccepted](record=count,vector);
         @statistic[sampleDelay](record=vector; unit=s);
         @statistic[subscriptionCount](record=vector);

@@ -1,0 +1,21 @@
+mode,fixture,sha256,exit,groups,native_runs,command
+debug,examples/automotive/lin/check.py,b1e81a0f0beaf6239dc9aee75e8379242c5470da18a1131d7e026997ca4a7961,0,inet launcher lin,,python3 examples/automotive/lin/check.py --debug
+debug,examples/automotive/signals/check.py,42573be1a7d431686746fcbcadf9d41cc7ec62c6e9b6b41f105a6909c0005427,0,inet launcher signals can,,python3 examples/automotive/signals/check.py --debug
+python,python/rodas/automotive/test_fibex.py,4dc2ab019963eb6338928dd7e83c7d42dbc017372dc6cfb1d82b92a54eb0c516,0,fibex,,python3 -m unittest discover -s python/rodas/automotive -p test_fibex.py -v
+python,python/rodas/automotive/test_t1s.py,f7489d362e10f084ab05e2bdb72e189c4459b366ea8d692cd6f97c09e5c57f77,0,t1s,,python3 -m unittest discover -s python/rodas/automotive -p test_t1s.py -v
+release,examples/automotive/authentication/check.py,829e80f6d3203c84023cf46716c59772a47919665b62cafc545189da8c47882b,0,inet launcher autosar can,,python3 examples/automotive/authentication/check.py
+release,examples/automotive/authentication/check_reservation.py,63eaca804d5588609968f3cf003c33315b613ba025fb5a8d19157594c8cf1228,0,inet launcher autosar can,,python3 examples/automotive/authentication/check_reservation.py
+release,examples/automotive/backbone/check.py,457f956621dfd447f571231243e49524f3254669cf699a5b6395524affbae262,0,inet launcher clock tsn,,python3 examples/automotive/backbone/check.py
+release,examples/automotive/check_timing_transport.py,377f816fc14613aa194b3052bddf566da94f2f79399a64019dd194075ea952ad,0,inet launcher clock j1939 can zonal codec,,python3 examples/automotive/check_timing_transport.py
+release,examples/automotive/edge/check.py,4c840c220916b632e9ce829d947506b17fc0059bb7e4d7585b9a227365561e94,0,inet launcher plca can,,python3 examples/automotive/edge/check.py
+release,examples/automotive/lin/check.py,b1e81a0f0beaf6239dc9aee75e8379242c5470da18a1131d7e026997ca4a7961,0,inet launcher lin,,python3 examples/automotive/lin/check.py
+release,examples/automotive/management/check.py,23c5d8ef913e11c850a066dbf1d1124f6cff6dabf22fca300ecbe6b7088e3a04,0,inet launcher autosar can,,python3 examples/automotive/management/check.py
+release,examples/automotive/management/check_autosar_next.py,14f2aa2787e36b595e62d53d243d4a8451fa77eb7a94400c84da86ac664b221c,0,inet launcher autosar can,,python3 examples/automotive/management/check_autosar_next.py
+release,examples/automotive/policing/check.py,b77e402b2f41b6530272a5c97c49bc083948ad7a92368517cde7e0f9f9358b19,0,inet launcher tsn,,python3 examples/automotive/policing/check.py
+release,examples/automotive/reconnect/check.py,a44ea761b04316d0f590048b8d248ab273df72b7f363fb85f6738eadd389ddb8,0,inet launcher recovery,,python3 examples/automotive/reconnect/check.py
+release,examples/automotive/recovery/check.py,ddfc696276e67aefb9dac7bf57570cead76848131dce3ae27801506167888961,0,inet launcher recovery,,python3 examples/automotive/recovery/check.py
+release,examples/automotive/signals/check.py,42573be1a7d431686746fcbcadf9d41cc7ec62c6e9b6b41f105a6909c0005427,0,inet launcher signals can,,python3 examples/automotive/signals/check.py
+release,tests/misc/automotive/check_profiles.py,d8909d887ed70f5dc2cf8cc29813c960e470abd1869af9ced11db3f92fafc4da,0,inet launcher autosar can tsn,,python3 tests/misc/automotive/check_profiles.py
+release,tests/misc/automotive/check_tsn_boundaries.py,93790d646650a398219cf62ef3868c4d4aff69a5b67a39b1a66c0365a4cbe129,0,inet launcher tsn clock,,python3 tests/misc/automotive/check_tsn_boundaries.py
+release,tests/misc/cellular/check.py,46c442029978f75c8a577a48be06180d74c902584e91ed8e89ae22561df03f2f,0,inet launcher pc5,,python3 tests/misc/cellular/check.py
+release,tests/misc/cellular/check_window.py,f02548602984feb117806ccdc81bbc3c16fc86fd6ec694311f3d8194163743f8,0,inet launcher pc5,,python3 tests/misc/cellular/check_window.py

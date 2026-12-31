@@ -1,0 +1,4 @@
+mode,fixture,sha256,exit,groups,native_runs,command
+release,examples/automotive/j1939/check_abort.py,265a401952c7912122278418b0f0ef8532098bf3d5e42405ea110c862e822595,0,inet launcher can j1939,,python3 examples/automotive/j1939/check_abort.py
+release,examples/automotive/j1939/check_peer29.py,130d507ad9f442648b108f8d53091daccb9786e6ed30013f8a8d3b86ee93ccda,0,inet launcher can j1939,,python3 examples/automotive/j1939/check_peer29.py
+release,examples/automotive/trailer/check_peer30.py,de508f15632c59cc3b57d01bc49c82bb1b824ea2107ebcd2dcbed01853dacd7b,0,inet launcher can j1939,,python3 examples/automotive/trailer/check_peer30.py

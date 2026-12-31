@@ -201,7 +201,7 @@ def execution_history(claims, native, mode, out, inet_tree):
     history = defaultdict(list)
 
     def add(source, build, path, digest, code, dependencies="untracked"):
-        if build not in ("release", "debug") or not re.fullmatch("[0-9a-f]{64}", digest):
+        if build not in ("release", "debug", "python", "reference") or not re.fullmatch("[0-9a-f]{64}", digest):
             raise ValueError(f"Invalid execution record for {path}")
         if any(r["source"] == source and r["mode"] == build for r in history[path]):
             raise ValueError(f"Duplicate execution record for {path}")
@@ -215,7 +215,8 @@ def execution_history(claims, native, mode, out, inet_tree):
     for r in records(archive / "26/executions.csv"):
         add("review 26", r["mode"], r["fixture"], r["sha256"], r["exit"])
     checks = []
-    for review in ("27", "28", "29", "30", "31"):
+    for number in range(27, 45):
+        review = str(number)
         changes = dependency_changes(archive / review, inet_tree, checks)
         for r in records(archive / review / "executions.csv"):
             groups = r["groups"].split()

@@ -1,0 +1,12 @@
+mode,fixture,sha256,exit,groups,native_runs,command
+debug,tests/misc/automotive/check_duplex.py,122789b0141f77ae2875d2e88e1c44c2013344a7c6609f31c4fac18637b4e0ee,0,inet launcher tsn,,python3 tests/misc/automotive/check_duplex.py --mode debug
+debug,tests/module/TsnRegistration29.test,af0eac56d583526752176e59bdb39bb0bcd2d5491084ad0a4911697319a7ea29,0,inet native tsn,,MODE=debug tests/run-test tests/module/TsnRegistration29.test
+release,examples/automotive/backbone/check_announce.py,7f1278cea6360476b7ab5f6c55024cfc1721bc5e65c6fd77f8c428a1a0254a36,0,inet launcher clock,,python3 examples/automotive/backbone/check_announce.py
+release,examples/automotive/backbone/check_clock30.py,84b652ecb9597382005a3b9635eda6a9643578b09060daf5669c08e1df2e4c67,0,inet launcher clock,,python3 examples/automotive/backbone/check_clock30.py
+release,examples/automotive/backbone/check_clock_recovery.py,0d75cf3d65a9e9da1fa4325f740be1fe00b225527d0418db391fbe88fb94a8f1,0,inet launcher clock,,python3 examples/automotive/backbone/check_clock_recovery.py
+release,examples/automotive/backbone/check_selection.py,9b73eb663d6fc8246b7b63652fa6fe9ccbec2147327e2f97ea7ec4dfd4c13004,0,inet launcher clock,,python3 examples/automotive/backbone/check_selection.py
+release,examples/automotive/tsn30/check_bridge30.py,18a9814de1c3ffa516478bf30c5c70afdb6dc81b941298bb4c39e60852dc68e6,0,inet launcher tsn,,python3 examples/automotive/tsn30/check_bridge30.py
+release,tests/misc/automotive/check_duplex.py,122789b0141f77ae2875d2e88e1c44c2013344a7c6609f31c4fac18637b4e0ee,0,inet launcher tsn,,python3 tests/misc/automotive/check_duplex.py --mode release
+release,tests/misc/automotive/check_ethernet28.py,fae7d5e0859927a7e3461ed50add9e0bb7ea538bdfb7e6a4d3d553fa83608cfc,0,inet launcher clock tsn plca,,python3 tests/misc/automotive/check_ethernet28.py
+release,tests/misc/automotive/check_tsn29.py,d1e3160268cc3d206d07aa530432c79df6408372dce08c0ff9735d6bfa6b0dce,0,inet launcher tsn,,python3 tests/misc/automotive/check_tsn29.py
+release,tests/module/TsnRegistration29.test,af0eac56d583526752176e59bdb39bb0bcd2d5491084ad0a4911697319a7ea29,0,inet native tsn,,MODE=release tests/run-test tests/module/TsnRegistration29.test

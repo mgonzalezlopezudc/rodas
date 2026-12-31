@@ -1,0 +1,5 @@
+mode,fixture,sha256,exit,groups,native_runs,command
+debug,tests/misc/someip/check_policy.py,da768697cffb0916d0720932f71bc90f314d3126896cb8b2823c2344c187277d,0,inet launcher codec wheel,,python3 tests/misc/someip/check_policy.py --mode debug
+debug,tests/misc/someip/check_tp.py,0af67276d33ebc7e2d7f12d394c1e8dd6689cd2ce5c84d26651193ed44f4ef8f,0,inet launcher codec wheel,,python3 tests/misc/someip/check_tp.py --mode debug
+release,tests/misc/someip/check_policy.py,da768697cffb0916d0720932f71bc90f314d3126896cb8b2823c2344c187277d,0,inet launcher codec wheel,,python3 tests/misc/someip/check_policy.py --mode release
+release,tests/misc/someip/check_tp.py,0af67276d33ebc7e2d7f12d394c1e8dd6689cd2ce5c84d26651193ed44f4ef8f,0,inet launcher codec wheel,,python3 tests/misc/someip/check_tp.py --mode release

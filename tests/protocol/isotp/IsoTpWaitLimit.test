@@ -1,0 +1,103 @@
+%description:
+RODAS sender WAIT budget with a later CTS, including a zero budget.
+This fixture exercises a configured model policy.
+
+%extraargs: -r 0..4
+
+%includes:
+#include "ProtocolTest.h"
+#include "rodas/transportlayer/contract/isotp/IsoTpTag_m.h"
+
+%global:
+using namespace inet;
+using namespace inet::isotp;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+    const int run = getEnvir()->getConfigEx()->getActiveRunNumber();
+    const int waits[] = {0, 1, 1, 2, 3};
+    const bool over = run == 1 || run == 4;
+    const auto sent = on("ecuA.isotp").signal("packetSentToLower");
+    const auto received = on("ecuA.isotp").signal("packetReceivedFromLower");
+    const auto error = on("ecuA.isotp").signal("isotpError");
+    const auto delivered = on("ecuB.isotp").signal("packetSentToUpper");
+    auto pci = [](uint8_t expected) {
+        return [expected](const MatchContext& c) {
+            return c.event.packet->peekDataAsBytes()->getBytes().at(0) == expected;
+        };
+    };
+    ProtocolTest test("wait_limit");
+    test.meanwhile(exactlyTimes(over ? 1 : 3, EventPattern(sent).within(0.019)))
+        .meanwhile(exactlyTimes(waits[run] + 1, EventPattern(received).within(0.019)))
+        .meanwhile(exactlyTimes(over ? 1 : 0, EventPattern(error).within(0.019)))
+        .meanwhile(exactlyTimes(over ? 0 : 1, EventPattern(delivered).within(0.019)))
+        .once(EventPattern(sent).assertEvent(pci(0x10)).within(0.003));
+    for (int i = 0; i < waits[run]; ++i)
+        test.once(EventPattern(received).assertEvent(pci(0x31)).within(0.003));
+    if (over)
+        test.once(EventPattern(error).assertValue(ISOTP_N_WFT_OVRN).within(0.0001));
+    test.once(EventPattern(received).assertEvent(pci(0x30)).within(0.003));
+    if (!over)
+        test.once(EventPattern(sent).assertEvent(pci(0x21)).within(0.002))
+            .once(EventPattern(sent).assertEvent(pci(0x22)).within(0.002))
+            .once(EventPattern(delivered).assertEvent([](const MatchContext& c) {
+                return c.event.packet->peekDataAsBytes()->getBytes() == std::vector<uint8_t>(16, 0xaa);
+            }).within(0.002));
+    return test;
+}
+
+%activity:
+EV << "wait_limit compiled\n";
+
+%file: test.ned
+import rodas.protocoltest.RodasProtocolTester;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+
+network WaitLimitNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        bus: CanBus;
+        ecuA: CanNode;
+        ecuB: CanNode;
+    connections:
+        ecuA.cang[0] <--> bus.port++;
+        ecuB.cang[0] <--> bus.port++;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = WaitLimitNet
+sim-time-limit = 20ms
+seed-set = 0
+*.bus.nominalBitrate = 500kbps
+*.ecu*.can[0].bitrate = 500kbps
+*.ecu*.isotp.typename = "IsoTp"
+*.ecu*.isotp.frameFormat = "cbff"
+*.ecu*.isotp.txDl = 8B
+*.ecuA.isotp.txCanId = 0x7e0
+*.ecuA.isotp.rxCanId = 0x7e8
+*.ecuB.isotp.txCanId = 0x7e8
+*.ecuB.isotp.rxCanId = 0x7e0
+*.ecuB.isotp.rxFcWaitCount = ${waits=0,1,1,2,3}
+*.ecuB.isotp.rxFcWaitInterval = 2ms
+*.ecuA.isotp.nWftMax = ${0,0,2,2,2 ! waits}
+*.ecuA.isotp.nBsTimeout = 10ms
+*.ecuA.isotp.confirmEveryFrame = true
+*.ecu*.numApps = 1
+*.ecu*.app[0].useIsoTp = true
+*.ecuA.app[0].canId = 0x7e0
+*.ecuA.app[0].isotpRxCanId = 0x7e8
+*.ecuA.app[0].startTime = 1ms
+*.ecuA.app[0].sendCount = 1
+*.ecuA.app[0].payloadLength = 16B
+*.ecuA.app[0].receiveEnabled = false
+*.ecuB.app[0].receiveEnabled = true
+
+%contains: stdout
+PROTOCOLTEST wait_limit: PASS
+
+%not-contains: stdout
+PROTOCOLTEST wait_limit: FAIL

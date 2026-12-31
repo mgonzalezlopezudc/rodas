@@ -1,0 +1,5 @@
+mode,fixture,sha256,exit,groups,native_runs,command
+debug,tests/misc/automotive/check_redundancy.py,b5cb754346cb745f1fecc5a0dce6dfca114743f01bdde6e24b32a5f1f8782dba,0,inet launcher zonal codec,,python3 tests/misc/automotive/check_redundancy.py --mode debug
+release,tests/misc/automotive/check_redundancy.py,b5cb754346cb745f1fecc5a0dce6dfca114743f01bdde6e24b32a5f1f8782dba,0,inet launcher zonal codec,,python3 tests/misc/automotive/check_redundancy.py --mode release
+release,tests/misc/automotive/check_stream_identity.py,570799139227f824deeca2b4ca5564ef7da18ff8e30a6ee9906144964323be5a,0,inet launcher tsn,,python3 tests/misc/automotive/check_stream_identity.py
+release,tests/misc/automotive/check_tsn27.py,b4d33252df48b90ac54d90931072fdc7dc607830879fbacc40357b819edea677,0,inet launcher tsn,,python3 tests/misc/automotive/check_tsn27.py

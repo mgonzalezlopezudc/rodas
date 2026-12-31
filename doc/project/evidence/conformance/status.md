@@ -6,9 +6,9 @@ The [matrix](../../../../tests/reports/conformance/README.md) contains **227 ass
 | --- | --- |
 | Applicability | optional 9 · selected 192 · undetermined 26 |
 | Sources | pinned 166 · unassigned 5 · unpinned 56 |
-| Evidence | claim 214 · none 13 |
-| Execution | recorded 207 · unlinked 20 |
-| Verdict | missing 4 · partial 176 · unassessed 35 · verified 12 |
+| Evidence | claim 217 · none 10 |
+| Execution | recorded 217 · unlinked 10 |
+| Verdict | missing 4 · partial 174 · unassessed 35 · verified 14 |
 
 A recorded execution means at least one linked claim has a fixture in matrix history. Inspect the matrix for build, input changes and result. A claim can be a regression check. An unresolved row can reflect limited source access or uncertain applicability.
 
@@ -44,10 +44,10 @@ The group follows the local register. Run links count rows with at least one mat
 | ACF | 1 | 0 | 1 | unresolved 1 |
 | AUTOSAR CanTp subset | 6 | 6 | 6 | partial 5 · verified 1 |
 | Automotive Ethernet | 4 | 4 | 3 | missing 2 · partial 2 |
-| Automotive TSN | 12 | 7 | 9 | optional 5 · partial 7 |
+| Automotive TSN | 12 | 7 | 11 | optional 5 · partial 7 |
 | BTP | 2 | 2 | 2 | partial 2 |
 | CAM | 4 | 4 | 4 | partial 4 |
-| CAN | 5 | 5 | 4 | partial 5 |
+| CAN | 5 | 5 | 5 | partial 5 |
 | CAN FD | 7 | 6 | 6 | optional 1 · partial 4 · verified 2 |
 | CAN XL | 8 | 7 | 7 | optional 1 · partial 6 · verified 1 |
 | CPM | 4 | 4 | 4 | partial 4 |
@@ -57,33 +57,33 @@ The group follows the local register. Run links count rows with at least one mat
 | DENM | 3 | 3 | 3 | partial 3 |
 | DoIP | 1 | 1 | 1 | partial 1 |
 | E2E | 1 | 1 | 1 | partial 1 |
-| FlexRay | 4 | 4 | 3 | partial 4 |
+| FlexRay | 4 | 4 | 4 | partial 4 |
 | FlexRay TT-D | 9 | 9 | 9 | partial 8 · verified 1 |
 | FlexRay electrical layer | 2 | 2 | 1 | missing 1 · partial 1 |
 | GeoNetworking | 3 | 1 | 3 | partial 1 · unresolved 2 |
 | ISO-TP | 42 | 31 | 40 | optional 1 · partial 29 · unresolved 10 · verified 2 |
 | ITS-G5 | 2 | 2 | 2 | partial 2 |
 | IVIM | 3 | 3 | 3 | partial 3 |
-| J1939 | 2 | 0 | 0 | unresolved 2 |
+| J1939 | 2 | 0 | 1 | unresolved 2 |
 | J1939 Classical | 4 | 0 | 4 | unresolved 4 |
 | J1939 FD | 1 | 1 | 0 | missing 1 |
 | J1939 diagnostics | 1 | 0 | 1 | unresolved 1 |
 | J1939 network management | 1 | 0 | 1 | unresolved 1 |
-| LIN | 2 | 2 | 1 | partial 2 |
+| LIN | 2 | 2 | 2 | partial 2 |
 | MAPEM | 1 | 1 | 1 | partial 1 |
 | NGV | 2 | 0 | 2 | unresolved 2 |
-| NR Uu | 1 | 0 | 0 | unresolved 1 |
+| NR Uu | 1 | 0 | 1 | unresolved 1 |
 | OCB | 5 | 5 | 5 | partial 5 |
 | PC5 | 12 | 11 | 11 | partial 9 · unresolved 1 · verified 2 |
 | SOME/IP | 2 | 2 | 2 | partial 2 |
 | SOME/IP-SD | 6 | 6 | 6 | partial 6 |
-| SOME/IP-TP | 36 | 35 | 36 | optional 1 · partial 35 |
+| SOME/IP-TP | 36 | 35 | 36 | optional 1 · partial 33 · verified 2 |
 | SPATEM | 2 | 1 | 2 | partial 1 · unresolved 1 |
 | SREM/SSEM | 1 | 1 | 1 | partial 1 |
 | SecOC | 1 | 1 | 1 | partial 1 |
 | Shared CAN MAC/PCS | 7 | 7 | 7 | partial 6 · verified 1 |
-| TSN | 2 | 2 | 1 | partial 2 |
-| TSN reliability | 2 | 2 | 0 | partial 2 |
+| TSN | 2 | 2 | 2 | partial 2 |
+| TSN reliability | 2 | 2 | 2 | partial 2 |
 | TSN synchronization | 2 | 2 | 2 | partial 2 |
 | UDS | 1 | 1 | 1 | partial 1 |
 | UdpNm | 1 | 1 | 1 | partial 1 |

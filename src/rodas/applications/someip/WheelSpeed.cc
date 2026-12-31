@@ -206,6 +206,11 @@ class WheelSpeed : public automotive::TcpEndpoint, public UdpSocket::ICallback
             f.payload.assign(unit.begin() + 8, unit.end());
             if (par("corrupt"))
                 f.payload.back() ^= 1;
+            // Keep the telemetry format independent of segmentation permission.
+            if (!par("tpSegmentationEnabled")) {
+                emit(registerSignal("tpRejectedBytes"), long(f.payload.size()));
+                return;
+            }
             packets = f.segment();
         }
         else

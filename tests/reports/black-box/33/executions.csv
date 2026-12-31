@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,native_runs,command
+debug,tests/unit/SomeIpTpIsolation_1.test,48033af970276cf84b89bfd5cdfab22a17df14262db20facd644f4f35969b785,0,inet native codec,,MODE=debug tests/run-test tests/unit/SomeIpTpIsolation_1.test
+release,tests/unit/SomeIpTpIsolation_1.test,48033af970276cf84b89bfd5cdfab22a17df14262db20facd644f4f35969b785,0,inet native codec,,MODE=release tests/run-test tests/unit/SomeIpTpIsolation_1.test

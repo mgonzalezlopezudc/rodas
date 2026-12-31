@@ -1,0 +1,47 @@
+mode,fixture,sha256,exit,groups,native_runs,command
+debug,tests/protocol/itsg5/BtpDemultiplexing.test,298a5a18e1ba9493b25b3d25050821bd4da1bb880b2d49b93e5674e931d74384,0,inet native its,2,MODE=debug tests/run-test tests/protocol/itsg5/BtpDemultiplexing.test
+debug,tests/protocol/itsg5/CamCongestionFeedback.test,81f37ea2be42b677fc9768ce5f1ce2adeafbde336c2e101e9c71c7d54e3d9dca,0,inet native its,5,MODE=debug tests/run-test tests/protocol/itsg5/CamCongestionFeedback.test
+debug,tests/protocol/itsg5/CamDissemination.test,47410dcf6eeb7c76e8bf794ff21a66294ab8cc0210cde66ac973dc5dab38513f,0,inet native its,9,MODE=debug tests/run-test tests/protocol/itsg5/CamDissemination.test
+debug,tests/protocol/itsg5/DenmDissemination.test,133fa5a1d04c6f98bf8f67073fe665c37309edb04f221dac80f61cf0d2ea259c,0,inet native its,12,MODE=debug tests/run-test tests/protocol/itsg5/DenmDissemination.test
+debug,tests/protocol/itsg5/DenmEventSourceCoordinates.test,e1a60728e2d2af3e6d9eb798480067682d7a1998b5c0d69849e06db3b33ff8e9,0,inet native its,,MODE=debug tests/run-test tests/protocol/itsg5/DenmEventSourceCoordinates.test
+debug,tests/protocol/itsg5/GeoNetworkingDccNet.test,19cbedecdf32fe302894226bc47163bdfe5b32c44e5962bdb40424f0fc1850c8,0,inet native its,3,MODE=debug tests/run-test tests/protocol/itsg5/GeoNetworkingDccNet.test
+debug,tests/protocol/itsg5/GeoNetworkingGbc.test,2439cc8df2ae2e5d970b68986700358dcaaf78a49e17e2ff9cc54348d8c61caa,0,inet native its,16,MODE=debug tests/run-test tests/protocol/itsg5/GeoNetworkingGbc.test
+debug,tests/protocol/itsg5/GeoNetworkingOrientedGbc.test,12f5b243dc82bf715af03607fa87b4f71de62ddf741ab2db199b187385c6cf20,0,inet native its,10,MODE=debug tests/run-test tests/protocol/itsg5/GeoNetworkingOrientedGbc.test
+debug,tests/protocol/itsg5/GeoNetworkingShb.test,5ec7c7e6e7e37b3f3b3150891450f830f15e64bfe328ff9bddcaab639520ae0f,0,inet native its,7,MODE=debug tests/run-test tests/protocol/itsg5/GeoNetworkingShb.test
+debug,tests/protocol/itsg5/ItsG5EndToEnd.test,f9d52b42a827d24e3e0b494b9078604b50cfaee6ea5d129f8335bb8f8ba40c57,0,inet native its,3,MODE=debug tests/run-test tests/protocol/itsg5/ItsG5EndToEnd.test
+debug,tests/protocol/itsg5/ItsPosition.test,1a5b424c631f0b4cc9fe8c195014d395b349ecd7818e482e7fa661bf880adfb4,0,inet native its,1,MODE=debug tests/run-test tests/protocol/itsg5/ItsPosition.test
+debug,tests/protocol/itsg5/MapemDissemination.test,0b4d2f44b88b974d150cc2cfb3b299bad7191a80b7ae70e7a7ecbe1306227603,0,inet native its,1,MODE=debug tests/run-test tests/protocol/itsg5/MapemDissemination.test
+debug,tests/protocol/itsg5/SpatemDissemination.test,e0f9a5e284973c510e976612bbb1ffc2e53818ccc1f67816d042244bc46620b7,0,inet native its,4,MODE=debug tests/run-test tests/protocol/itsg5/SpatemDissemination.test
+debug,tests/unit/CpmCodec_1.test,8593c86f995149d376c9632b3aacdf918c450256fd4412d9e483bace62c7ead1,0,inet native its,,MODE=debug tests/run-test tests/unit/CpmCodec_1.test
+debug,tests/unit/FacilitiesPeer28.test,99c100e18a60dd2756777f46072c9a51d9a448bbe1ca96051ee7b03160de5130,0,inet native its,,MODE=debug tests/run-test tests/unit/FacilitiesPeer28.test
+debug,tests/unit/IvimRoadworkNext_1.test,168ce5994954e2996855834acf46136e308a2d6d7e82e4f509eced0ff915a0f5,0,inet native its ivim,,MODE=debug tests/run-test tests/unit/IvimRoadworkNext_1.test
+debug,tests/unit/IvimRoadwork_1.test,38c6c2befd0f3b8246996aa4704a5637ff6687715580231ff27d544e6cb5990e,0,inet native its ivim,,MODE=debug tests/run-test tests/unit/IvimRoadwork_1.test
+debug,tests/unit/SignalPriority_1.test,681a8e39c729e76a19547ebc4c2cfad6c7b969d005ee1701f00449c6e7480eec,0,inet native its,,MODE=debug tests/run-test tests/unit/SignalPriority_1.test
+debug,tests/unit/VamCodec_1.test,826b529e313381a1c36d183c799a880439ae85a409cd60f96690ce385a653855,0,inet native its,,MODE=debug tests/run-test tests/unit/VamCodec_1.test
+release,examples/automotive/ivim/check_credentials.py,b4d6420c7a60bb40ddc443b1b9b5680d1947e51ba46c98b81db81b9274c6bd2b,0,inet launcher its ivim,,python3 examples/automotive/ivim/check_credentials.py
+release,examples/automotive/ivim/check_distribution30.py,1381211e05ca1a7b3f6e7d7c7f2d9f9e90b8c4fe1d11ca1e8b59d8f6d70a9082,0,inet launcher its ivim,,python3 examples/automotive/ivim/check_distribution30.py
+release,examples/automotive/ivim/check_peer.py,2722490eeccd97eeb992f7f7d68fa17310afb64f1ba08542704114b6ab36bdf2,0,inet launcher its ivim,,python3 examples/automotive/ivim/check_peer.py
+release,examples/automotive/ivim/check_revocation29.py,0fe88ae7ec68a4cf0c35b7682d8c0c96854a2e2db7608f5d2fabc7f23f9122de,0,inet launcher its ivim,,python3 examples/automotive/ivim/check_revocation29.py
+release,examples/automotive/ivim/check_signed.py,af8e5141644b07c0d6676b8e443ee1e96405d185b4cb04f7673bcee5252d3421,0,inet launcher its ivim,,python3 examples/automotive/ivim/check_signed.py
+release,examples/automotive/perception/check_cpm.py,c732a14d41bf9893431d03c54d9ea1ba39709398d8a3bae9176687b51885f493,0,inet launcher its,,python3 examples/automotive/perception/check_cpm.py ../rodas-standards/source/etsi
+release,tests/misc/automotive/check_facilities_peer.py,07146d8446f2f1da759744548bd28dc4379f22e9fdd3fcc5173a42ee1e71df91,0,inet launcher its,,python3 tests/misc/automotive/check_facilities_peer.py out/reviews32/exchange out/reviews32/cpm/run.log ../rodas-standards/source/etsi
+release,tests/protocol/itsg5/BtpDemultiplexing.test,298a5a18e1ba9493b25b3d25050821bd4da1bb880b2d49b93e5674e931d74384,0,inet native its,2,MODE=release tests/run-test tests/protocol/itsg5/BtpDemultiplexing.test
+release,tests/protocol/itsg5/CamCongestionFeedback.test,81f37ea2be42b677fc9768ce5f1ce2adeafbde336c2e101e9c71c7d54e3d9dca,0,inet native its,5,MODE=release tests/run-test tests/protocol/itsg5/CamCongestionFeedback.test
+release,tests/protocol/itsg5/CamDissemination.test,47410dcf6eeb7c76e8bf794ff21a66294ab8cc0210cde66ac973dc5dab38513f,0,inet native its,9,MODE=release tests/run-test tests/protocol/itsg5/CamDissemination.test
+release,tests/protocol/itsg5/DenmDissemination.test,133fa5a1d04c6f98bf8f67073fe665c37309edb04f221dac80f61cf0d2ea259c,0,inet native its,12,MODE=release tests/run-test tests/protocol/itsg5/DenmDissemination.test
+release,tests/protocol/itsg5/DenmEventSourceCoordinates.test,e1a60728e2d2af3e6d9eb798480067682d7a1998b5c0d69849e06db3b33ff8e9,0,inet native its,,MODE=release tests/run-test tests/protocol/itsg5/DenmEventSourceCoordinates.test
+release,tests/protocol/itsg5/GeoNetworkingDccNet.test,19cbedecdf32fe302894226bc47163bdfe5b32c44e5962bdb40424f0fc1850c8,0,inet native its,3,MODE=release tests/run-test tests/protocol/itsg5/GeoNetworkingDccNet.test
+release,tests/protocol/itsg5/GeoNetworkingGbc.test,2439cc8df2ae2e5d970b68986700358dcaaf78a49e17e2ff9cc54348d8c61caa,0,inet native its,16,MODE=release tests/run-test tests/protocol/itsg5/GeoNetworkingGbc.test
+release,tests/protocol/itsg5/GeoNetworkingOrientedGbc.test,12f5b243dc82bf715af03607fa87b4f71de62ddf741ab2db199b187385c6cf20,0,inet native its,10,MODE=release tests/run-test tests/protocol/itsg5/GeoNetworkingOrientedGbc.test
+release,tests/protocol/itsg5/GeoNetworkingShb.test,5ec7c7e6e7e37b3f3b3150891450f830f15e64bfe328ff9bddcaab639520ae0f,0,inet native its,7,MODE=release tests/run-test tests/protocol/itsg5/GeoNetworkingShb.test
+release,tests/protocol/itsg5/ItsG5EndToEnd.test,f9d52b42a827d24e3e0b494b9078604b50cfaee6ea5d129f8335bb8f8ba40c57,0,inet native its,3,MODE=release tests/run-test tests/protocol/itsg5/ItsG5EndToEnd.test
+release,tests/protocol/itsg5/ItsPosition.test,1a5b424c631f0b4cc9fe8c195014d395b349ecd7818e482e7fa661bf880adfb4,0,inet native its,1,MODE=release tests/run-test tests/protocol/itsg5/ItsPosition.test
+release,tests/protocol/itsg5/MapemDissemination.test,0b4d2f44b88b974d150cc2cfb3b299bad7191a80b7ae70e7a7ecbe1306227603,0,inet native its,1,MODE=release tests/run-test tests/protocol/itsg5/MapemDissemination.test
+release,tests/protocol/itsg5/SpatemDissemination.test,e0f9a5e284973c510e976612bbb1ffc2e53818ccc1f67816d042244bc46620b7,0,inet native its,4,MODE=release tests/run-test tests/protocol/itsg5/SpatemDissemination.test
+release,tests/protocol/itsg5/VanetzaInteroperability.test,0541e9903586872732a8efa6d079404e210381204344e255d5332bfda80edab8,0,inet native its,1,"INET_VANETZA_EXCHANGE_DIR=""$PWD/out/reviews32/exchange"" MODE=release tests/run-test tests/protocol/itsg5/VanetzaInteroperability.test"
+release,tests/unit/CpmCodec_1.test,8593c86f995149d376c9632b3aacdf918c450256fd4412d9e483bace62c7ead1,0,inet native its,,MODE=release tests/run-test tests/unit/CpmCodec_1.test
+release,tests/unit/FacilitiesPeer28.test,99c100e18a60dd2756777f46072c9a51d9a448bbe1ca96051ee7b03160de5130,0,inet native its,,MODE=release tests/run-test tests/unit/FacilitiesPeer28.test
+release,tests/unit/IvimRoadworkNext_1.test,168ce5994954e2996855834acf46136e308a2d6d7e82e4f509eced0ff915a0f5,0,inet native its ivim,,MODE=release tests/run-test tests/unit/IvimRoadworkNext_1.test
+release,tests/unit/IvimRoadwork_1.test,38c6c2befd0f3b8246996aa4704a5637ff6687715580231ff27d544e6cb5990e,0,inet native its ivim,,MODE=release tests/run-test tests/unit/IvimRoadwork_1.test
+release,tests/unit/SignalPriority_1.test,681a8e39c729e76a19547ebc4c2cfad6c7b969d005ee1701f00449c6e7480eec,0,inet native its,,MODE=release tests/run-test tests/unit/SignalPriority_1.test
+release,tests/unit/VamCodec_1.test,826b529e313381a1c36d183c799a880439ae85a409cd60f96690ce385a653855,0,inet native its,,MODE=release tests/run-test tests/unit/VamCodec_1.test
