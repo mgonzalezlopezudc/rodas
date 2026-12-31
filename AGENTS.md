@@ -40,6 +40,13 @@ compiling the core or Simu5G adapters, including before native test runs.
 It covers incremental builds, cache reuse across worktrees and Clang
 precompiled headers.
 
+## Testing and standards
+
+Use [RODAS testing](.agents/skills/rodas-testing/SKILL.md) to select and
+interpret smoke checks, native fixtures and Python checks. For automotive
+requirements, [RODAS standards](.agents/skills/rodas-standards/SKILL.md)
+explains how to verify the edition and trace a clause to test evidence.
+
 ## Documentation builds
 
 Run doc/build.py with the documentation environment's interpreter. The wrapper selects HTML output and passes -W to Sphinx internally. It accepts --manual-only to omit API generation or --preview for a separate incremental build. Passing Sphinx output flags or invented builder options to this wrapper fails argument parsing.

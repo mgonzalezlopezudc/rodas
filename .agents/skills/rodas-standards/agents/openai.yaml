@@ -1,0 +1,4 @@
+interface:
+  display_name: "RODAS Standards"
+  short_description: "Verify automotive clauses and trace test evidence"
+  default_prompt: "Use $rodas-standards to verify the applicable automotive requirement and trace it to the permitted evidence."

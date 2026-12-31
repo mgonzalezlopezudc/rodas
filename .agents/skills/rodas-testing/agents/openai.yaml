@@ -1,0 +1,4 @@
+interface:
+  display_name: "RODAS Testing"
+  short_description: "Select fixtures and interpret RODAS test verdicts"
+  default_prompt: "Use $rodas-testing to choose the relevant RODAS checks, run them in the requested mode and explain what the results establish."
