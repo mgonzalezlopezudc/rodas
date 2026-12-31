@@ -1,5 +1,15 @@
 # Independent test reviews
 
+[Reviews 45–59](black-box/59/README.md) link current executions to 219 of
+228 assessments. Start with the [run ledger](black-box/45/README.md),
+[feature inventory](black-box/46/README.md), [source decisions](black-box/47/README.md)
+and [standard-derived checks](black-box/48/README.md). The protocol reports cover
+[SOME/IP-TP](black-box/49/README.md), [CAN](black-box/50/README.md),
+[ISO-TP](black-box/51/README.md), [FlexRay](black-box/52/README.md),
+[TSN](black-box/53/README.md), [PC5](black-box/54/README.md),
+[AUTOSAR](black-box/55/README.md), [ITS-G5](black-box/56/README.md),
+[J1939](black-box/57/README.md) and [sampling phase](black-box/58/README.md).
+
 [Reviews 32–44](black-box/34/README.md) link executions to 217 of 227 assessments.
 The series covers [SOME/IP-TP sender policy](black-box/32/README.md),
 [receiver isolation](black-box/33/README.md), [CAN errors](black-box/35/README.md),

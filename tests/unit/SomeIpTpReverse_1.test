@@ -1,0 +1,57 @@
+%description:
+Descending SOME/IP-TP responses with a gap or a 16-byte overlap
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+
+%activity:
+using namespace inet::someip;
+auto require = [](bool ok, const char *detail) {
+    if (!ok)
+        throw cRuntimeError("Failed %s", detail);
+};
+auto send = [](Assembler& receiver, uint8_t header, Bytes data, uint16_t session = 1) {
+    Frame frame{0x1234, 0x3210, 7, session, 0xa0, 0, {0, 0, 0, header}};
+    frame.payload.insert(frame.payload.end(), data.begin(), data.end());
+    return receiver.accept(1, 30502, frame, 0);
+};
+auto complete = [](const std::optional<Frame>& result, uint16_t session, const Bytes& expected) {
+    return result && result->service == 0x1234 && result->method == 0x3210 &&
+           result->client == 7 && result->session == session && result->type == 0x80 &&
+           result->code == 0 && result->payload == expected;
+};
+for (bool cancel : {false, true}) {
+    Assembler receiver(0x1234, 0x3210, 0x80, {48, 1, cancel});
+    Bytes expected;
+    for (unsigned i = 0; i < 48; ++i)
+        expected.push_back(i);
+    Bytes end(expected.begin() + 32, expected.end());
+    Bytes middle(expected.begin() + 16, expected.begin() + 32);
+    Bytes start(expected.begin(), expected.begin() + 16);
+    require(!send(receiver, 32, end), "suffix");
+    require(!send(receiver, 1, start), "gap");
+    require(!send(receiver, 17, middle), "late middle");
+    require(!send(receiver, 1, start), "reuse of old suffix");
+    require(!send(receiver, 32, end, 2), "fresh suffix");
+    require(!send(receiver, 17, middle, 2), "fresh middle");
+    require(complete(send(receiver, 1, start, 2), 2, expected), "fresh response");
+
+    for (unsigned changed : {0, 16, 31}) {
+        Assembler overlap(0x1234, 0x3210, 0x80, {48, 1, cancel});
+        Bytes suffix(expected.begin() + 16, expected.end());
+        if (changed)
+            suffix[changed - 16] ^= 0xff;
+        Bytes prefix(expected.begin(), expected.begin() + 32);
+        require(!send(overlap, 16, suffix), "long suffix");
+        auto result = send(overlap, 1, prefix);
+        require(cancel && changed ? !result : complete(result, 1, expected), "overlap policy");
+        require(!send(overlap, 16, suffix), "replayed suffix");
+        require(!send(overlap, 1, prefix), "replayed prefix");
+        require(!send(overlap, 32, end, 2), "replacement suffix");
+        require(complete(send(overlap, 1, prefix, 2), 2, expected), "replacement response");
+    }
+}
+EV << "Verified descending responses\n";
+
+%contains: stdout
+Verified descending responses

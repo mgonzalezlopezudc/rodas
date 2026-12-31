@@ -1,0 +1,98 @@
+%description:
+Observe two independent location lifetimes and a new announcement after expiry.
+
+%file: GeoNetworkingExpiry.cc
+#include "GeoNetworkingTestSupport.h"
+#include "rodas/networklayer/geonetworking/GeoNetworking.h"
+
+namespace inet::protocoltest {
+
+Define_ProtocolTest(geonetworking_expiry)
+{
+    const MacAddress first("02-00-00-00-00-01"), last("02-00-00-00-00-03");
+    auto submit = [](const char *name, double time, uint8_t id) {
+        return action().at(time).run<GeoNetworkingTestEndpoint>(name, [id](GeoNetworkingTestEndpoint& endpoint) {
+            endpoint.submit(id, 0);
+        });
+    };
+    auto delivery = [](uint8_t id) {
+        return on("middle.endpoint").signal("packetReceivedFromLower").assertEvent([id](const MatchContext& c) {
+            return c.event.packet->peekDataAsBytes()->getBytes().at(0) == id;
+        }).within(0.002);
+    };
+    auto query = [=](double delay, bool hasFirst, bool hasLast) {
+        return action().after(delay).run<GeoNetworking>("middle.router", [=](GeoNetworking& router) {
+            if ((router.findLocation(first) != nullptr) != hasFirst || router.hasNeighbor(first) != hasFirst ||
+                (router.findLocation(last) != nullptr) != hasLast || router.hasNeighbor(last) != hasLast)
+                throw cRuntimeError("Unexpected location or neighbor at %s", simTime().str().c_str());
+        });
+    };
+    ProtocolTest test("geonetworking_expiry");
+    return test.act(submit("first.endpoint", 0.010, 1)).once(delivery(1))
+        .act(query(0.009999999999, true, false))
+        .act(query(1e-12, false, false))
+        .act(submit("last.endpoint", 0.023, 2)).once(delivery(2))
+        .act(query(1e-12, false, true))
+        .act(submit("first.endpoint", 0.028, 3)).once(delivery(3))
+        .act(query(1e-12, true, true))
+        .act(query(0.009999999998, true, false))
+        .act(query(1e-12, false, false));
+}
+
+} // namespace inet::protocoltest
+
+%file: GeoNetworkingExpiry.ned
+@namespace(inet::protocoltest);
+
+import inet.common.geometry.common.SimpleGeographicCoordinateSystem;
+import inet.protocoltest.Ieee80211ScalarTapRadioMedium;
+import rodas.protocoltest.RodasProtocolTester;
+import inet.protocoltest.itsg5.GeoNetworkingTestStation;
+
+network GeoNetworkingExpiryNetwork
+{
+    submodules:
+        coordinateSystem: SimpleGeographicCoordinateSystem {
+            sceneLatitude = 42deg;
+            sceneLongitude = -8deg;
+        }
+        radioMedium: Ieee80211ScalarTapRadioMedium;
+        tester: RodasProtocolTester;
+        first: GeoNetworkingTestStation;
+        middle: GeoNetworkingTestStation;
+        last: GeoNetworkingTestStation;
+}
+
+%inifile: test.ini
+[General]
+network = GeoNetworkingExpiryNetwork
+sim-time-limit = 60ms
+simtime-resolution = ps
+seed-set = 0
+*.tester.testName = "geonetworking_expiry"
+*.radioMedium.propagation.typename = "ConstantTimePropagation"
+*.radioMedium.propagation.propagationTime = 0s
+**.mobility.initFromDisplayString = false
+**.mobility.initialY = 0m
+**.mobility.initialZ = 0m
+*.first.mobility.initialX = 0m
+*.middle.mobility.initialX = 60m
+*.last.mobility.initialX = 120m
+*.first.wlan.address = "02-00-00-00-00-01"
+*.middle.wlan.address = "02-00-00-00-00-02"
+*.last.wlan.address = "02-00-00-00-00-03"
+**.wlan.dccEnabled = false
+**.wlan.profile = 1
+**.router.locationLifetime = 10ms
+**.wlan.radio.transmitter.power = 1.26mW
+**.wlan.radio.receiver.sensitivity = -85dBm
+**.router.beaconEnabled = false
+**.router.beaconInterval = 80ms
+**.router.beaconJitter = 0s
+**.position.epochMilliseconds = 4294967256
+
+%contains: stdout
+PROTOCOLTEST geonetworking_expiry: PASS
+
+%not-contains: stdout
+PROTOCOLTEST geonetworking_expiry: FAIL

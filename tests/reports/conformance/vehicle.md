@@ -1,5 +1,10 @@
 # In-vehicle network conformance evidence
 
+[Reviews 45–59](../black-box/59/README.md) extend the receiver clock, transfer,
+synchronization and redundancy evidence. The [J1939 comparison](../black-box/57/README.md)
+bounds the Classical implementation. The [phase sweep](../black-box/58/README.md)
+uses an externally timed receiver and leaves electrical validation open.
+
 [Reviews 32–44](../black-box/34/README.md) add [redundant path captures](../black-box/36/README.md),
 [duplex measurements](../black-box/37/README.md) and [sender WAIT budget controls](../black-box/38/README.md).
 The [electrical sensitivity sweep](../black-box/44/README.md) keeps the measurement gaps open.

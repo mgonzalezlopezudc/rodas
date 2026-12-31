@@ -70,10 +70,11 @@ class Segment:
         return junction, far, tap
 
 
-def recover(samples, step_ns, start_ns, count, threshold=0.1):
-    """Sample each half-bit at its centre with externally supplied timing."""
+def recover(samples, step_ns, start_ns, count, threshold=0.1, *, phase_ns=0):
+    """Sample relative to each half-bit centre. Positive phase means later."""
     if (not isinstance(step_ns, int) or step_ns <= 0 or 20 % step_ns or
             not isinstance(start_ns, int) or start_ns < 0 or start_ns % step_ns or
+            not isinstance(phase_ns, int) or phase_ns % step_ns or not -20 < phase_ns < 20 or
             count < 0 or not math.isfinite(threshold) or threshold < 0):
         raise ValueError("Invalid receiver timing or threshold")
     if len(samples) * step_ns < start_ns + count * BIT_NS:
@@ -81,7 +82,7 @@ def recover(samples, step_ns, start_ns, count, threshold=0.1):
     previous = None
     bits = []
     for i in range(count):
-        a, b = (samples[(start_ns + i * BIT_NS + offset) // step_ns] for offset in (20, 60))
+        a, b = (samples[(start_ns + i * BIT_NS + offset + phase_ns) // step_ns] for offset in (20, 60))
         if not all(math.isfinite(v) and abs(v) > threshold for v in (a, b)):
             raise ValueError(f"Indeterminate level at bit {i}")
         if previous is not None and (a > 0) == (previous > 0):
@@ -98,6 +99,8 @@ def main():
     parser.add_argument("--step-ns", type=int, default=2)
     parser.add_argument("--stub-ns", type=int, default=10)
     parser.add_argument("--load-ohm", type=float, default=math.inf)
+    parser.add_argument("--phase-ns", type=int, default=0,
+                        help="sample offset from each half-bit centre on the sample grid (-20 < offset < 20)")
     args = parser.parse_args()
     segment = Segment(stub_ns=args.stub_ns, load_ohm=args.load_ohm)
     bits = data_bits(bytes.fromhex(args.payload))
@@ -108,7 +111,7 @@ def main():
         writer.writerow(["time_ns", "incident_V", "junction_V", "receiver_V", "stub_V"])
         for i, voltage in enumerate(junction):
             writer.writerow([i * args.step_ns, drive[i] if i < len(drive) else 0, voltage, far[i], tap[i]])
-    received = recover(far, args.step_ns, segment.source_ns + segment.receiver_ns, len(bits))
+    received = recover(far, args.step_ns, segment.source_ns + segment.receiver_ns, len(bits), phase_ns=args.phase_ns)
     if received != bits:
         raise SystemExit("Recovered data differs from transmitted bits")
     print(f"Recovered {len(bits)} line bits with known sampling phase")

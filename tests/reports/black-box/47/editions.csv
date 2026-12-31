@@ -1,0 +1,86 @@
+edition,pins,assessments,purpose,decision
+3gpp/ts-23287-v16.5.0,1,1,assessed source,Use only the linked roles and locators.
+3gpp/ts-24587-v16.5.0,1,1,assessed source,Use only the linked roles and locators.
+3gpp/ts-38211-v16.9.0,1,1,assessed source,Use only the linked roles and locators.
+3gpp/ts-38212-v16.14.0,1,2,assessed source,Use only the linked roles and locators.
+3gpp/ts-38213-v16.11.0,1,1,assessed source,Use only the linked roles and locators.
+3gpp/ts-38214-v16.11.0,1,4,assessed source,Use only the linked roles and locators.
+3gpp/ts-38300-v16.21.0,1,0,architecture,Use for service context. Derive scheduling decisions from the selected radio specifications.
+3gpp/ts-38321-v16.13.0,1,1,assessed source,Use only the linked roles and locators.
+3gpp/ts-38331-v16.21.0,1,1,assessed source,Use only the linked roles and locators.
+autosar/cannm-r24-11,1,2,assessed source,Use only the linked roles and locators.
+autosar/cantp-r24-11,1,7,assessed source,Use only the linked roles and locators.
+autosar/dcm-r24-11,1,1,assessed source,Use only the linked roles and locators.
+autosar/doip-r24-11,1,1,assessed source,Use only the linked roles and locators.
+autosar/e2e-r24-11,1,1,assessed source,Use only the linked roles and locators.
+autosar/secoc-r24-11,1,1,assessed source,Use only the linked roles and locators.
+autosar/someip-r22-11,1,38,assessed source,Use only the linked roles and locators.
+autosar/someip-sd-r21-11,1,0,earlier edition,Keep for comparisons. Apply the edition named by the active role.
+autosar/someip-sd-r22-11,1,0,earlier edition,Keep for comparisons. Apply the edition named by the active role.
+autosar/someip-sd-r24-11,1,6,assessed source,Use only the linked roles and locators.
+autosar/udpnm-r24-11,1,1,assessed source,Use only the linked roles and locators.
+bosch/can-spec-2.0,1,0,earlier edition,Keep for comparisons. Apply the edition named by the active role.
+etsi/asn1-cam-pdu-descriptions-v2.3.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-cpm-originatingstationcontainers-v2.1.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-cpm-pdu-descriptions-v2.1.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-cpm-perceivedobjectcontainer-v2.1.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-cpm-perceptionregioncontainer-v2.1.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-cpm-sensorinformationcontainer-v2.1.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-denm-pdu-description-v2.3.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-etsi-its-cdd-v2.1.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-etsi-its-cdd-v2.4.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-etsi-its-cdd-v60799344,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-etsi-its-dsrc-addgrpc-v2.3.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-etsi-its-dsrc-region-v2.3.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-etsi-its-dsrc-v2.3.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-srem-pdu-descriptions-v2.3.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-ssem-pdu-descriptions-v2.3.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/asn1-vam-pdu-descriptions-vdraft-0.0.4-2.2.1,1,0,encoding input,Trace imported types to the profile dictionary before assessing field constraints.
+etsi/en-303797-v2.1.1,1,2,assessed source,Use only the linked roles and locators.
+etsi/ts-102894-2-v2.1.1,1,0,supporting specification,Reconcile dictionary and message dependencies with each adopted facilities edition.
+etsi/ts-102894-2-v2.4.1,1,1,assessed source,Use only the linked roles and locators.
+etsi/ts-103248-v2.5.1,1,1,assessed source,Use only the linked roles and locators.
+etsi/ts-103300-3-v2.4.1,1,1,assessed source,Use only the linked roles and locators.
+etsi/ts-103301-v2.3.1,1,4,assessed source,Use only the linked roles and locators.
+etsi/ts-103324-v2.1.1,1,4,assessed source,Use only the linked roles and locators.
+etsi/ts-103831-v2.3.1,1,3,assessed source,Use only the linked roles and locators.
+etsi/ts-103836-4-1-v2.1.1,1,0,earlier edition,Keep for comparisons. Apply the edition named by the active role.
+etsi/ts-103836-4-1-v2.2.1,1,2,assessed source,Use only the linked roles and locators.
+etsi/ts-103836-4-2-v2.1.1,1,2,assessed source,Use only the linked roles and locators.
+etsi/ts-103836-5-1-v2.1.1,1,1,assessed source,Use only the linked roles and locators.
+etsi/ts-103899-v2.1.1,1,0,supporting specification,Reconcile dictionary and message dependencies with each adopted facilities edition.
+etsi/ts-103900-v2.3.1,1,3,assessed source,Use only the linked roles and locators.
+flexray/epl-3.0.1,1,2,assessed source,Use only the linked roles and locators.
+flexray/protocol-3.0.1,1,13,assessed source,Use only the linked roles and locators.
+flexray/protocol-conformance-3.0.1,1,0,test specification,Match protocol test purposes to the selected TT-D roles and fault states.
+ieee/802.11-2016,1,0,earlier edition,Keep for comparisons. Apply the edition named by the active role.
+ieee/802.11-2020,1,5,assessed source,Use only the linked roles and locators.
+ieee/802.11-2024,1,2,assessed source,Use only the linked roles and locators.
+ieee/802.11be-2024,1,0,extension,Check feature adoption before adding amendment-specific requirements.
+ieee/802.1as-2020,1,3,assessed source,Use only the linked roles and locators.
+ieee/802.1as-2020-cor1-2021,1,0,corrigendum,Check changes against affected base-edition statements before extending verdicts.
+ieee/802.1asdn-2024,1,0,extension,Check feature adoption before adding amendment-specific requirements.
+ieee/802.1cb-2017,1,2,assessed source,Use only the linked roles and locators.
+ieee/802.1cb-2017-cor1-2026,1,0,corrigendum,Check changes against affected base-edition statements before extending verdicts.
+ieee/802.1cbdb-2021,1,0,extension,Check feature adoption before adding amendment-specific requirements.
+ieee/802.1dc-2024,1,0,profile dependency,Separate the underlying scheduling and queue rules from 802.1DG option selection.
+ieee/802.1dg-2025,1,13,assessed source,Use only the linked roles and locators.
+ieee/802.1q-2022,1,0,profile dependency,Separate the underlying scheduling and queue rules from 802.1DG option selection.
+ieee/802.3-2022,0,1,source missing,Obtain the authorized text and resolve the questions in missing-sources.csv.
+ieee/802.3cg-2019,0,3,source missing,Obtain the authorized text and resolve the questions in missing-sources.csv.
+iso/11898-1-2024,1,31,assessed source,Use only the linked roles and locators.
+iso/15765-2-2024,0,42,source missing,Obtain the authorized text and resolve the questions in missing-sources.csv.
+iso/ts-19321-2020,0,3,source missing,Obtain the authorized text and resolve the questions in missing-sources.csv.
+lin/2.2a,1,2,assessed source,Use only the linked roles and locators.
+linux/can,1,0,peer or analyzer,Compare observed bytes and record the precise peer build separately.
+linux/can-isotp,1,0,peer or analyzer,Compare observed bytes and record the precise peer build separately.
+linux/iso15765-2,1,0,peer or analyzer,Compare observed bytes and record the precise peer build separately.
+linux/socketcan-can,1,0,peer or analyzer,Compare observed bytes and record the precise peer build separately.
+nxp/tja1081-rev5,1,0,component,Select a transceiver and reference plane before using device limits.
+nxp/tja1085-rev2,1,0,component,Select a transceiver and reference plane before using device limits.
+sae/j1939-21-202205,0,5,source missing,Obtain the authorized text and resolve the questions in missing-sources.csv.
+sae/j1939-22-202107,0,1,source missing,Obtain the authorized text and resolve the questions in missing-sources.csv.
+sae/j1939-73-202412,0,1,source missing,Obtain the authorized text and resolve the questions in missing-sources.csv.
+sae/j1939-81-202504,0,2,source missing,Obtain the authorized text and resolve the questions in missing-sources.csv.
+tcpdump/linktype-can-socketcan,1,1,assessed source,Use only the linked roles and locators.
+wireshark/packet-socketcan,1,0,peer or analyzer,Compare observed bytes and record the precise peer build separately.

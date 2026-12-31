@@ -14,13 +14,13 @@ Consult the [source gaps](status.md#source-gaps) before qualifying a new pass.
 
 ## Assessment priorities
 
-The [targets](depth.csv) apply to the roles below. Achieved levels remain
-undeclared until a review reconciles the applicable statements with the
-observations and run records. Other profiles have no assigned target.
+The [targets](depth.csv) apply to the roles below. The [cross-protocol review](../../../../tests/reports/black-box/59/README.md)
+records one Survey and the reasons five levels remain undeclared. Other profiles have no assigned target.
 
 ### SOME/IP-TP
 
-Start with the [AUTOSAR FO R22-11 transport register](../../../../tests/reports/conformance/someip.csv).
+The [feature map](../protocol/someip-tp/features.md) traces all 36 transport
+rows and their active claims. Survey applies to that scope. Consult the [AUTOSAR FO R22-11 transport register](../../../../tests/reports/conformance/someip.csv).
 The Edge target covers the UDP sender and receiver in §4.2.1.4 and the
 referenced message types. Compare serialized bytes around segment boundaries
 and check that the configured policy controls segmentation. At the receiver,
@@ -69,10 +69,11 @@ service establishment are outside this scope.
 
 ## References that need a decision
 
-[Bindings](../standard/bindings.csv) retain four undated references.
+[Bindings](../standard/bindings.csv) retain two undated references.
 Select revisions for IEEE 1722 and TR 37.885 before checking ACF framing
-and PC5 propagation. Confirm whether the two generic J1939 profiles adopt
-the same revisions as the dated transport and network management rows.
+and PC5 propagation. The two J1939 summary rows use the same dated targets
+as their detailed transport and network management assessments. The
+licensed sources remain outstanding.
 Simu5G 1.9.0 identifies a simulator. Specify the modeled radio procedures
 and their governing release before assigning standards.
 

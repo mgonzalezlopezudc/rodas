@@ -1,0 +1,90 @@
+%description:
+Two silent monitors and one active peer on a shared CAN bus.
+Move a mismatched receive clock between the monitors.
+
+%extraargs: -r 0..5
+
+%includes:
+#include "ProtocolTest.h"
+
+%global:
+using namespace inet;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+    const int mismatch = getEnvir()->getConfigEx()->getActiveRunNumber() % 3;
+    ProtocolTest test("receiver_clocks");
+    auto count = [&](const char *module, const char *name, int n) {
+        test.meanwhile(exactlyTimes(n, on(module).signal(name).within(0.004)));
+    };
+    count("first.can[0].mac", "packetReceivedFromLower", mismatch == 1 ? 0 : 1);
+    count("second.can[0].mac", "packetReceivedFromLower", mismatch == 2 ? 0 : 1);
+    count("active.can[0].mac", "packetReceivedFromLower", 1);
+    count("sender.can[0].mac", "canPayloadBytesSent", 1);
+    count("sender.can[0].mac", "canTecChanged", 0);
+    count("bus", "canAckContributor", 1);
+    test.meanwhile(exactlyTimes(1, on("bus").signal("canAckContributor").filterValue(3).within(0.004)))
+        .meanwhile(exactlyTimes(1, on("sender.can[0].mac").signal("canPayloadBytesSent").filterValue(8).within(0.004)));
+    return test;
+}
+
+%activity:
+EV << "receiver_clocks compiled\n";
+
+%file: test.ned
+import rodas.protocoltest.RodasProtocolTester;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+
+network ReceiverClocksNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        bus: CanBus;
+        sender: CanNode;
+        first: CanNode;
+        second: CanNode;
+        active: CanNode;
+    connections:
+        sender.cang[0] <--> bus.port++;
+        first.cang[0] <--> bus.port++;
+        second.cang[0] <--> bus.port++;
+        active.cang[0] <--> bus.port++;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = ReceiverClocksNet
+sim-time-limit = 5ms
+seed-set = 0
+*.bus.enableNominalSampling = true
+*.bus.enableAckTiming = true
+*.sender.can[0].mac.oneShotMode = true
+*.first.can[0].mac.listenOnlyMode = true
+*.second.can[0].mac.listenOnlyMode = true
+*.first.can[0].bitrate = ${rates=500,492,500,500,500,500}kbps
+*.second.can[0].bitrate = ${500,500,492,500,500,500 ! rates}kbps
+*.*.can[0].bitrate = 500kbps
+*.first.can[0].phy.fdDataBitrate = ${2,2,2,2,4,2 ! rates}Mbps
+*.second.can[0].phy.fdDataBitrate = ${2,2,2,2,2,4 ! rates}Mbps
+*.*.can[0].phy.fdDataBitrate = 2Mbps
+*.*.can[0].phy.enableBitTimingCheck = true
+*.*.can[0].phy.timeQuanta = 16
+*.*.can[0].phy.phaseSeg2 = 4
+*.*.can[0].phy.sjw = 1
+*.*.numApps = 1
+*.sender.app[0].frameFormat = "${cbff,cbff,cbff,fbff,fbff,fbff ! rates}"
+*.sender.app[0].canId = ${0x10,0x10,0x10,0x555,0x555,0x555 ! rates}
+*.sender.app[0].brs = ${false,false,false,true,true,true ! rates}
+*.sender.app[0].payloadLength = 8B
+*.sender.app[0].fillByte = ${0,0,0,0x55,0x55,0x55 ! rates}
+*.sender.app[0].startTime = 1ms
+*.sender.app[0].sendCount = 1
+*.sender.app[0].receiveEnabled = false
+
+%contains: stdout
+PROTOCOLTEST receiver_clocks: PASS
+
+%not-contains: stdout
+PROTOCOLTEST receiver_clocks: FAIL

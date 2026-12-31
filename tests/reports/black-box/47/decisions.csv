@@ -1,0 +1,40 @@
+feature,profile,role,status,editions,follow_up
+F018,ISO-TP,endpoints,unresolved,iso/15765-2-2024,Normal and configured extended paths exist. Complete 2024 mapping is unavailable and inspected source exposes no explicit mixed or normal-fixed mode. Confirm each format and its applicability from the full edition.
+F019,ISO-TP,flow-control sender,unresolved,iso/15765-2-2024,"Raw CTS bytes agree with the AUTOSAR return-address rule, and a separate Linux experiment agrees on the two directional prefixes. The controlling 2024 clause is unavailable."
+F020,ISO-TP,endpoints,unresolved,iso/15765-2-2024,"Observable DLC and filler behavior have references in the SF tables, AUTOSAR and Linux. The full ISO clause is required for allowed filler values and receiver validation outside SF."
+F021,ISO-TP,functional addressing endpoint,unresolved,iso/15765-2-2024,The module exposes configured CAN IDs and an extended target without a functional-route mode. Verify exact applicability and permitted service behavior against the complete clause before assigning a mandatory gap.
+F022,ISO-TP,CAN XL extension,optional,iso/15765-2-2024,The profile reviewed here follows the catalogue's Classical CAN and CAN FD scope. The model's XL data-length path is experimental and needs a separately named profile.
+F023,ISO-TP,service user and provider,unresolved,iso/15765-2-2024,"Packet tags, error signals and the optional diagnostic adapter give different observations. Establish the exact 2024 service contract before judging representation equivalence."
+F025,ISO-TP,flow-control sender and receiver,unresolved,iso/15765-2-2024,Sender budgets zero through three distinguish acceptance from overrun before a subsequent CTS. Obtain the complete 2024 text to assign limits to each role.
+F026,ISO-TP,concurrent endpoints,unresolved,iso/15765-2-2024,"Invalid SF, sequence error and one wrong destination during an extended transfer. Resolve applicability for concurrent connections and error reporting."
+F027,ISO-TP,data-link receiver,unresolved,iso/15765-2-2024,"SF vectors help establish this boundary. Full wording and the reactions for FF, CF and FC are unavailable."
+F042,CAN FD,FD Light responder,optional,iso/11898-1-2024,"No FD Light responder mode is offered. Ordinary FD vectors cover common coding only. A commander-driven responder needs its own exception, error-signalling and timing checks."
+F048,CAN XL,PCS and attachment interface,optional,iso/11898-1-2024,The digital sampler omits PWM and transceiver mode delays. Add a separately scoped PCS/PMA timing experiment only if these capabilities are selected.
+F056,J1939 Classical,Classical endpoint,unresolved,sae/j1939-21-202205,Public scope identifies CEFF and Linux provides comparison bytes. Full edition is needed to reconcile PGN and address exceptions and direct single-frame checks.
+F057,J1939 Classical,BAM sender and listener,unresolved,sae/j1939-21-202205,Linux and simulated BAM identifiers and bytes agree in recorded cases. Clause-level timing and malformed BAM preconditions remain unavailable.
+F058,J1939 Classical,directed sender and receiver,unresolved,sae/j1939-21-202205,"Linux frame sequences match at five additional directed lengths through 1785 bytes. Verify adopted SAE grants, timing and application payloads."
+F059,J1939 Classical,directed sender and receiver,unresolved,sae/j1939-21-202205,"An eight-byte RTS length elicits the Linux reason 5 abort. Check triggers, reasons and timing against adopted SAE text."
+F060,J1939 network management,claimant and observer,unresolved,sae/j1939-81-202504,"Two NAME orderings, claim bytes and directed traffic after reconnection. Obtain the edition and test Cannot Claim and request timing."
+F061,J1939 diagnostics,DM1 source and listener,unresolved,sae/j1939-73-202412,Linux transports literal diagnostic bytes. Obtain independent lamp and code vectors and verify changed and cleared data with the adopted timing rules.
+F062,J1939 FD,FD transport endpoint,missing,sae/j1939-22-202107,Historical edition. The catalogue also identifies SAE J1939-22_202209. Neither FD transport nor multi-parameter-group framing is implemented. Full text unavailable.
+F073,FlexRay electrical layer,physical transceiver,missing,flexray/epl-3.0.1,The selected digital PHY represents wire timing and failures without an electrical model. A hardware-level study would need measured or independently modeled waveforms.
+F076,Automotive Ethernet,10BASE-T1S PHY,missing,ieee/802.3cg-2019,"Exploratory offline draft-based coding and ideal line replay. Final-edition limits, measured cable, timing recovery and electrical feedback into PLCA remain absent."
+F077,Automotive Ethernet,100BASE-T1 and 1000BASE-T1 PHY,missing,ieee/802.3-2022,"The zonal 100 Mbit/s serialization setting uses a generic INET Ethernet channel. Electrical training, link signaling and single-pair transceiver operation require separate evidence."
+F085,Automotive TSN,bridge and end-station clock,optional,ieee/802.1dg-2025,"Direct sources, multi-entry Path Trace and port-attributed delay. Qualify complete selection and synchronization across topologies."
+F086,Automotive TSN,scheduled bridge egress,optional,ieee/802.1dg-2025,Gate cases exercise a modeled departure and one guard-band scenario class. Check boundary fit and closing times independently at all intended ports.
+F087,Automotive TSN,scheduled end-station egress,optional,ieee/802.1dg-2025,The modeled zonal time-aware gates exercise bridge egress. Add a dedicated end-station fixture with open and closed transitions and exact frame fit.
+F088,Automotive TSN,ingress stream gate,optional,ieee/802.1dg-2025,"The camera stream exercises both edges within one picosecond. Gate-list capacity, equality and interactions across streams remain open."
+F089,Automotive TSN,express and preemptable MAC roles,optional,ieee/802.1dg-2025,"One interrupted frame is a system regression. Independently check express/preemptable transmission boundary, fragment validation and reassembly rules."
+F133,SOME/IP-TP,receiver,optional,autosar/someip-r22-11,Configurable cancellation exercised on full duplicates and partial overlaps in both directions. Check expiry after rejection.
+F141,ISO-TP,endpoint,unresolved,iso/15765-2-2024,Obtain full mapping on printed page 39
+F142,ISO-TP,sender,unresolved,iso/15765-2-2024,Obtain padding rules on printed page 41
+F147,J1939,transport peer,unresolved,sae/j1939-21-202205,Check the two transfer modes against the complete 2022 text and compare independent abort timing.
+F148,J1939,controller,unresolved,sae/j1939-81-202504,Obtain the 2025 provisions for NAME arbitration and reassignment and test simultaneous competing peers.
+F158,ACF,gateway,unresolved,,Add independent malformed and mixed-record peer exchanges
+F162,NGV,responder,unresolved,ieee/802.11-2024,Confirm triggering subtype and obtain clarified cross-reference
+F163,NGV,PHY,unresolved,ieee/802.11-2024,Compare independent NGV serial bit vector
+F164,GeoNetworking,source,unresolved,etsi/ts-103836-4-1-v2.2.1,Confirm mapping against corrected text
+F165,GeoNetworking,source,unresolved,etsi/ts-103836-4-2-v2.1.1,Reconcile SHB field with Part 4-1 Table 13
+F172,SPATEM,originator,unresolved,etsi/ts-103301-v2.3.1,Clarify equality in DSRC module
+F175,NR Uu,terminal,unresolved,,Identify modeled RAN procedures before assigning standard requirements
+F183,PC5,channel,unresolved,,Compare path loss and fading distributions under matched geometry
