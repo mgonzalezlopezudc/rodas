@@ -5,7 +5,7 @@ The [matrix](../../../../tests/reports/conformance/README.md) contains **228 ass
 | Dimension | Register counts |
 | --- | --- |
 | Applicability | optional 9 · selected 193 · undetermined 26 |
-| Sources | pinned 167 · unassigned 3 · unpinned 58 |
+| Sources | pinned 171 · unassigned 3 · unpinned 54 |
 | Evidence | claim 219 · none 9 |
 | Execution | recorded 219 · unlinked 9 |
 | Verdict | missing 4 · partial 169 · unassessed 35 · verified 20 |
@@ -97,10 +97,8 @@ Publisher pages identify editions. Full originals are still needed for these cla
 | --- | ---: | --- |
 | [iso/15765-2-2024](https://www.iso.org/standard/84211.html) · [rows](../standard/iso/15765-2-2024/requirements.csv) | 42 | Check addressing and padding in 10.3.4 and 11.3.2–11.3.3 and confirm the two bounded transport verdicts against 9.6.4.3 and 9.8. |
 | [sae/j1939-21-202205](https://saemobilus.sae.org/standards/j193921_202205-data-link-layer) · [rows](../standard/sae/j1939-21-202205/requirements.csv) | 5 | Locate the Classical transport provisions for BAM and directed transfer including connection abort. |
-| [ieee/802.3cg-2019](https://standards.ieee.org/ieee/802.3cg/7308/) · [rows](../standard/ieee/802.3cg-2019/requirements.csv) | 3 | Check Clause 148 coordination and management separately from the Clause 147 PHY. |
 | [iso/ts-19321-2020](https://www.iso.org/standard/76974.html) · [rows](../standard/iso/ts-19321-2020/requirements.csv) | 3 | Check the IVI structure and geographic applicability against the 2020 dictionary referenced by the profile. |
 | [sae/j1939-81-202504](https://saemobilus.sae.org/standards/j193981_202504-network-management) · [rows](../standard/sae/j1939-81-202504/requirements.csv) | 2 | Check NAME arbitration and reassignment in the cited April 2025 edition. |
-| [ieee/802.3-2022](https://standards.ieee.org/ieee/802.3/10422/) · [rows](../standard/ieee/802.3-2022/requirements.csv) | 1 | Identify the PHY requirements for 100BASE-T1 and 1000BASE-T1 in Clauses 96 and 97. |
 | [sae/j1939-22-202107](https://saemobilus.sae.org/standards/j1939-22_202107-fd-data-link-layer) · [rows](../standard/sae/j1939-22-202107/requirements.csv) | 1 | Review the historical July 2021 FD transport profile before considering a newer revision. |
 | [sae/j1939-73-202412](https://saemobilus.sae.org/standards/j193973_202412-application-layer-diagnostics) · [rows](../standard/sae/j1939-73-202412/requirements.csv) | 1 | Locate DM1 lamp and diagnostic trouble code provisions for single and multipacket broadcasts. |
 

@@ -75,6 +75,14 @@ all other candidates are continuations, prose or diagram text.
 | 802.11-2024 | Clauses 8.3.5.17 and its four subclauses, and 9.6.7.20 | The B.4.14 checklist continues from page 4927 to 4928. |
 | 802.11-2020 | Tables 24-1 through 24-5, including four distinct tables numbered 24-1 | Clause E.2 starts on page 4126. Its first sentence repeats the label. |
 | 802.1Q-2022 | Clause 5.4.1.10 and Tables 12-38 through 12-41 and 17-31 | None |
+| 802.3-2022 | Clauses 30.12.3.1.24 through 30.12.3.1.31 and 45.2.7.11.9 | None |
+
+For example, clause 45.2.7.11.9 appears on PDF page 2111 for 25GBASE-T
+and on page 2112 for 40GBASE-T. To retrieve the second heading, run
+
+```sh
+process-standards get clause 45.2.7.11.9 --document ieee8023-2022 --output "$index" --occurrence 2
+```
 
 A reviewed heading locates the start of the passage. Verify its scope,
 tables and figures in the PDF before citing it. Record the edition, label,
@@ -84,7 +92,7 @@ a canonical clause ID.
 
 Run `process-standards lint --output "$index" --minimum-severity error --limit 200 --json`
 to inspect the original diagnostics alongside each `heading_review`.
-The 108 candidates comprise 98 distinct headings, seven continuations,
+The 126 candidates comprise 116 distinct headings, seven continuations,
 two prose fragments and one diagram label. The review applies only while
 the PDF digest and the complete set of extracted candidates match.
 
