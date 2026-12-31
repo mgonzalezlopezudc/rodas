@@ -60,17 +60,32 @@ function configure() {
   $("time").max = Math.min(...selected.map((i) => cases[i].samples.at(-1)[0]));
   draw();
 }
+// These histories are immutable once loaded. Preserve the last matching
+// sample at a repeated timestamp, including when seeking backwards.
+const orderedHistories = new WeakMap();
+function lastAt(rows, t) {
+  let ordered = orderedHistories.get(rows);
+  if (ordered === undefined) {
+    ordered = rows.every(([at], i) => Number.isFinite(at) && (!i || at >= rows[i - 1][0]));
+    orderedHistories.set(rows, ordered);
+  }
+  if (!ordered) return rows.findLastIndex((row) => row[0] <= t);
+  let lo = 0, hi = rows.length;
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (rows[mid][0] <= t) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo - 1;
+}
 function frameAt(samples, t) {
-  let i = Math.max(
-    0,
-    samples.findLastIndex((s) => s[0] <= t),
-  );
+  const i = Math.max(0, lastAt(samples, t));
   const [now, actors, lights] = samples[i],
     [next, following] = samples[i + 1] || [now + 1, {}],
     result = {};
-  for (const [id, s] of Object.entries(actors)) {
-    const n = following[id] || s,
-      f = Math.max(0, Math.min(1, (t - now) / (next - now)));
+  const f = Math.max(0, Math.min(1, (t - now) / (next - now)));
+  for (const id of Object.keys(actors)) {
+    const s = actors[id], n = following[id] || s;
     result[id] = [
       s[0] + (n[0] - s[0]) * f,
       s[1] + (n[1] - s[1]) * f,
@@ -81,22 +96,32 @@ function frameAt(samples, t) {
   return { actors: result, lights };
 }
 function latestFrame(samples, t) {
-  const last = samples.findLastIndex((e) => e[0] <= t);
+  const last = lastAt(samples, t);
   if (last < 0) return [];
   let first = last;
   while (first > 0 && samples[first - 1][0] === samples[last][0]) first--;
   return samples.slice(first, last + 1);
 }
+const stateTransitions = new WeakMap();
 function state(c, t) {
-  let risk = false,
-    brake = false;
-  for (const e of c.events) {
-    if (e[0] > t) break;
-    if (e[1] === "risk") risk = !!e[2];
-    if (e[1] === "brake") brake = true;
-    if (e[1] === "release") brake = false;
+  if (!stateTransitions.has(c)) {
+    const transitions = [];
+    let risk = false, brake = false, through = -Infinity;
+    for (const [at, kind, value] of c.events) {
+      // Playback stops at the first future event. In an unordered log a
+      // transition becomes visible only after all preceding events do.
+      if (!Number.isNaN(at)) through = Math.max(through, at);
+      if (kind === "risk") risk = !!value;
+      else if (kind === "brake") brake = true;
+      else if (kind === "release") brake = false;
+      else continue;
+      transitions.push([through, brake ? "Braking" : risk ? "Risk detected" : "Monitoring"]);
+    }
+    stateTransitions.set(c, transitions);
   }
-  return brake ? "Braking" : risk ? "Risk detected" : "Monitoring";
+  const transitions = stateTransitions.get(c);
+  const last = Number.isNaN(t) ? transitions.length - 1 : lastAt(transitions, t);
+  return transitions[last]?.[1] ?? "Monitoring";
 }
 function ctx(canvas) {
   let d = devicePixelRatio || 1,

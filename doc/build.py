@@ -1,10 +1,12 @@
 """Build the standalone RODAS manual with the original INET chapter paths."""
 import argparse
 import filecmp
+import json
 import os
 import re
-import subprocess
 import shutil
+import stat
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -21,43 +23,43 @@ REPO = "https://github.com/mgonzalezlopezudc/rodas/tree/main/"
 ORIGINAL = "https://github.com/mgonzalezlopezudc/inet/blob/9f3774cc43736e4bdff329a621dab4c388291e67/doc/src/users-guide/"
 
 
-def stage(src):
+GUIDES = ("users-guide", "design-guide", "research-guide", "developers-guide",
+          "verification-guide", "reference")
+EXPERIMENTS = ("ecu", "gateway", "platform")
+
+
+def experiment_assets(name):
+    # Limit staging to source assets so local simulation results stay private.
+    for asset in (ROOT / "examples/automotive" / name).iterdir():
+        if asset.suffix in {".png", ".csv"} and asset.is_file():
+            yield asset
+
+
+def stage(src, *, on_image=None):
     shutil.copy(DOC / "index.rst", src)
     for variant in ("day", "night"):
         shutil.copy(DOC / "src" / f"rodas-coast-{variant}.webp", src)
     # Keep the plots and downloadable tables beside their owning experiments.
-    # Limit staging to source assets so local simulation results stay private.
-    examples = ROOT / "examples/automotive"
-    for name in ("ecu", "gateway", "platform"):
+    for name in EXPERIMENTS:
         destination = src / "experiments" / name
         destination.mkdir(parents=True)
-        for asset in (examples / name).iterdir():
-            if asset.suffix in {".png", ".csv"} and asset.is_file():
-                shutil.copy(asset, destination)
+        for asset in experiment_assets(name):
+            shutil.copy(asset, destination)
 
-    for guide in ("users-guide", "design-guide", "research-guide", "developers-guide",
-                  "verification-guide", "reference"):
+    for guide in GUIDES:
         shutil.copytree(DOC / "src" / guide, src / guide)
         # Browsers cannot load external icons inside an SVG shown as an image.
         # Resolve them against the original directory before Sphinx moves the SVG.
         for figure in (DOC / "src" / guide / "figures").rglob("*.svg"):
             staged = src / figure.relative_to(DOC / "src")
-            staged.write_text(inline_relative_images(figure.read_text(), figure.parent))
+            staged.write_text(inline_relative_images(figure.read_text(), figure.parent, on_image=on_image))
 
     # Keep one Markdown source for repository readers and the developer guide.
     # The test register and audit reports live outside the published manual.
     guide = DOC / "project/guide"
     chapter = src / "developers-guide"
 
-    def repository_link(match):
-        target = (guide / match[1]).resolve().relative_to(ROOT)
-        return "](" + REPO + target.as_posix()
-
-    text = (guide / "test-management.md").read_text()
-    text = re.sub(r"\]\((\.\./[^)#]+)", repository_link, text)
-    # Keep the original chapter bookmark when MyST builds a numbered title.
-    text = text.replace("# ", "(how-rodas-verifies-its-models)=\n# 36. ", 1)
-    (chapter / "ch-test-management.md").write_text(text)
+    (chapter / "ch-test-management.md").write_text(test_management_chapter())
     shutil.copy(guide / "test-management.webp", chapter)
     shutil.copy(guide / "test-lifecycle.svg", chapter)
 
@@ -78,11 +80,28 @@ def stage(src):
         (src / name).write_text(text)
 
     for path in src.rglob("*.rst"):
-        text = path.read_text()
-        for chapter, title in (("ch-10base-t1s", "10BASE-T1S"), ("ch-tsn", "Time-Sensitive Networking")):
-            text = text.replace(f":doc:`{chapter}`", f"`{title} <{ORIGINAL}{chapter}.rst>`__")
-        text = text.replace("https://github.com/inet-framework/inet/tree/master/showcases/", REPO + "showcases/")
-        path.write_text(text)
+        path.write_text(rewrite_rst(path.read_text()))
+
+
+def test_management_chapter():
+    guide = DOC / "project/guide"
+
+    def repository_link(match):
+        target = (guide / match[1]).resolve().relative_to(ROOT)
+        return "](" + REPO + target.as_posix()
+
+    text = (guide / "test-management.md").read_text()
+    text = re.sub(r"\]\((\.\./[^)#]+)", repository_link, text)
+    # Keep the original chapter bookmark when MyST builds a numbered title.
+    text = text.replace("# ", "(how-rodas-verifies-its-models)=\n# 36. ", 1)
+    return text
+
+
+def rewrite_rst(text):
+    for chapter, title in (("ch-10base-t1s", "10BASE-T1S"), ("ch-tsn", "Time-Sensitive Networking")):
+        text = text.replace(f":doc:`{chapter}`", f"`{title} <{ORIGINAL}{chapter}.rst>`__")
+    text = text.replace("https://github.com/inet-framework/inet/tree/master/showcases/", REPO + "showcases/")
+    return text
 
 
 def stage_inet_reference(inet, reference):
@@ -177,17 +196,111 @@ def build_api(work, output, inet):
         print(f"Doxygen warnings: {warnings}", flush=True)
 
 
-def preview(work):
-    # Sphinx uses source mtimes to select pages. Staging rewrites even unchanged
-    # chapters, so retain the original timestamp only for identical input.
-    source = work / "source"
-    output = work / "html"
-    doctrees = work / "doctrees"
-    work.mkdir(parents=True, exist_ok=True)
+def file_stamp(info):
+    # Include ctime and inode for same-size edits and restored mtimes.
+    if not stat.S_ISREG(info.st_mode):
+        raise ValueError("Preview reuse requires regular files")
+    return [info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_mode]
+
+
+def scan_tree(files, directory, *, showcases=False):
+    if os.path.islink(directory):
+        raise ValueError("Preview reuse requires regular directories")
+    files[str(directory)] = "directory"
+    with os.scandir(directory) as entries:
+        for entry in entries:
+            if showcases and entry.name == "results":
+                continue
+            if entry.is_dir(follow_symlinks=False):
+                scan_tree(files, entry.path, showcases=showcases)
+            else:
+                files[entry.path] = file_stamp(entry.stat(follow_symlinks=False))
+
+
+def preview_inputs():
+    files = {}
+    for guide in GUIDES:
+        scan_tree(files, DOC / "src" / guide)
+    scan_tree(files, ROOT / "showcases", showcases=True)
+    for name in EXPERIMENTS:
+        for asset in experiment_assets(name):
+            files[str(asset)] = file_stamp(asset.lstat())
+    for path in (Path(__file__), DOC / "src/tools/render_svg_figures.py",
+                 DOC / "index.rst", DOC / "src/rodas-coast-day.webp", DOC / "src/rodas-coast-night.webp",
+                 DOC / "project/guide/test-management.webp", DOC / "project/guide/test-lifecycle.svg",
+                 ROOT / "README.md", ROOT / "COMPATIBILITY.md"):
+        files[str(path)] = file_stamp(path.lstat())
+    # Repository links depend on resolved paths outside the guide.
+    files["test-management"] = test_management_chapter()
+    return files
+
+
+def update_chapters(source, manifest, inputs):
+    previous = json.loads(manifest.read_text())
+    old = previous["inputs"]
+    icons = previous["icons"]
+    outputs = {}
+    scan_tree(outputs, source)
+    if outputs != previous["outputs"] or not isinstance(old, dict) or old.keys() != inputs.keys():
+        return False
+    if not isinstance(icons, dict) or any(file_stamp(os.lstat(p)) != stamp for p, stamp in icons.items()):
+        return False
+
+    # Only existing guide chapters have a one-to-one mapping and no other
+    # transforms. Validate the entire change set before replacing any page.
+    chapters = {}
+    for name, stamp in inputs.items():
+        if old[name] == stamp:
+            continue
+        path = Path(name)
+        if path.suffix != ".rst" or not path.is_relative_to(DOC / "src"):
+            return False
+        target = source / path.relative_to(DOC / "src")
+        if str(target) not in outputs:
+            return False
+        chapters[target] = rewrite_rst(path.read_text())
+    if chapters:
+        # Sphinx relies on mtimes. A new inode gives edits a fresh timestamp,
+        # while a change that rewrites to identical bytes leaves the page alone.
+        with tempfile.TemporaryDirectory(dir=source.parent) as tmp:
+            for target, content in chapters.items():
+                page = Path(tmp) / target.name
+                page.write_text(content)
+                if not filecmp.cmp(target, page, shallow=False):
+                    shutil.copymode(target, page)
+                    page.replace(target)
+                    outputs[str(target)] = file_stamp(target.stat())
+        previous["inputs"] = inputs
+        previous["outputs"] = outputs
+        manifest.write_text(json.dumps(previous))
+    return True
+
+
+def stage_preview(work, source, output, doctrees):
+    # build.py and the SVG inliner are part of the input snapshot so any
+    # change to the transformation rules invalidates earlier previews.
+    manifest = work / "staging.json"
+    try:
+        inputs = preview_inputs()
+    except (OSError, ValueError):
+        inputs = None
+    if inputs is not None and manifest.is_file() and source.is_dir():
+        try:
+            if update_chapters(source, manifest, inputs):
+                return
+        except (OSError, ValueError, TypeError, KeyError):
+            # Missing dependencies or an unreadable manifest require a full stage.
+            pass
+    manifest.unlink(missing_ok=True)
+    icons = {}
+
+    def record_icon(path):
+        icons[path] = file_stamp(os.stat(path))
+
     with tempfile.TemporaryDirectory(dir=work) as tmp:
         staged = Path(tmp) / "source"
         staged.mkdir()
-        stage(staged)
+        stage(staged, on_image=record_icon)
         if source.exists():
             for page in staged.rglob("*"):
                 if page.is_symlink() or not page.is_file():
@@ -206,6 +319,18 @@ def preview(work):
                     shutil.rmtree(doctrees)
             shutil.rmtree(source)
         staged.rename(source)
+    if inputs is not None:
+        outputs = {}
+        scan_tree(outputs, source)
+        manifest.write_text(json.dumps(dict(inputs=inputs, outputs=outputs, icons=icons)))
+
+
+def preview(work):
+    source = work / "source"
+    output = work / "html"
+    doctrees = work / "doctrees"
+    work.mkdir(parents=True, exist_ok=True)
+    stage_preview(work, source, output, doctrees)
     status = main_sphinx_build(source, output, doctrees)
     if status:
         # A warning may only appear while reading a changed page.

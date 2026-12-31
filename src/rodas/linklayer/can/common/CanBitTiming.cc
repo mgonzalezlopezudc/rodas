@@ -602,6 +602,24 @@ CanFrameValidation CanBitTiming::validateFrameBitstream(const CanFrameHeader& he
     return {};
 }
 
+static simtime_t samplingQuantum(bps rate, int timeQuanta)
+{
+    return SimTime(1.0 / (rate.get() * timeQuanta));
+}
+
+bool CanReceiverTiming::sameSamplingClock(const CanReceiverTiming& other, CanFrameFormat format) const
+{
+    if (nominalBitrate != other.nominalBitrate || timeQuanta != other.timeQuanta ||
+        phaseSeg2 != other.phaseSeg2 || sjw != other.sjw || fdDataSamplePoint != other.fdDataSamplePoint)
+        return false;
+    if (dataBitrate == other.dataBitrate)
+        return true;
+    // The XL sampler uses the rounded quantum for every data-phase step.
+    // Per-port checks outside the sampler still use the configured rates.
+    return format == CAN_XL && timeQuanta > 0 && dataBitrate > bps(0) && other.dataBitrate > bps(0) &&
+        samplingQuantum(dataBitrate, timeQuanta) == samplingQuantum(other.dataBitrate, timeQuanta);
+}
+
 namespace {
 
 struct SamplingClock
@@ -618,7 +636,7 @@ struct SamplingClock
         if (rate <= bps(0) || phaseSeg2 <= 0 || phaseSeg2 >= timeQuanta ||
             sjw <= 0 || sjw > std::min(phaseSeg2, timeQuanta - phaseSeg2 - 1))
             throw cRuntimeError("Invalid CAN receiver bit timing");
-        quantum = SimTime(1.0 / (rate.get() * timeQuanta));
+        quantum = samplingQuantum(rate, timeQuanta);
         if (quantum <= SIMTIME_ZERO)
             throw cRuntimeError("Simulation time resolution is too coarse for CAN sampling");
         sampleOffset = quantum * (timeQuanta - phaseSeg2);

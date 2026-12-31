@@ -1,0 +1,127 @@
+%description:
+Replace a request whose identifier changed through the queue accessor.
+During a filtered pull from a full queue, refill the freed slot from the
+packetPulled listener and replace that new request before draining.
+
+%file: QueueProbe.cc
+#include "inet/common/Simsignals.h"
+#include "inet/common/packet/Packet.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "inet/queueing/function/PacketFilterFunction.h"
+#include "inet/queueing/queue/PacketQueue.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
+
+using namespace inet;
+using namespace inet::can;
+
+namespace queuereentry {
+
+class QueueProbe : public cSimpleModule, public cListener
+{
+    using cListener::finish;
+
+    queueing::PacketQueue *queue = nullptr;
+    bool refilled = false;
+
+    void push(int id, int marker)
+    {
+        auto packet = new Packet("request", marker);
+        packet->insertAtBack(makeShared<BytesChunk>(std::vector<uint8_t>(8)));
+        packet->addTag<CanReq>()->setCanId(id);
+        auto input = queue->gate("in");
+        if (!queue->canPushPacket(packet, input))
+            throw cRuntimeError("Rejected request %d", marker);
+        queue->pushPacket(packet, input);
+    }
+
+    void expect(Packet *packet, uint32_t id, int marker)
+    {
+        take(packet);
+        if (packet->getTag<CanReq>()->getCanId() != id || packet->getKind() != marker)
+            throw cRuntimeError("Expected CAN ID %u and marker %d", id, marker);
+        delete packet;
+    }
+
+    void receiveSignal(cComponent *, simsignal_t, cObject *value, cObject *) override
+    {
+        if (refilled || check_and_cast<Packet *>(value)->getKind() != 5 || queue->getNumPackets() != 2)
+            throw cRuntimeError("Unexpected pull notification");
+        refilled = true;
+        push(4, 7);
+    }
+
+    void initialize() override
+    {
+        scheduleAt(SIMTIME_ZERO, new cMessage("fill"));
+    }
+
+    void handleMessage(cMessage *msg) override
+    {
+        delete msg;
+        queue = check_and_cast<queueing::PacketQueue *>(getParentModule()->getSubmodule("queue"));
+        auto output = queue->gate("out");
+        push(8, 1);
+        push(7, 2);
+        push(9, 3);
+        queue->getPacket(1)->getTagForUpdate<CanReq>()->setCanId(3);
+        push(3, 4);
+        expect(queue->pullPacket(output), 3, 4);
+        expect(queue->pullPacket(output), 7, 2);
+        expect(queue->pullPacket(output), 9, 3);
+        if (!queue->isEmpty())
+            throw cRuntimeError("Extra request after replacement");
+
+        push(4, 5);
+        push(3, 6);
+        push(8, 8);
+        queue->subscribe(packetPulledSignal, this);
+        queueing::CPacketFilterFunction middle([](const Packet *packet) {
+            return packet->getTag<CanReq>()->getCanId() == 4;
+        });
+        expect(queue->pullPacket(output, &middle), 4, 5);
+        queue->unsubscribe(packetPulledSignal, this);
+        if (!refilled || queue->getNumPackets() != 3)
+            throw cRuntimeError("Pull listener did not refill the queue");
+        push(4, 9);
+        expect(queue->pullPacket(output), 3, 6);
+        expect(queue->pullPacket(output), 4, 9);
+        expect(queue->pullPacket(output), 8, 8);
+        if (!queue->isEmpty())
+            throw cRuntimeError("Extra request after refill");
+        EV_INFO << "Replacements and filtered pull completed\n";
+    }
+};
+
+Define_Module(QueueProbe);
+
+} // namespace queuereentry
+
+%file: QueueNetwork.ned
+import rodas.linklayer.can.common.CanLatestValueQueue;
+
+simple QueueProbe
+{
+    parameters:
+        @class(::queuereentry::QueueProbe);
+}
+
+network QueueNetwork
+{
+    submodules:
+        driver: QueueProbe;
+        queue: CanLatestValueQueue {
+            parameters:
+                comparatorClass = "inet::can::CanIdPacketComparator";
+                packetCapacity = 3;
+                dataCapacity = 192b;
+        }
+    connections allowunconnected:
+}
+
+%inifile: omnetpp.ini
+[General]
+network = QueueNetwork
+cmdenv-express-mode = false
+
+%contains: stdout
+Replacements and filtered pull completed

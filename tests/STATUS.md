@@ -89,16 +89,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**152 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
+**153 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 45 | 363 |
-| Regression | 212 | 967 |
+| Regression | 213 | 971 |
 | Mixed | 94 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **358** | **1337** |
+| **Total** | **359** | **1341** |
 
 ## Open claims
 
@@ -193,7 +193,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/someip`](#testsmiscsomeip) | 4 | 3 | 0 | 1 | 0 | 0 |
 | [`tests/misc/sumo`](#testsmiscsumo) | 32 | 0 | 31 | 1 | 0 | 0 |
-| [`tests/module`](#testsmodule) | 26 | 1 | 23 | 2 | 0 | 0 |
+| [`tests/module`](#testsmodule) | 27 | 1 | 24 | 2 | 0 | 0 |
 | [`tests/protocol/can`](#testsprotocolcan) | 43 | 6 | 9 | 28 | 0 | 0 |
 | [`tests/protocol/flexray`](#testsprotocolflexray) | 70 | 28 | 28 | 14 | 0 | 0 |
 | [`tests/protocol/isotp`](#testsprotocolisotp) | 15 | 2 | 8 | 3 | 0 | 2 |
@@ -500,7 +500,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [check_pc5_messages.py](misc/cellular/check_pc5_messages.py) | gpt-6.2-sol | Supported | 1 | 0 | 0 | Bounded PC5-S request accept and reject bytes |
 | [check_sidelink.py](misc/cellular/check_sidelink.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Priority-dependent candidates and slot clocks |
 | [check_window.py](misc/cellular/check_window.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Compare the slot 810 selection windows and reset decisions |
-| [test_pc5_replay.py](misc/cellular/test_pc5_replay.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Project control reports from overlapping half-open sensing windows in input order, including repeated slots. |
+| [test_pc5_replay.py](misc/cellular/test_pc5_replay.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Preserve input order and repeated slots when projecting control reports across two overlapping sensing windows. |
 
 ### `tests/misc/featurestate`
 
@@ -559,6 +559,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [AutomotiveBusCanvasVisualizer_1.test](module/AutomotiveBusCanvasVisualizer_1.test) | Baseline | Regression | 0 | 2 | 0 | LIN panel switches with displayBus and reports the synthetic header and missing response |
+| [CanLatestValueQueueReentry.test](module/CanLatestValueQueueReentry.test) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Replacement after a CAN identifier edit |
 | [CanLatestValueQueue_1.test](module/CanLatestValueQueue_1.test) | gpt-6.1-terra | Regression | 0 | 2 | 0 | At packet capacity seven a latest-value queue accepts a second generation of seven mixed CAN arbitration keys and refuses an eighth extended identifier. |
 | [CanReceiverClockGroups_1.test](module/CanReceiverClockGroups_1.test) | gpt-6.2-sol | Regression | 0 | 2 | 0 | On one bus with three interleaved timing configurations, matching MACs report both identifiers from the PHY, nominally mismatched MACs report neither and data-rate mismatched MACs report only the Classical identifier. |
 | [FlexRayApplicationEvents_1.test](module/FlexRayApplicationEvents_1.test) | Baseline | Regression | 0 | 5 | 0 | All selected AB pairs after integration arrive exactly once |

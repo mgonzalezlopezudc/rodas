@@ -326,16 +326,13 @@ bool ObservationHistory::filter(Report& report, int64_t nowMs)
     if (report.timeMs > nowMs || nowMs - report.timeMs >= 1000)
         return false;
     constexpr int64_t retentionMs = 60000;
-    if (nowMs >= oldestMeasurementMs && nowMs - oldestMeasurementMs >= retentionMs) {
-        oldestMeasurementMs = INT64_MAX;
-        for (auto it = latest.begin(); it != latest.end(); ) {
-            if (nowMs - it->second >= retentionMs)
-                it = latest.erase(it);
-            else {
-                oldestMeasurementMs = std::min(oldestMeasurementMs, it->second);
-                ++it;
-            }
-        }
+    while (!deadlines.empty() && nowMs >= deadlines.top().first && nowMs - deadlines.top().first >= retentionMs) {
+        auto it = latest.find(deadlines.top().second);
+        deadlines.pop();
+        if (nowMs - it->second >= retentionMs)
+            latest.erase(it);
+        else
+            deadlines.emplace(it->second, it->first);
     }
     auto stale = [&](const Object& o) {
         auto time = report.timeMs + o.deltaMs;
@@ -345,7 +342,8 @@ bool ObservationHistory::filter(Report& report, int64_t nowMs)
         if (!inserted && it->second >= time)
             return true;
         it->second = time;
-        oldestMeasurementMs = std::min(oldestMeasurementMs, time);
+        if (inserted)
+            deadlines.emplace(time, it->first);
         return false;
     };
     report.objects.erase(std::remove_if(report.objects.begin(), report.objects.end(), stale), report.objects.end());

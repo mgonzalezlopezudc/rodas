@@ -58,12 +58,14 @@ def filter_candidates(
         raise ValueError("The retained percentage must be 20, 35 or 50")
     if not unmonitored_candidates.issubset(candidates):
         raise ValueError("Unmonitored-slot exclusions must belong to the initial grid")
+    by_slot = {}
     for reservation in reservations:
         priority = reservation.rx_priority
         if not 1 <= priority <= 8 or priority not in thresholds_dbm:
             raise ValueError("Each reservation needs a threshold for its received priority (1–8)")
         if not isfinite(reservation.rsrp_dbm) or not isfinite(thresholds_dbm[priority]):
             raise ValueError("This calculation requires finite powers and thresholds")
+        by_slot.setdefault(reservation.resource.slot, []).append(reservation)
 
     minimum_count = (retained_percent * len(candidates) + 99) // 100
     eligible = tuple(candidate for candidate in candidates if candidate not in unmonitored_candidates)
@@ -80,7 +82,7 @@ def filter_candidates(
             if not any(
                 reservation.resource.overlaps(candidate)
                 and reservation.rsrp_dbm > thresholds_dbm[reservation.rx_priority] + increase_db
-                for reservation in reservations
+                for reservation in by_slot.get(candidate.slot, ())
             )
         )
         passes.append(FilterPass(increase_db, remaining))

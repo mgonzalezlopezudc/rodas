@@ -19,13 +19,6 @@ using namespace inet::can;
 
 namespace {
 
-bool sameReceiverTiming(const CanReceiverTiming& a, const CanReceiverTiming& b)
-{
-    return a.nominalBitrate == b.nominalBitrate && a.dataBitrate == b.dataBitrate &&
-        a.timeQuanta == b.timeQuanta && a.phaseSeg2 == b.phaseSeg2 &&
-        a.sjw == b.sjw && a.fdDataSamplePoint == b.fdDataSamplePoint;
-}
-
 std::vector<uint8_t> extractPayloadBytes(Packet *pkt, const CanFrameHeader& hdr)
 {
     std::vector<uint8_t> payloadBytes;
@@ -1109,7 +1102,7 @@ void CanBus::resolveArbitration()
                 CanSampledReception received;
                 // A listener needs the full sequence of samples for each port.
                 const auto match = observer ? sampledClocks.end() : std::find_if(sampledClocks.begin(), sampledClocks.end(),
-                    [&](const auto& entry) { return sameReceiverTiming(entry.timing, timing); });
+                    [&](const auto& entry) { return entry.timing.sameSamplingClock(timing, fmt); });
                 if (match != sampledClocks.end())
                     received = match->reception;
                 else {

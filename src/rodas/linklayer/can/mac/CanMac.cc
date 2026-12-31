@@ -11,6 +11,8 @@
 #include "inet/common/IProtocolRegistrationListener.h"
 #include "rodas/linklayer/can/common/CanBitTiming.h"
 #include "rodas/linklayer/can/common/CanProtocol.h"
+#include "rodas/linklayer/can/common/CanLatestValueQueue.h"
+#include "inet/queueing/function/PacketFilterFunction.h"
 #include "inet/linklayer/common/InterfaceTag_m.h"
 
 namespace inet {
@@ -195,6 +197,18 @@ Packet *CanMac::pullBiddingPacketFromQueue()
     if (head != nullptr && (biddingQueuePacketId == -1 || head->getId() == biddingQueuePacketId))
         return txQueue->pullPacket(pathStart);
     if (biddingQueuePacketId != -1) {
+        // PacketQueue walks a linked list for each getPacket(i). Its filtered
+        // lookup makes one pass. Other providers may not support filters.
+        auto *queue = txQueue.get();
+        if (typeid(*queue) == typeid(queueing::PacketQueue) || typeid(*queue) == typeid(CanLatestValueQueue)) {
+            queueing::CPacketFilterFunction matchesBid([this](const Packet *packet) {
+                return packet->getId() == biddingQueuePacketId;
+            });
+            auto *packet = queue->canPullPacket(pathStart, &matchesBid);
+            if (packet)
+                queue->removePacket(packet);
+            return packet;
+        }
         for (int i = 0; i < txQueue->getNumPackets(); ++i) {
             Packet *p = txQueue->getPacket(i);
             if (p != nullptr && p->getId() == biddingQueuePacketId) {

@@ -7,6 +7,9 @@
 #ifndef __INET_CANLATESTVALUEQUEUE_H
 #define __INET_CANLATESTVALUEQUEUE_H
 
+#include <map>
+#include <set>
+
 #include "rodas/linklayer/can/common/CanBitTiming.h"
 #include "inet/queueing/queue/PacketQueue.h"
 
@@ -22,7 +25,27 @@ namespace can {
  */
 class INET_API CanLatestValueQueue : public queueing::PacketQueue
 {
+  private:
+    struct ArbitrationOrder {
+        bool operator()(const CanArbitrationKey& a, const CanArbitrationKey& b) const {
+            return CanBitTiming::compareArbitrationPriority(a, b) < 0;
+        }
+    };
+
+    // The INET queue owns the packets. Index all of them or none of them.
+    bool useIndex = false;
+    std::map<CanArbitrationKey, Packet *, ArbitrationOrder> byPriority;
+    mutable std::set<Packet *> exposedPackets;
+
+    bool indexIsCurrent() const;
+    void clearIndex();
+    void removeMatchingPackets(const CanArbitrationKey& key);
+    void pushIndexedPacket(Packet *packet);
+
   protected:
+    virtual void initialize(int stage) override;
+    virtual void emit(simsignal_t signal, cObject *object, cObject *details = nullptr) override;
+
     /**
      * Attempts to extract the CAN arbitration key from a packet.
      *
@@ -36,6 +59,10 @@ class INET_API CanLatestValueQueue : public queueing::PacketQueue
     static bool tryExtractKey(const Packet *packet, CanArbitrationKey& key);
 
   public:
+    using PacketQueue::canPullPacket;
+    virtual Packet *getPacket(int index) const override;
+    virtual Packet *canPullPacket(const cGate *gate, const queueing::IPacketFilterFunction *filter) const override;
+
     /**
      * Checks whether a packet can be pushed, accounting for queued entries that
      * share its arbitration key and will be evicted upon insertion.

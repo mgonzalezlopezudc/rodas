@@ -207,6 +207,23 @@ def inspect(root, run):
     return row, replay, inputs
 
 
+def ordered_means(rng, delta, draws=2000):
+    # The per-metric differences here are homogeneous ints or finite floats.
+    # Convert once to a common power-of-two denominator, matching statistics.mean.
+    n = len(delta)
+    ratios = [x.as_integer_ratio() for x in delta]
+    scale = max(den for num, den in ratios)
+    units = [num * (scale // den) for num, den in ratios]
+    # Keep RNG consumption even when every resample gives the same mean.
+    samples = rng.choices(units, k=draws * n)
+    if min(units) == max(units):
+        return [mean(delta)] * draws
+    totals = sorted(sum(samples[i:i + n]) for i in range(0, len(samples), n))
+    if isinstance(delta[0], int):
+        return [x // n if x % n == 0 else x / n for x in totals]
+    return [x / (scale * n) for x in totals]
+
+
 def paired(rows, seeds):
     rng = random.Random(7100)
     by_run = {(row["group"], row["policy"], row["seed"]): row for row in rows}
@@ -215,7 +232,7 @@ def paired(rows, seeds):
             for metric in ("contact", "clearance_m", "braking_s", "interventions"):
                 delta = [by_run[case, policy, seed][metric] - by_run[case, "legacy", seed][metric]
                          for seed in range(seeds)]
-                draws = sorted(mean(rng.choices(delta, k=seeds)) for _ in range(2000))
+                draws = ordered_means(rng, delta)
                 yield dict(group=case, policy=policy, metric=metric, pairs=seeds,
                            difference=round(mean(delta), 6), low=round(draws[49], 6), high=round(draws[1949], 6))
 

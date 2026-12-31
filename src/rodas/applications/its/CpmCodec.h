@@ -2,8 +2,11 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
 #include <map>
 #include <optional>
+#include <queue>
+#include <vector>
 #include "rodas/applications/its/ItsFacilitiesCodec.h"
 
 namespace inet::its::cpm {
@@ -54,9 +57,12 @@ std::vector<Bytes> assemble(const Report& report, size_t budget);
 // Only exact, non-future measurements advance the per-sender track clock.
 // A sibling segment can carry another object at the same reference time.
 class ObservationHistory {
-    std::map<std::pair<uint32_t, uint16_t>, int64_t> latest;
-    // A refresh can leave this lower bound early, causing one extra expiry scan.
-    int64_t oldestMeasurementMs = INT64_MAX;
+    using Key = std::pair<uint32_t, uint16_t>;
+    std::map<Key, int64_t> latest;
+    // One deadline per live track. A refresh leaves a conservative deadline,
+    // repaired from the latest measurement when it reaches the front.
+    using Deadline = std::pair<int64_t, Key>;
+    std::priority_queue<Deadline, std::vector<Deadline>, std::greater<Deadline>> deadlines;
 
   public:
     bool filter(Report& report, int64_t nowMs);

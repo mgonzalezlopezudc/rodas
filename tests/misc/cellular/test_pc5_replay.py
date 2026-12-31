@@ -45,6 +45,32 @@ class SensingTest(unittest.TestCase):
             [(107, -85), (106, -83)],
         ])
 
+    def test_later_repetition_excludes_first_slot(self):
+        # The competitor reserves slot 203. Our second transmission there
+        # would start from slot 103, exactly at the lower selection bound.
+        self.args.competitor_reservation_ms = 200
+        self.events["receive"] = [(dict(rx="source", tx="competitor", physical=3, subchannel=0,
+                                        control=1, attempt=0, rsrpDbm=-89), [])]
+        fields = dict(tx="source", now=8, windowStart=103, windowEnd=104, repetitions=3,
+                      senseStart=2, senseEnd=7, reevaluation=1, thresholdIncreaseDb=0)
+        self.events["filter"] = [(fields, [(103, 1), (104, 0), (104, 1)])]
+        replay.verify_pool(self.events, self.args, range(10240))
+        fields["repetitions"] = 1
+        with self.assertRaisesRegex(ValueError, "candidate mismatch at slot 8, source"):
+            replay.verify_pool(self.events, self.args, range(10240))
+        self.events["filter"][0][1].insert(0, (103, 0))
+        replay.verify_pool(self.events, self.args, range(10240))
+
+    def test_off_window_power_is_validated(self):
+        # All three projections (103, 3 and a negative slot) miss the grid.
+        self.events["receive"] = [(dict(rx="source", tx="competitor", physical=3, subchannel=0,
+                                        control=1, attempt=0, rsrpDbm="nan"), [])]
+        fields = dict(tx="source", now=8, windowStart=104, windowEnd=104, repetitions=3,
+                      senseStart=2, senseEnd=7, reevaluation=1, thresholdIncreaseDb=0)
+        self.events["filter"] = [(fields, [(104, 0), (104, 1)])]
+        with self.assertRaisesRegex(ValueError, "finite powers"):
+            replay.verify_pool(self.events, self.args, range(10240))
+
     def test_reject_excluded_resource(self):
         self.events["filter"][0][1].insert(0, (102, 0))
         with self.assertRaisesRegex(ValueError, "candidate mismatch at slot 8, source"):

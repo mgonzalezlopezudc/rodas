@@ -96,6 +96,9 @@ struct INET_API CanReceiverTiming
     int phaseSeg2;            ///< Phase Buffer Segment 2 length in time quanta.
     int sjw;                  ///< Synchronization Jump Width in time quanta.
     double fdDataSamplePoint; ///< Fractional CAN FD data-phase sample point in (0, 1).
+
+    /// Whether sampling the same transmitted waveform gives the same result.
+    bool sameSamplingClock(const CanReceiverTiming& other, CanFrameFormat format) const;
 };
 
 /**

@@ -3,9 +3,11 @@
 
 import argparse
 import csv
+import fnmatch
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -23,14 +25,25 @@ FILE_RATINGS = ("supported", "regression", "mixed", "weak", "unresolved")
 PATTERNS = ("*.test", "test*.py", "*_test.py", "check.py", "check_*.py", "check-*.py")
 OTHER = {"tests/smoke", "tests/protocol/itsg5/vanetza/run_interop.py"}
 TEST_DIRS = ("tests", "examples", "showcases", "python")
+_BASENAME_PATTERNS = (
+    re.compile("|".join(fnmatch.translate(pattern) for pattern in PATTERNS)).match
+    if os.name == "posix" and all("/" not in pattern for pattern in PATTERNS)
+    else None
+)
 
 
 def test_paths(listing):
+    def matches(name):
+        if _BASENAME_PATTERNS is None:
+            return any(Path(name).match(pattern) for pattern in PATTERNS)
+        basename = Path(name).name if name.endswith(("/", "/.")) else name.rpartition("/")[2]
+        return bool(_BASENAME_PATTERNS(basename))
+
     return {
         name
         for name in listing.decode().split("\0")
         if name
-        and (name in OTHER or any(Path(name).match(pattern) for pattern in PATTERNS))
+        and (name in OTHER or matches(name))
     }
 
 

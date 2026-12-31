@@ -25,7 +25,7 @@ DEFAULT_DIRS = [
 HREF_RE = re.compile(r'(\bhref=")([^"]+\.png)(")')
 
 
-def inline_relative_images(svg_text, svg_dir):
+def inline_relative_images(svg_text, svg_dir, *, on_image=None):
     def repl(match):
         prefix, rel_path, suffix = match.groups()
         if rel_path.startswith(("data:", "http://", "https://")):
@@ -33,6 +33,8 @@ def inline_relative_images(svg_text, svg_dir):
         abs_path = os.path.normpath(os.path.join(svg_dir, rel_path))
         if not os.path.isfile(abs_path):
             raise FileNotFoundError(f"Referenced icon not found: {rel_path} (resolved to {abs_path})")
+        if on_image is not None:
+            on_image(abs_path)
         with open(abs_path, "rb") as f:
             b64 = base64.b64encode(f.read()).decode("ascii")
         return f"{prefix}data:image/png;base64,{b64}{suffix}"

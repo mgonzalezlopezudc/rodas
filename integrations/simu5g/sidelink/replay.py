@@ -138,8 +138,18 @@ def verify_pool(events, args, offsets):
         }
         overlap = []
         for seen_slot, _, observed in sensed_reports(result["tx"], sensing):
-            for repeat in range(integer(result, "repetitions")):
-                first_slot = logical(seen_slot) + periods[observed["tx"]] - repeat * periods[result["tx"]]
+            repetitions = integer(result, "repetitions")
+            if repetitions <= 0:
+                continue
+            projected = logical(seen_slot) + periods[observed["tx"]]
+            period = periods[result["tx"]]
+            # Successive repetitions step backwards through the logical pool.
+            # Keep the first projection even outside the window so validation
+            # still sees each report's subchannel, priority and power in order.
+            for repeat in range(repetitions):
+                first_slot = projected - repeat * period
+                if repeat and period > 0 and initial and first_slot < logical(initial[0].slot):
+                    break
                 if first_slot >= 0:
                     overlap.append(
                         SensedReservation(
