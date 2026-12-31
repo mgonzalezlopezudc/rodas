@@ -1,5 +1,7 @@
 # Independent test reviews
 
+[Review 31](black-box/31/README.md) checks serialized SOME/IP-TP responses around the two-segment boundary. Four unit fixtures and the wheel-event capture checker passed in both extended builds.
+
 [Review 30](black-box/30/README.md) verifies the extended Flow Control target and two bounded PC5 encodings. It also examines bridge scale, clock handover, diagnostic broadcasts, distributed shutdown, trust updates and an offline waveform replay.
 
 Use [test status and quality](../STATUS.md) to see what the current suite checks. Use these reports to find the test inputs, observations and limits behind an earlier result.

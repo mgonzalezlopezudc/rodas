@@ -2,19 +2,19 @@ requirement,role,condition,expectation,implementation,related_claims,limit_or_co
 00055,codec,Plain or TP frame,Use assigned Table 4.4 octet,Frame::encode and Frame::decode,someip-types,Exercise reserved values separately,partial
 00367,sender,Segmentation,Set bit 5 without changing other type bits,Frame::segment,someip-types,Check recursive segmentation rejection,partial
 00720,originator,TP enabled,Assign distinct session to original message,WheelSpeed::publishSample and Frame::segment,someip-session-boundary someip-wire-session,Only notifications allocate sessions here. Check concurrent original requests separately,partial
-00721,sender,Multiple segments,Keep original session,Frame::segment,someip-tp-bytes someip-wire-session,Vary the 1393-byte original and nonzero header fields independently,partial
-00722,sender,Every segment,Set TP flag,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently,partial
-00723,sender,Segment header,Place four-byte TP header immediately after base header,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently,partial
-00931,codec,TP header,Use network byte order,Frame::segment and Assembler::accept,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently,partial
-00724,sender,Offset field,Encode upper 28 bits of byte position,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently,partial
-00725,sender,Payload position,Use offset from original payload start,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently,partial
-00726,sender,Reserved flags,Write zero,Frame::segment,someip-tp-bytes someip-wire-order,Vary the 1393-byte original and nonzero header fields independently,partial
+00721,sender,Multiple segments,Keep original session,Frame::segment,someip-tp-bytes someip31-boundary someip-wire-session,Vary the assigned session independently of the notification sequence,partial
+00722,sender,Every segment,Set TP flag,Frame::segment,someip-tp-bytes someip31-boundary,Check the TP bit with other configured segment sizes,partial
+00723,sender,Segment header,Place four-byte TP header immediately after base header,Frame::segment,someip-tp-bytes someip31-boundary,Check placement for a longer transfer with many pieces,partial
+00931,codec,TP header,Use network byte order,Frame::segment and Assembler::accept,someip-tp-bytes someip31-boundary,Inject a high offset byte at the receiver to detect truncation to 16 bits,partial
+00724,sender,Offset field,Encode upper 28 bits of byte position,Frame::segment,someip-tp-bytes someip31-boundary,Check the highest supported aligned offset,partial
+00725,sender,Payload position,Use offset from original payload start,Frame::segment,someip-tp-bytes someip31-boundary,Check later offsets on a larger nonuniform message,partial
+00726,sender,Reserved flags,Write zero,Frame::segment,someip-tp-bytes someip31-boundary someip-wire-order,Inspect the reserved bits with a smaller configured segment size,partial
 00726,receiver,Reserved flags nonzero,Ignore them,Assembler::accept,someip-overlap,Check all combinations on a middle piece,partial
-00727,sender,Finality,Set more flag except on final piece,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently,partial
-00728,sender,Length field,Include TP header in segment length,Frame::encode,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently,partial
-00729,sender,Nonfinal piece,Align payload to 16 bytes,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently,partial
-00730,sender,Maximum aligned UDP piece,Bound data to 1392 bytes,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently,partial
-00731,sender,Header identity,Retain original IDs versions and code,Frame::segment,someip-tp-bytes,Vary the 1393-byte original and nonzero header fields independently,partial
+00727,sender,Finality,Set more flag except on final piece,Frame::segment,someip-tp-bytes someip31-boundary,Check exact multiples at other configured segment sizes,partial
+00728,sender,Length field,Include TP header in segment length,Frame::encode,someip-tp-bytes someip31-boundary,Check length encoding at the maximum supported original size,partial
+00729,sender,Nonfinal piece,Align payload to 16 bytes,Frame::segment,someip-tp-bytes someip31-boundary,Exercise smaller configured aligned lengths,partial
+00730,sender,Maximum aligned UDP piece,Bound data to 1392 bytes,Frame::segment,someip-tp-bytes someip31-boundary,Check rejection of an oversized configured segment,partial
+00731,sender,Header identity,Retain original IDs versions and code,Frame::segment,someip-tp-bytes someip31-boundary,Vary client and session identifiers independently for each base type,partial
 00732,originator,Segmentation enabled,Only segment configured messages,WheelSpeed transport parameter,someip-wire-config,Plain and segmented profiles also differ in payload size,partial
 00733,sender,Multiple pieces,Send in ascending order,Frame::segment,someip-tp someip-wire-order,Check multicast and multiple unicast subscribers,partial
 00734,sender,More flag set,Keep nonfinal sizes equal,Frame::segment,someip-tp someip-wire-order,Check multicast and multiple unicast subscribers,partial

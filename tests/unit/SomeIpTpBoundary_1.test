@@ -1,0 +1,42 @@
+%description:
+SOME/IP-TP response bytes around two full UDP segments (AUTOSAR FO R22-11)
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+
+%activity:
+using namespace inet::someip;
+for (size_t length : {2783, 2784, 2785}) {
+    // Keep an independent copy. Repeating a uniform chunk would conceal a
+    // sender that copies the first segment again at the correct next offset.
+    Bytes data(length);
+    for (size_t i = 0; i < length; ++i)
+        data[i] = uint8_t(i ^ (i >> 8));
+    Frame original{0x1234, 0x2345, 0x3456, 0x4567, 0x80, 0, data};
+    auto pieces = original.segment();
+    if (pieces.size() != (length == 2785 ? 3u : 2u))
+        throw cRuntimeError("Unexpected piece count for %zu bytes", length);
+
+    // The length field counts 8 trailing base header bytes, 4 TP header
+    // bytes and the data. Use literal wire words for each boundary case.
+    auto check = [&](size_t index, size_t first, size_t end, uint16_t wireLength, uint16_t tp) {
+        Bytes expected{0x12,0x34,0x23,0x45, 0,0,uint8_t(wireLength >> 8),uint8_t(wireLength),
+                       0x34,0x56,0x45,0x67, 1,1,0xa0,0, 0,0,uint8_t(tp >> 8),uint8_t(tp)};
+        expected.insert(expected.end(), data.begin() + first, data.begin() + end);
+        if (pieces.at(index).encode() != expected)
+            throw cRuntimeError("Unexpected piece %zu for %zu bytes", index, length);
+    };
+    check(0, 0, 1392, 0x057c, 0x0001);
+    if (length == 2783)
+        check(1, 1392, 2783, 0x057b, 0x0570);
+    else if (length == 2784)
+        check(1, 1392, 2784, 0x057c, 0x0570);
+    else {
+        check(1, 1392, 2784, 0x057c, 0x0571);
+        check(2, 2784, 2785, 0x000d, 0x0ae0);
+    }
+}
+EV << "Verified SomeIpTpBoundary\n";
+
+%contains: stdout
+Verified SomeIpTpBoundary

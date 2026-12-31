@@ -1,11 +1,12 @@
 # RODAS test status and quality
 
-**[Review 30](reports/black-box/30/README.md) adds 11 independently reviewed files and 21 claims, including three supported by specific standards provisions.** The [standards assessment](reports/conformance/README.md) distinguishes the seven unresolved test claims from open requirements across protocol roles. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
+**[Review 31](reports/black-box/31/README.md) adds an independently reviewed SOME/IP-TP sender check.** The [standards assessment](reports/conformance/README.md) distinguishes the seven unresolved test claims from open requirements across protocol roles. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
 
 ## Execution evidence
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [SOME/IP-TP boundary and captures, 31 December 2026](reports/black-box/31/README.md) | Four unit fixtures and the capture checker passed in extended debug and release. | Seven serialized pieces across three response lengths. The capture checks event headers and delivery counts separately. |
 | [Bridge, handover and receiver evidence, 30 December 2026](reports/black-box/30/README.md) | All 225 native fixtures passed in release and debug, along with 30 release checkers and two debug PC5 checks. | Indexed gates, clock recovery, PC5 signaling, CAN diagnostics, network readiness, freshness, revocation and waveform replay. |
 | [Vehicle networks and receiver behavior, 30 December 2026](reports/black-box/29/README.md) | All 224 native fixtures passed in release and debug, along with 21 release checkers and a debug repeat of the new PC5 checker. | Bidirectional streams, multicast lookups, Announce qualification, sidelink control bits, Linux transport, paired shutdown, freshness and key revocation. |
 | [End-station and receiver evidence, 30 December 2026](reports/black-box/28/README.md) | All 223 native fixtures passed in both release and debug, along with 17 release checkers and a debug repeat of the PC5 checker. | Competing queues, beacon loss, packet-driven master selection, directed aborts, clocks, PC5 admission, restart and independent facilities messages. |
@@ -69,16 +70,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**124 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
+**125 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
-| Supported | 35 | 335 |
+| Supported | 36 | 336 |
 | Regression | 199 | 940 |
 | Mixed | 89 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **330** | **1282** |
+| **Total** | **331** | **1283** |
 
 ## Open claims
 
@@ -183,7 +184,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 7 | 0 | 7 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 24 | 0 | 12 | 12 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 25 | 1 | 12 | 12 | 0 | 0 |
 
 ### `examples/automotive`
 
@@ -781,6 +782,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [SignalPriority_1.test](unit/SignalPriority_1.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | Encode one request and one grant with selected field decoding |
 | [SomeIpMessageTypes_1.test](unit/SomeIpMessageTypes_1.test) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | Plain and segmented message type octets |
 | [SomeIpReassembly_1.test](unit/SomeIpReassembly_1.test) | gpt-6.2-sol | Mixed | 4 | 1 | 0 | Active session boundaries and rejection of zero |
+| [SomeIpTpBoundary_1.test](unit/SomeIpTpBoundary_1.test) | gpt-6.1-terra | Supported | 1 | 0 | 0 | Serialized TP response bytes across two full payload segments |
 | [SomeIpTransport_1.test](unit/SomeIpTransport_1.test) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Subscription option index and selected fields |
 | [SumoRoadGeometry.test](unit/SumoRoadGeometry.test) | Baseline | Regression | 0 | 4 | 0 | Normal lane and junction geometry retains signed XY and drops elevation without reapplying offset |
 | [VamCodec_1.test](unit/VamCodec_1.test) | gpt-6.1-terra | Mixed | 1 | 3 | 0 | Encode one cyclist VAM and read its principal fields |

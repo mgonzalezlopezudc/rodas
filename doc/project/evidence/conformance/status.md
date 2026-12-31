@@ -7,7 +7,7 @@ The [matrix](../../../../tests/reports/conformance/README.md) contains **227 ass
 | Applicability | optional 9 · selected 192 · undetermined 26 |
 | Sources | pinned 166 · unassigned 5 · unpinned 56 |
 | Evidence | claim 214 · none 13 |
-| Execution | recorded 205 · unlinked 22 |
+| Execution | recorded 207 · unlinked 20 |
 | Verdict | missing 4 · partial 176 · unassessed 35 · verified 12 |
 
 A recorded execution means at least one linked claim has a fixture in matrix history. Inspect the matrix for build, input changes and result. A claim can be a regression check. An unresolved row can reflect limited source access or uncertain applicability.
@@ -77,7 +77,7 @@ The group follows the local register. Run links count rows with at least one mat
 | PC5 | 12 | 11 | 11 | partial 9 · unresolved 1 · verified 2 |
 | SOME/IP | 2 | 2 | 2 | partial 2 |
 | SOME/IP-SD | 6 | 6 | 6 | partial 6 |
-| SOME/IP-TP | 36 | 35 | 34 | optional 1 · partial 35 |
+| SOME/IP-TP | 36 | 35 | 36 | optional 1 · partial 35 |
 | SPATEM | 2 | 1 | 2 | partial 1 · unresolved 1 |
 | SREM/SSEM | 1 | 1 | 1 | partial 1 |
 | SecOC | 1 | 1 | 1 | partial 1 |
