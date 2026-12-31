@@ -1,0 +1,13 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/protocol/can/Iso11898AcceptanceFilter.test,e86ab8629d0ff2c6d7050aba35bab41315b383b4aff0ad2a9d9856e5f50eac06,0,inet native can,MODE=release tests/run-test tests/protocol/can/Iso11898AcceptanceFilter.test
+release,tests/protocol/can/Iso11898DlcService.test,31684cfb4a5a706d57d25798f070c978fc9b641d99d2a834db18fe427273a347,0,inet native can,MODE=release tests/run-test tests/protocol/can/Iso11898DlcService.test
+release,tests/protocol/can/Iso11898FaultInjection.test,7f1d22d176cf99646f1c278073c631f546534b6f85734d0c9ee553d68d24b763,0,inet native can,MODE=release tests/run-test tests/protocol/can/Iso11898FaultInjection.test
+release,tests/protocol/can/Iso11898FdAckTiming.test,fb7dba16217513aa4b6536a3adefa5f2ee579748a7810818a5a74f09544c33f8,0,inet native can,MODE=release tests/run-test tests/protocol/can/Iso11898FdAckTiming.test
+release,tests/protocol/isotp/CanTpMixedPadding.test,b87338a9a0b4ce34d0d461583acd66f9a75e8fbde804da18d00da23a01e605e4,0,inet native can isotp,MODE=release tests/run-test tests/protocol/isotp/CanTpMixedPadding.test
+release,tests/protocol/isotp/ExtendedFlowStatus.test,263f5e3ebb8620ec734b967f7a8c04e54ad7305900ff341cf773dab1eb4a3b82,0,inet native can isotp,MODE=release tests/run-test tests/protocol/isotp/ExtendedFlowStatus.test
+release,tests/protocol/isotp/Iso15765ExtendedReply.test,8f7d17194f897565bd7aee6a1bcc36a3e1439743301f40fc415b2f0359e0ba82,0,inet native can isotp,MODE=release tests/run-test tests/protocol/isotp/Iso15765ExtendedReply.test
+release,tests/protocol/isotp/Iso15765FlowControlAndTimers.test,c5ed067def251ec2fe864d39ced56d24db807a27c84fa2e1eaa5b85ebee5f381,0,inet native can isotp,MODE=release tests/run-test tests/protocol/isotp/Iso15765FlowControlAndTimers.test
+release,tests/protocol/isotp/Iso15765SingleAndMultiFrame.test,3e7ed3497a79e9b405fedbdb5077399d81b617acda0faef13e68550877457c91,0,inet native can isotp,MODE=release tests/run-test tests/protocol/isotp/Iso15765SingleAndMultiFrame.test
+release,tests/protocol/isotp/IsoTpLinkLengths.test,701b385dfc2bd0202ab147339a1af06f5d341db170f61106787d84e4338d471f,0,inet native can isotp,MODE=release tests/run-test tests/protocol/isotp/IsoTpLinkLengths.test
+release,tests/unit/CanBitTiming_1.test,b6d0154050422a4599c1bc9a06cc313612ceb4ee6eec3d6b7db9792e728b24c4,0,inet native can,MODE=release tests/run-test tests/unit/CanBitTiming_1.test
+release,tests/unit/CanFrameVectors_1.test,42c40209c83879d22567bd6713de39f7c109c6ec4470e280aeb78a4bae30eb6e,0,inet native can,MODE=release tests/run-test tests/unit/CanFrameVectors_1.test

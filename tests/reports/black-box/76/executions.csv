@@ -1,0 +1,10 @@
+mode,fixture,sha256,exit,groups,command
+release,examples/automotive/edge/check.py,4c840c220916b632e9ce829d947506b17fc0059bb7e4d7585b9a227365561e94,0,inet launcher plca can,python3 examples/automotive/edge/check.py
+release,tests/misc/automotive/check_ethernet28.py,fae7d5e0859927a7e3461ed50add9e0bb7ea538bdfb7e6a4d3d553fa83608cfc,0,inet launcher clock tsn plca helper,python3 tests/misc/automotive/check_ethernet28.py
+release,tests/module/PlcaBeaconRecovery.test,b5bba602aa7091e70346c5dcc5a333e97f257e1de3904be637176e350144f752,0,inet native plca,MODE=release tests/run-test tests/module/PlcaBeaconRecovery.test
+release,tests/module/PlcaResync.test,9b7fe320c518102cc186ed5aadc8fd9fccdc3018d4c6973b46beecdc46055d47,0,inet native plca,MODE=release tests/run-test tests/module/PlcaResync.test
+release,tests/module/PlcaStatus.test,4890a82f2e21a5864cc28aef6a38f3d18ce22cd027e121826dc8d9b16d56d00f,0,inet native plca,MODE=release tests/run-test tests/module/PlcaStatus.test
+debug,examples/automotive/edge/check.py,4c840c220916b632e9ce829d947506b17fc0059bb7e4d7585b9a227365561e94,0,inet launcher plca can,python3 examples/automotive/edge/check.py --debug
+debug,tests/module/PlcaBeaconRecovery.test,b5bba602aa7091e70346c5dcc5a333e97f257e1de3904be637176e350144f752,0,inet native plca,MODE=debug tests/run-test tests/module/PlcaBeaconRecovery.test
+debug,tests/module/PlcaResync.test,9b7fe320c518102cc186ed5aadc8fd9fccdc3018d4c6973b46beecdc46055d47,0,inet native plca,MODE=debug tests/run-test tests/module/PlcaResync.test
+debug,tests/module/PlcaStatus.test,4890a82f2e21a5864cc28aef6a38f3d18ce22cd027e121826dc8d9b16d56d00f,0,inet native plca,MODE=debug tests/run-test tests/module/PlcaStatus.test

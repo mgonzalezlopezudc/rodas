@@ -1,0 +1,82 @@
+%description:
+SOME/IP-TP configured sender limits, reserved flags and error-code selection
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+#include <algorithm>
+#include <array>
+
+%activity:
+using namespace inet::someip;
+auto require = [](bool ok, const char *what) {
+    if (!ok)
+        throw cRuntimeError("TP field check failed: %s", what);
+};
+auto partition = [&](size_t span, size_t size) {
+    Bytes data(size);
+    for (size_t i = 0; i < size; ++i)
+        data[i] = uint8_t(i ^ (i >> 8));
+    auto pieces = Frame{0x1234, 0x3210, 7, 42, 0x81, 3, data}.segment(span);
+    require(pieces.size() == (size + span - 1) / span, "piece count");
+    for (size_t i = 0; i < pieces.size(); ++i) {
+        size_t offset = i * span;
+        size_t count = std::min(span, size - offset);
+        uint16_t length = 12 + count;
+        uint8_t flags = offset + count == size ? 0 : 1;
+        Bytes expected{0x12,0x34,0x32,0x10,0,0,uint8_t(length >> 8),uint8_t(length),
+                       0,7,0,42,1,1,0xa1,3,0,0,uint8_t(offset >> 8),uint8_t(offset + flags)};
+        expected.insert(expected.end(), data.begin() + offset, data.begin() + offset + count);
+        require(pieces[i].encode() == expected, "serialized error piece");
+    }
+};
+for (size_t span = 16; span <= 1392; span += 16) {
+    partition(span, 2 * span);
+    partition(span, 2 * span + 1);
+}
+partition(16, 65528); // The last 8 bytes start at 65520.
+Frame original{0x1234, 0x3210, 7, 42, 0x81, 3, Bytes(3000)};
+for (size_t span : {0, 15, 17, 1391, 1393, 1408}) {
+    bool rejected = false;
+    try { original.segment(span); } catch (const std::invalid_argument&) { rejected = true; }
+    require(rejected, "invalid span");
+}
+auto pieces = original.segment();
+require(!pieces.empty(), "missing TP piece");
+auto segmented = pieces.front();
+bool rejected = false;
+try { segmented.segment(); } catch (const std::invalid_argument&) { rejected = true; }
+require(rejected, "recursive segmentation");
+
+auto receive = [&](bool reverse, unsigned bits, std::array<uint8_t, 3> codes) {
+    Assembler receiver(0x1234, 0x3210, 0x81, {48, 1});
+    Bytes expected;
+    for (int i = 0; i < 48; ++i)
+        expected.push_back(i);
+    for (int step = 0; step < 3; ++step) {
+        int position = reverse ? 2 - step : step;
+        unsigned reserved = (bits >> (3 * position)) & 7;
+        uint8_t word = uint8_t(16 * position + 2 * reserved + (position != 2));
+        Bytes wire{0x12,0x34,0x32,0x10,0,0,0,28,0,7,0,42,1,1,0xa1,codes[position],0,0,0,word};
+        auto start = expected.begin() + 16 * position;
+        wire.insert(wire.end(), start, start + 16);
+        auto result = receiver.accept(1, 30502, Frame::decode(wire), step);
+        if (step < 2)
+            require(!result, "premature error");
+        else
+            require(result && result->type == 0x81 && result->code == codes[position] &&
+                    result->payload == expected, "restored error");
+    }
+};
+for (bool reverse : {false, true}) {
+    for (unsigned bits = 0; bits < 512; ++bits)
+        receive(reverse, bits, {3, 3, 3});
+    // Deliberately inconsistent sender codes separate last arrival from min/max.
+    std::array<uint8_t, 3> codes{1, 2, 3};
+    do {
+        receive(reverse, 0, codes);
+    } while (std::next_permutation(codes.begin(), codes.end()));
+}
+EV << "Verified TP bit fields and configured spans\n";
+
+%contains: stdout
+Verified TP bit fields and configured spans

@@ -1,0 +1,179 @@
+%description:
+Average signed same-slot rate differences across A and B, retain the applied
+rate across a split-channel pair, then restore both channels. Repeat with
+the channels exchanged and verify the resulting local clock grid.
+
+%includes:
+#include <algorithm>
+#include <string_view>
+#include <tuple>
+
+#include "FlexRayTestSupport.h"
+
+%global:
+using namespace inet;
+using namespace inet::flexray;
+using namespace inet::protocoltest;
+
+namespace {
+
+using CycleValue = std::pair<int, long>;
+using Measurement = std::tuple<int, int, int, long>;
+
+struct CorrectionObserver : cListener
+{
+    static constexpr const char *signals[] = {
+        "cycleStarted", "syncMeasured", "offsetCorrection", "offsetCorrectionStatus",
+        "rateCorrection", "rateCorrectionStatus"
+    };
+
+    std::vector<std::pair<int, simtime_t>> starts;
+    std::vector<Measurement> measurements;
+    std::vector<CycleValue> offsets, offsetStatuses, rates, rateStatuses;
+    int cycle = -1;
+
+    void receiveSignal(cComponent *, simsignal_t signal, intval_t value, cObject *details) override
+    {
+        std::string_view name = cComponent::getSignalName(signal);
+        if (name == "cycleStarted") {
+            cycle = value;
+            starts.emplace_back(cycle, simTime());
+        }
+        else if (name == "syncMeasured") {
+            auto identity = check_and_cast<FlexRaySyncMeasurement *>(details);
+            measurements.emplace_back(identity->cycle, identity->channel, identity->frameId, value);
+        }
+        else if (name == "offsetCorrection")
+            offsets.emplace_back(cycle, value);
+        else if (name == "offsetCorrectionStatus")
+            offsetStatuses.emplace_back(cycle, value);
+        else if (name == "rateCorrection")
+            rates.emplace_back(cycle, value);
+        else if (name == "rateCorrectionStatus")
+            rateStatuses.emplace_back(cycle, value);
+    }
+};
+
+bool swapChannels(cModule& module)
+{
+    return module.getSimulation()->getSystemModule()->par("swapChannels").boolValue();
+}
+
+} // namespace
+
+Define_ProtocolTestProgram()
+{
+    auto observer = std::make_shared<CorrectionObserver>();
+    const char *target = "node[1].flexray.controller";
+    ProtocolTest test("flexray_sync_rate_dynamics");
+    test.act(action().at(0).run<FlexRayController>(target, [observer](FlexRayController& controller) {
+        for (auto signal : CorrectionObserver::signals)
+            controller.subscribe(signal, observer.get());
+    }));
+    test.act(FlexRayTestSupport::epoch(target, 0, SimTime(10, SIMTIME_US), true));
+
+    // Absolute send times and expected measurements are fixed before the run.
+    struct Sample {
+        int cycle;
+        int channel;
+        int sendNs;
+        int deviation;
+    };
+    const std::vector<Sample> samples{
+        {0, 0,     14250,  10}, {0, 1,     13950, -2},
+        {1, 0,   5013875,  -5}, {1, 1,   5014150,  6},
+        {2, 0,  10013975,   4},
+                               {3, 1,  15014025,  7},
+        {4, 0,  20013700, -12}, {4, 1,  20014200,  8},
+        {5, 0,  25014525,  22}, {5, 1,  25014100,  5},
+        {6, 0,  30014100,   0}, {6, 1,  30014100,  0},
+    };
+    std::vector<Action> timedActions;
+    for (auto sample : samples) {
+        timedActions.push_back(action().at(SimTime(sample.sendNs, SIMTIME_NS).dbl()).run<cModule>("node[0].flexray",
+            [sample](cModule& interface) {
+                int channel = sample.channel ^ swapChannels(interface);
+                auto& phy = *check_and_cast<FlexRayPhy *>(interface.getSubmodule(channel == 0 ? "phyA" : "phyB"));
+                cContextSwitcher context(&phy);
+                FlexRayTestSupport::sendFrame(phy, 1, sample.cycle, channel, true, true);
+            }));
+    }
+
+    // Halfway through the last ten macroticks, which have 395, 406 and 404
+    // microticks after applying the three odd-cycle offsets.
+    for (int boundaryNs : {10004950, 20004925, 30005025}) {
+        for (int before : {1, 0}) {
+            auto probeTime = SimTime(boundaryNs, SIMTIME_NS) - SimTime(before, SIMTIME_FS);
+            timedActions.push_back(action().at(probeTime.dbl()).run<FlexRayController>(target, [before](FlexRayController& controller) {
+                if (FlexRayTestSupport::macrotick(controller) != 4995 - before)
+                    throw cRuntimeError("Expected macrotick %d at %s", 4995 - before, simTime().str().c_str());
+            }));
+        }
+    }
+    std::stable_sort(timedActions.begin(), timedActions.end(),
+        [](const Action& left, const Action& right) { return left.atTime < right.atTime; });
+    for (const auto& action : timedActions)
+        test.act(action);
+
+    test.act(action().at(0.03505).run<FlexRayController>(target, [observer, samples](FlexRayController& controller) {
+        for (auto signal : CorrectionObserver::signals)
+            controller.unsubscribe(signal, observer.get());
+
+        std::vector<Measurement> expectedMeasurements;
+        for (auto sample : samples)
+            expectedMeasurements.emplace_back(sample.cycle, sample.channel ^ swapChannels(controller), 1, sample.deviation);
+        std::sort(expectedMeasurements.begin(), expectedMeasurements.end());
+        std::sort(observer->measurements.begin(), observer->measurements.end());
+        if (observer->measurements != expectedMeasurements)
+            throw cRuntimeError("Unexpected cycle, channel, frame ID or deviation in the sync measurements");
+
+        if (observer->offsets != std::vector<CycleValue>{{0, -2}, {1, -5}, {2, 4}, {3, 7}, {4, -12}, {5, 5}, {6, 0}} ||
+            observer->offsetStatuses != std::vector<CycleValue>{{0, 0}, {1, 0}, {2, 0}, {3, 0}, {4, 0}, {5, 0}, {6, 0}})
+            throw cRuntimeError("Unexpected offset correction or status");
+
+        // Rate terms: (-15 + 8) / 2 + 2 = -1; missing retains -1;
+        // then (34 - 3) / 2 - 1 - 2 = 12. Both divisions truncate toward zero.
+        if (observer->rates != std::vector<CycleValue>{{1, -1}, {3, -1}, {5, 12}} ||
+            observer->rateStatuses != std::vector<CycleValue>{{1, 0}, {3, 1}, {5, 0}})
+            throw cRuntimeError("Expected valid -1, missing -1 and valid +12 rate corrections in cycles 1, 3 and 5");
+
+        // Add 25 ns times the active rate and applicable odd offset to 5 ms.
+        const int startNs[] = {10000, 5010000, 10009875, 15009850, 20010000, 25009975, 30010075, 35010375};
+        if (observer->starts.size() != std::size(startNs))
+            throw cRuntimeError("Expected eight cycle starts, observed %zu", observer->starts.size());
+        for (int cycle = 0; cycle < 8; cycle++) {
+            if (observer->starts[cycle] != std::make_pair(cycle, SimTime(startNs[cycle], SIMTIME_NS)))
+                throw cRuntimeError("Expected cycle %d at %d ns", cycle, startNs[cycle]);
+        }
+    }));
+    return test;
+}
+
+%activity:
+EV << "flexray_sync_rate_dynamics compiled\n";
+
+%file: test.ned
+import rodas.tests.flexray.FlexRayPassiveTestNetwork;
+
+network FlexRaySyncRateDynamicsNetwork extends FlexRayPassiveTestNetwork
+{
+    parameters:
+        bool swapChannels;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = FlexRaySyncRateDynamicsNetwork
+simtime-resolution = fs
+sim-time-limit = 35.1ms
+seed-set = 0
+*.swapChannels = ${swap = false, true}
+*.dualChannel = true
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
+*.node[*].clock.oscillator.driftRate = 0ppm
+*.configuration.schedule = xml("<cluster gMacroPerCycle='5000' gdActionPointOffset='4'><node name='node[0]' channels='AB'/><node name='node[1]' channels='AB' pDelayCompensationA='5' pDelayCompensationB='10' pClusterDriftDamping='2' pRateCorrectionOut='121' pOffsetCorrectionStart='4990'/></cluster>")
+
+%extraargs: -r 0..1
+
+%contains: stdout
+PROTOCOLTEST flexray_sync_rate_dynamics: PASS

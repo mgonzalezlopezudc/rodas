@@ -8,7 +8,7 @@ The [matrix](../../../../tests/reports/conformance/README.md) contains **228 ass
 | Sources | pinned 171 · unassigned 3 · unpinned 54 |
 | Evidence | claim 219 · none 9 |
 | Execution | recorded 219 · unlinked 9 |
-| Verdict | missing 4 · partial 160 · unassessed 35 · verified 29 |
+| Verdict | missing 4 · partial 147 · unassessed 35 · verified 42 |
 
 A recorded execution means at least one linked claim has a fixture in matrix history. Inspect the matrix for build, input changes and result. A claim can be a regression check. An unresolved row can reflect limited source access or uncertain applicability.
 
@@ -18,9 +18,9 @@ Selected means the register addresses that behavior within its stated scope. A p
 
 | Profile | Scope | Target | Achieved |
 | --- | --- | --- | --- |
-| [SOME/IP-TP](depth.md#someip-tp) | AUTOSAR FO R22-11 UDP segmentation and reassembly | edge | core |
+| [SOME/IP-TP](depth.md#someip-tp) | AUTOSAR FO R22-11 UDP segmentation and reassembly | edge | edge |
 | [ISO-TP](depth.md#iso-tp) | ISO 15765-2:2024 Classical CAN and CAN FD endpoints | edge | undeclared |
-| [Classical CAN and CAN FD](depth.md#can) | ISO 11898-1:2024 controller and shared bus | edge | undeclared |
+| [Classical CAN and CAN FD](depth.md#can) | ISO 11898-1:2024 controller and shared bus | edge | survey |
 | [FlexRay TT-D](depth.md#flexray) | Protocol 3.0.1 startup and clock correction | dynamics | survey |
 | [Automotive TSN](depth.md#tsn) | IEEE 802.1DG-2025 bridge and end stations plus separate 802.1CB-2017 stream recovery | edge | undeclared |
 | [PC5](depth.md#pc5) | 3GPP Release 16 sidelink selection and SCI encoding | core | undeclared |
@@ -77,7 +77,7 @@ The group follows the local register. Run links count rows with at least one mat
 | PC5 | 12 | 11 | 11 | partial 9 · unresolved 1 · verified 2 |
 | SOME/IP | 2 | 2 | 2 | partial 2 |
 | SOME/IP-SD | 6 | 6 | 6 | partial 6 |
-| SOME/IP-TP | 36 | 35 | 36 | optional 1 · partial 20 · verified 15 |
+| SOME/IP-TP | 36 | 35 | 36 | optional 1 · partial 7 · verified 28 |
 | SPATEM | 2 | 1 | 2 | partial 1 · unresolved 1 |
 | SREM/SSEM | 1 | 1 | 1 | partial 1 |
 | SecOC | 1 | 1 | 1 | partial 1 |

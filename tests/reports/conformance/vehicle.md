@@ -29,6 +29,10 @@ The shared standards corpus has ISO 11898-1:2024 indexed by clause and page. The
 
 The [Classical CAN service check](wired-27.md#classical-can) follows all eight DLC values from 8 through 15 across both MACs and the upper indication. The recorded reception time precedes the buffered indication by 250 µs. A [separate exchange](wired-28.md#which-clock-is-sampled) checks transmit and receive timestamps on two local clocks. Physical sampling and precision time services remain open. Similarly, a receiver MAC may acknowledge a valid wire frame even if acceptance filtering suppresses the upper delivery. Separate assertions on request metadata, encoded bits, ACK contributors, completion and application delivery resolve these boundaries. [Transmit header construction](../../../src/rodas/linklayer/can/mac/CanMac.cc#L264) · [Acceptance filter fixture](../../protocol/can/Iso11898AcceptanceFilter.test)
 
+[Review 74](../black-box/74/README.md) observes extended Classical and FD frames competing with the same identifier. The FD sender receives the winning frame and retries its original packet. The review maps the remaining normal paths by role.
+
+[Review 70](../black-box/70/README.md) maps 169 Classical and FD claims. Its format checks exclude the XL trailer faults and XL secondary-sample intervention from the narrower Classical and FD assessments.
+
 The digital timing model covers selected receiver and transmitter paths. Switchable transceiver modes, the optional PCS pulse-width modulation and hardware behavior under ISO 11898-2 require separate observations. CAN FD Light responder operation is an optional profile under Annex A. It needs commander-triggered responses and responder-specific handling of protocol exceptions and error signalling. Ordinary FD support contributes shared codec vectors. For the principal simulation gap, drive nominal arbitration and recovery using an independent waveform or timestamp oracle. Vary local clock and propagation at two contenders, and place dominant faults immediately around the losing transmitter's sample and the recessive reintegration count. Compare the withdrawing node, first error reporter, ACK contributors and per-node counter transitions. [CAN nominal sampling](../../protocol/can/can-nominal-sampling.md) · [Transmitter delay compensation](../../protocol/can/can-transmitter-delay-compensation.md) · [Error confinement](../../protocol/can/can-error-confinement.md) · [ISO 11898-2 scope](https://www.iso.org/obp/ui/#iso:std:iso:11898:-2:ed-4:v1:en)
 
 ## J1939
@@ -39,11 +43,19 @@ After adopting the specific SAE editions and clause text, use a live independent
 
 ## FlexRay
 
+[Review 75](../black-box/75/README.md) checks eight synchronization slot IDs at +100 ppm. The receiver accepts +121 microticks but clips +122 to +121 and enters NORMAL_PASSIVE.
+
+[Review 71](../black-box/71/README.md) follows the rate term through a missed channel pair and restoration. Both channel assignments check eight cycle starts and three sampled transitions.
+
 The corpus contains the October 2010 Protocol Specification, Electrical Physical Layer Specification and Protocol Conformance Test Specification (PCTS), all version 3.0.1. The selected scope is distributed time-triggered synchronization (TT-D) at 10 Mbit/s, channels A and B, and passive-bus and active-star configurations. Independent PCTS headers and channel-dependent frame CRCs support the narrow codec verdict. Controller fixtures exercise startup pair qualification, schedule execution, static null frames, dynamic cutoff, clock correction and passive recovery. Electrical wakeup and active-star observations come from timed digital signals. They provide no voltages or transceiver signal-integrity measurements. Alternative synchronization families, cascaded stars and wakeup during operation remain outside this selected scope. [Profile and source provenance](../../../doc/project/evidence/protocol/flexray/standards.md) · [Fixture catalogue](../../../doc/project/evidence/protocol/flexray/checks.md) · [Independent frame vectors](../../unit/FlexRayFrameCodec_1.test)
 
 The highest-value follow-up is a PCTS-derived startup or recovery trace whose physical input times and contents are fixed independently of the controller under test. Exercise a startup pair at the inclusive limit and a pair immediately outside it, swap channels A and B, then remove one qualifying even/odd sample. Check provisional clock selection, explicit state transitions, and the absence or subsequent appearance of transmitted frames. A positive final active state alone could conceal a wrong intermediate transition.
 
 ## Automotive Ethernet and TSN
+
+[Review 76](../black-box/76/README.md) checks the RODAS participant selected by the edge example. It returns to RESYNC on invalid beacon timeout and at opportunity 255. An intervening peer COMMIT leaves the counter stopped.
+
+[Review 72](../black-box/72/README.md) found two participant failures in extended INET. A carrier pulse without a BEACON led to transmission and a long silent interval let the opportunity counter pass ID 255. The [single missed beacon](../black-box/66/README.md) still recovers.
 
 [Review 62](../black-box/62/README.md) checks coordinator activation at beacon start and distinguishes the nominal status timer from the tolerance allowed by IEEE 802.3cg-2019.
 

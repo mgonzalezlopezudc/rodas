@@ -66,6 +66,20 @@ This packet model does not qualify voltage or cabling. The [backbone comparison]
 and scripted clock selection separately. Direct CAN bit accounting and
 a broader range of loads remain open.
 
+## Recovering synchronization
+
+The participants use [ResyncPlca](../../../src/rodas/physicallayer/wired/ethernet/ResyncPlca.ned).
+The coordinator uses INET's original control function. If a short carrier
+pulse suggests a beacon, the participant starts a 4 µs validation timer.
+A BEACON command cancels it. Otherwise the participant returns to RESYNC.
+During a long silence the opportunity counter stops at 255 until new
+synchronization. Participant IDs must be in the range 1–254.
+
+[Review 76](../../../tests/reports/black-box/76/README.md) shows how the
+timer interacts with the local opportunity. At 10 Mb/s a 32-bit opportunity
+lasts 3.2 µs, so the first participant can start transmitting before the
+timer expires. The model cannot abort an ongoing frame.
+
 ## Observing PLCA status
 
 Run `rodas --release -u Cmdenv -c ObservedPlca -r 0` here to add a passive status observer to each host in the four-opportunity configuration. In the 10.5 ms release run, the three node vectors first became true at 7.5, 12.5 and 17.5 ns, and the controller followed at 2 µs. Each remained true for the rest of the run. These events identify entry into INET's SYNCING state. The [separate loss and recovery test](../../../tests/reports/conformance/wired-27.md#plca-status) drives control notifications directly so the hold interval and cancellation can be observed independently.

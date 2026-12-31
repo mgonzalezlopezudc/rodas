@@ -1,0 +1,80 @@
+%description:
+SOME/IP-TP malformed wire inputs, independent recovery and overlapping writes
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+
+%activity:
+using namespace inet::someip;
+auto require = [](bool ok, const char *what) {
+    if (!ok)
+        throw cRuntimeError("TP fault check failed: %s", what);
+};
+// Keep the base Length consistent even for a truncated transport word.
+auto send = [](Assembler& receiver, uint8_t peer, uint8_t session, Bytes payload) {
+    Bytes wire{0x12,0x34,0x32,0x10,0,0,0,uint8_t(8 + payload.size()),0,7,0,session,1,1,0xa0,0};
+    wire.insert(wire.end(), payload.begin(), payload.end());
+    return receiver.accept(peer, 30502, Frame::decode(wire), 0);
+};
+auto piece = [](uint32_t word, size_t count, uint8_t tag) {
+    Bytes bytes{uint8_t(word >> 24),uint8_t(word >> 16),uint8_t(word >> 8),uint8_t(word)};
+    for (size_t i = 0; i < count; ++i)
+        bytes.push_back(tag + i);
+    return bytes;
+};
+auto exact = [](const std::optional<Frame>& result, uint8_t session, const Bytes& data) {
+    return result && result->service == 0x1234 && result->method == 0x3210 &&
+           result->client == 7 && result->session == session && result->type == 0x80 &&
+           !result->code && result->payload == data;
+};
+auto pair = [](uint8_t base) {
+    Bytes data;
+    for (int i = 0; i < 32; ++i)
+        data.push_back(base + i);
+    return data;
+};
+
+std::vector<Bytes> faults;
+for (size_t count = 0; count <= 4; ++count)
+    faults.emplace_back(count, 0);
+// A receiver truncating offsets to 16 bits would accept these as a tail at 16.
+for (uint32_t word : {0x00010010u, 0x01000010u, 0xffff0010u})
+    faults.push_back(piece(word, 16, 0x90));
+for (const auto& fault : faults) {
+    Assembler receiver(0x1234, 0x3210, 0x80, {32, 2});
+    require(!send(receiver, 1, 1, piece(1, 16, 0x80)), "affected prefix");
+    require(!send(receiver, 2, 1, piece(1, 16, 0x40)), "other prefix");
+    require(!send(receiver, 1, 1, fault), "spurious completion");
+    require(exact(send(receiver, 2, 1, piece(16, 16, 0x50)), 1, pair(0x40)), "other peer");
+    require(!send(receiver, 1, 2, piece(1, 16, 0x20)), "fresh prefix");
+    require(exact(send(receiver, 1, 2, piece(16, 16, 0x30)), 2, pair(0x20)), "fresh session");
+}
+
+// The middle span overlaps both neighbours. Its second copy can change
+// independently of the first, so always preferring one offset cannot pass.
+for (bool reverse : {false, true}) {
+    for (bool cancel : {false, true}) {
+        for (bool conflict : {false, true}) {
+            Assembler receiver(0x1234, 0x3210, 0x80, {64, 1, cancel});
+            Bytes expected(64);
+            for (int step = 0; step < 4; ++step) {
+                unsigned start = step == 0 ? (reverse ? 32 : 0) : step == 3 ? (reverse ? 0 : 32) : 16;
+                uint8_t tag = conflict ? 0x30 * (step + 1) : start;
+                auto part = piece(start | (start != 32), 32, tag);
+                for (int i = 0; i < 32; ++i)
+                    expected[start + i] = tag + i;
+                auto result = send(receiver, 1, 1, part);
+                if (step < 3 || (cancel && conflict))
+                    require(!result, "premature or cancelled overlap");
+                else
+                    require(exact(result, 1, expected), "most recent overlapping bytes");
+            }
+            require(!send(receiver, 1, 2, piece(1, 16, 0x20)), "post-overlap prefix");
+            require(exact(send(receiver, 1, 2, piece(16, 16, 0x30)), 2, pair(0x20)), "post-overlap recovery");
+        }
+    }
+}
+EV << "Verified TP malformed input and overlap controls\n";
+
+%contains: stdout
+Verified TP malformed input and overlap controls

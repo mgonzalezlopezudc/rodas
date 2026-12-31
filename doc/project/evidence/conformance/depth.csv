@@ -1,7 +1,7 @@
 profile,scope,target,achieved,evidence
-SOME/IP-TP,AUTOSAR FO R22-11 UDP segmentation and reassembly,edge,core,depth.md#someip-tp
+SOME/IP-TP,AUTOSAR FO R22-11 UDP segmentation and reassembly,edge,edge,depth.md#someip-tp
 ISO-TP,ISO 15765-2:2024 Classical CAN and CAN FD endpoints,edge,undeclared,depth.md#iso-tp
-Classical CAN and CAN FD,ISO 11898-1:2024 controller and shared bus,edge,undeclared,depth.md#can
+Classical CAN and CAN FD,ISO 11898-1:2024 controller and shared bus,edge,survey,depth.md#can
 FlexRay TT-D,Protocol 3.0.1 startup and clock correction,dynamics,survey,depth.md#flexray
 Automotive TSN,IEEE 802.1DG-2025 bridge and end stations plus separate 802.1CB-2017 stream recovery,edge,undeclared,depth.md#tsn
 PC5,3GPP Release 16 sidelink selection and SCI encoding,core,undeclared,depth.md#pc5

@@ -1,6 +1,11 @@
 # Independent test reviews
 
-**[SOME/IP-TP reached Core](black-box/64/README.md) and [FlexRay TT-D reached Survey](black-box/68/README.md).** The register now has 29 verified and 160 partial assessments across 228 rows.
+**[RODAS PLCA participants recover after invalid carrier and stop at opportunity 255](black-box/76/README.md).** The edge example selects the new participant. The [CAN review](black-box/74/README.md) checks extended-format arbitration and retry, and the [FlexRay review](black-box/75/README.md) checks the positive rate limit under drift.
+
+**[SOME/IP-TP reached Edge](black-box/69/README.md) and [Classical CAN and CAN FD reached Survey](black-box/70/README.md).** Thirteen more SOME/IP-TP assessments have bounded verification.
+[FlexRay clock checks](black-box/71/README.md) distinguish the order of rate calculations and follow recovery. [PLCA diagnostics](black-box/72/README.md) reproduced transmission after unvalidated carrier and counting beyond opportunity ID 255 in extended INET.
+
+**[SOME/IP-TP reached Core](black-box/64/README.md) and [FlexRay TT-D reached Survey](black-box/68/README.md).** That snapshot had 29 verified and 160 partial assessments across 228 rows.
 [CAN arbitration](black-box/65/README.md) and [PLCA recovery](black-box/66/README.md) have new fixtures. The [ISO-TP replay](black-box/67/README.md) leaves the source-dependent verdicts open.
 
 [Review 63](black-box/63/README.md) checks SOME/IP-TP final segments, UDP matching and complete wheel notifications at two clients.

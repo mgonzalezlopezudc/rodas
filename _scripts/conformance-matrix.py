@@ -216,7 +216,7 @@ def execution_history(claims, native, mode, out, inet_tree):
         add("review 26", r["mode"], r["fixture"], r["sha256"], r["exit"])
     checks = []
     # A follow-up replays only the affected groups and keeps the original runs addressable.
-    for review in [*map(str, range(27, 46)), "45/6d6ffe09", *map(str, range(60, 69))]:
+    for review in [*map(str, range(27, 46)), "45/6d6ffe09", *map(str, range(60, 72)), "70/4c1ea13b", *map(str, range(74, 77))]:
         changes = dependency_changes(archive / review, inet_tree, checks)
         for r in records(archive / review / "executions.csv"):
             groups = r["groups"].split()

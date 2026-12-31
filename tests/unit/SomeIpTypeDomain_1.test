@@ -1,0 +1,49 @@
+%description:
+SOME/IP message type octets accepted for encoding and segmentation
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+
+%activity:
+using namespace inet::someip;
+// Table 4.4. Index the two literal columns without masking the input.
+const uint8_t plain[] = {0x00, 0x01, 0x02, 0x80, 0x81};
+const uint8_t tp[] = {0x20, 0x21, 0x22, 0xa0, 0xa1};
+for (unsigned value = 0; value < 256; ++value) {
+    int base = -1;
+    bool assigned = false;
+    for (int i = 0; i < 5; ++i) {
+        if (value == plain[i])
+            base = i;
+        if (value == plain[i] || value == tp[i])
+            assigned = true;
+    }
+    bool event = value == 0x02 || value == 0x22;
+    bool error = value == 0x81 || value == 0xa1;
+    Frame frame{0x1234, uint16_t(event ? 0x8001 : 1), 0, 7, uint8_t(value), uint8_t(error), Bytes(32)};
+    bool encoded = false;
+    try {
+        auto wire = frame.encode();
+        if (wire.at(14) != value)
+            throw cRuntimeError("Changed type %u", value);
+        encoded = true;
+    }
+    catch (const std::invalid_argument&) {}
+    if (encoded != assigned)
+        throw cRuntimeError("Unexpected encoding result for type %u", value);
+
+    bool segmented = false;
+    try {
+        auto pieces = frame.segment(16);
+        if (base < 0 || pieces.size() != 2 || pieces[0].type != tp[base] || pieces[1].type != tp[base])
+            throw cRuntimeError("Unexpected TP pieces for type %u", value);
+        segmented = true;
+    }
+    catch (const std::invalid_argument&) {}
+    if (segmented != (base >= 0))
+        throw cRuntimeError("Unexpected segmentation result for type %u", value);
+}
+EV << "Checked all 256 type octets\n";
+
+%contains: stdout
+Checked all 256 type octets

@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/protocol/can/Iso11898ExtendedFormatArbitration.test,ea0194ba84564bb5732a55c42d106f77f17df52a2d41cc6e145458d6ce5ed3ae,0,inet native can,MODE=release tests/run-test tests/protocol/can/Iso11898ExtendedFormatArbitration.test
+debug,tests/protocol/can/Iso11898ExtendedFormatArbitration.test,ea0194ba84564bb5732a55c42d106f77f17df52a2d41cc6e145458d6ce5ed3ae,0,inet native can,MODE=debug tests/run-test tests/protocol/can/Iso11898ExtendedFormatArbitration.test

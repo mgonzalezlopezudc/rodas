@@ -1,0 +1,183 @@
+%description:
+ISO 11898-1:2024, 6.6.17.3–5. Two FD-capable nodes begin CEFF and FEFF
+data frames with the same 29-bit identifier. The first differing wire
+bit is Classical r1 versus FD FDF. The monitored dominant level makes
+the FD contender withdraw, acknowledge and receive the Classical frame,
+then re-arbitrate and complete its original FEFF packet. Arbitration
+comparisons run at bid resolution in this digital model.
+
+%includes:
+#include <memory>
+#include "../../CanPhaseObserver.h"
+#include "ProtocolTest.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+
+%global:
+
+using namespace inet;
+using namespace inet::can;
+using namespace inet::physicallayer;
+using namespace inet::protocoltest;
+
+class ExtendedArbitrationObserver : public CanPhaseObserver
+{
+    void handleMessage(cMessage *msg) override
+    {
+        auto *signal = dynamic_cast<CanSignal *>(msg);
+        if (signal && signal->getSignalType() == CAN_SIG_ARB_BID)
+            emit(registerSignal("submittedBid"), check_and_cast<Packet *>(signal->getEncapsulatedPacket()));
+        CanPhaseObserver::handleMessage(msg);
+    }
+};
+Define_Module(ExtendedArbitrationObserver);
+
+Define_ProtocolTestProgram()
+{
+    auto classicalTree = std::make_shared<long>(-1);
+    auto fdTree = std::make_shared<long>(-1);
+    auto frame = [](bool fd) {
+        return [fd](const MatchContext& c) {
+            const auto header = c.event.packet->peekAtFront<CanFrameHeader>();
+            return header->getCanId() == 0x15555555 && header->getFrameFormat() == (fd ? CAN_FEFF : CAN_CEFF) &&
+                !header->getRtr() && !header->getBrs() && header->getDlc() == 1 && header->getPayloadLength() == 1 &&
+                c.event.packet->getDataLength() == header->getChunkLength() + B(1) &&
+                c.event.packet->peekDataAt<BytesChunk>(header->getChunkLength(), B(1))->getBytes().at(0) ==
+                    (fd ? 0x5a : 0xa5);
+        };
+    };
+    auto initialBid = [frame](bool fd, std::shared_ptr<long> tree) {
+        return on("bus").signal("submittedBid").filterEvent([=](const MatchContext& c) {
+            if (c.event.time != SimTime(1, SIMTIME_MS) || !frame(fd)(c))
+                return false;
+            *tree = c.event.treeId;
+            return true;
+        });
+    };
+    auto onTree = [](std::shared_ptr<long> tree) {
+        return [tree](const MatchContext& c) { return *tree >= 0 && c.event.treeId == *tree; };
+    };
+    auto receive = [frame, onTree](const char *mac, bool fd, std::shared_ptr<long> tree) {
+        return on(mac).signal("packetReceivedFromLower").filterEvent([=](const MatchContext& c) {
+            return frame(fd)(c) && onTree(tree)(c);
+        });
+    };
+    auto confirm = [](const char *mac, std::shared_ptr<long> tree) {
+        return on(mac).signal("canTransmissionConfirmed").filterEvent([tree](const MatchContext& c) {
+            return *tree >= 0 && c.event.value == *tree;
+        });
+    };
+
+    const char *classical = "classical.can[0].mac";
+    const char *fd = "fd.can[0].mac";
+    const auto start = SimTime(1, SIMTIME_MS);
+    auto at = [](simtime_t time) {
+        return [time](const MatchContext& c) { return c.event.time == time; };
+    };
+    // Index 33 follows SOF, 11 identifier bits, SRR and IDE, 18 identifier
+    // bits and RTR/RRS. The alternating ID keeps this prefix free of stuff bits.
+    const int fdfIndex = 33;
+    auto loss = on(fd).signal("canArbitrationLost");
+    const auto starter = [](int port) { return on("bus").signal("frameStarter").filterValue(port); };
+    const auto ack = [](int port) { return on("bus").signal("canAckContributor").filterValue(port); };
+
+    ProtocolTest test("iso11898_extended_format_arbitration");
+    constexpr double deadline = 0.003;
+    auto count = [&](int expected, const char *module, const char *signal) {
+        test.meanwhile(exactlyTimes(expected, on(module).signal(signal).within(deadline)));
+    };
+    count(3, "bus", "submittedBid");
+    count(1, "bus", "firstDifference");
+    count(2, "bus", "frameStarter");
+    count(2, "bus", "canAckContributor");
+    count(0, "bus", "canBusErrorTime");
+    for (auto mac : {classical, fd}) {
+        count(1, mac, "packetReceivedFromLower");
+        count(1, mac, "canTransmissionConfirmed");
+        count(0, mac, "canTecChanged");
+        count(0, mac, "canRecChanged");
+    }
+    count(1, classical, "canArbitrationAttempt");
+    count(2, fd, "canArbitrationAttempt");
+    count(0, classical, "canArbitrationLost");
+    count(1, fd, "canArbitrationLost");
+    test.meanwhile(exactlyTimes(1, initialBid(false, classicalTree).within(deadline)))
+        .meanwhile(exactlyTimes(1, initialBid(true, fdTree).within(deadline)))
+        // Port 0 is FD; the negative difference identifies its recessive bit.
+        .meanwhile(exactlyTimes(1, on("bus").signal("firstDifference")
+            .filterValue(-fdfIndex).filterEvent(at(start)).within(deadline)))
+        // Values encode 4 * index + 2 * driven + sampled.
+        .meanwhile(exactlyTimes(1, on("classical.can[0].phy").signal("canArbitrationSample")
+            .filterValue(4 * fdfIndex).filterEvent(at(start)).within(deadline)))
+        .meanwhile(exactlyTimes(1, on("fd.can[0].phy").signal("canArbitrationSample")
+            .filterValue(4 * fdfIndex + 2).filterEvent(at(start)).within(deadline)))
+        .meanwhile(exactlyTimes(1, confirm(classical, classicalTree).within(deadline)))
+        .meanwhile(exactlyTimes(1, confirm(fd, fdTree).within(deadline)))
+        .once(starter(1).filterEvent(at(start)).within(deadline))
+        .once(loss.filterEvent(at(start + SimTime(2 * fdfIndex, SIMTIME_US))).within(deadline))
+        .once(ack(0).within(deadline))
+        .once(receive(fd, false, classicalTree).within(deadline))
+        .once(on("bus").signal("submittedBid").filterEvent([=](const MatchContext& c) {
+            return frame(true)(c) && onTree(fdTree)(c);
+        })
+            .describe("FD contender re-arbitrates the original packet").within(deadline))
+        .once(starter(0).within(deadline))
+        .once(ack(1).within(deadline))
+        .once(receive(classical, true, fdTree).within(deadline));
+    return test;
+}
+
+%activity:
+EV << "iso11898_extended_format_arbitration compiled\n";
+
+%file: test.ned
+
+import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
+
+simple ExtendedArbitrationObserver extends CanPhaseObserver
+{
+    @class(ExtendedArbitrationObserver);
+    @signal[submittedBid](type=inet::Packet);
+}
+network CanExtendedFormatArbitrationNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        bus: ExtendedArbitrationObserver;
+        fd: CanNode;
+        classical: CanNode;
+    connections:
+        fd.cang[0] <--> bus.port++;
+        classical.cang[0] <--> bus.port++;
+}
+
+%inifile: omnetpp.ini
+
+[General]
+network = CanExtendedFormatArbitrationNet
+sim-time-limit = 4ms
+seed-set = 0
+
+*.bus.enableControllerMonitoring = true
+*.bus.enableAckTiming = true
+*.bus.reportArbitrationLossAtBitTime = true
+*.bus.nominalBitrate = 500kbps
+*.*.can[0].bitrate = 500kbps
+*.*.can[0].mac.controllerCapability = "canFd"
+*.fd.app[0].frameFormat = "feff"
+*.fd.app[0].fillByte = 0x5a
+*.classical.app[0].frameFormat = "ceff"
+*.classical.app[0].fillByte = 0xa5
+*.*.numApps = 1
+*.*.app[0].canId = 0x15555555
+*.*.app[0].payloadLength = 1B
+*.*.app[0].brs = false
+*.*.app[0].startTime = 1ms
+*.*.app[0].sendCount = 1
+
+%contains: stdout
+PROTOCOLTEST iso11898_extended_format_arbitration: PASS
+
+%not-contains: stdout
+PROTOCOLTEST iso11898_extended_format_arbitration: FAIL

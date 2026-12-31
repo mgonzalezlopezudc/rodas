@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/protocol/flexray/FlexRaySyncRateMidpoint.test,b26490b115f19cb1118655f1fa9d950ca6adadd2f89d7f0dd4c4158f53499672,0,inet native flex,MODE=release tests/run-test tests/protocol/flexray/FlexRaySyncRateMidpoint.test
+debug,tests/protocol/flexray/FlexRaySyncRateMidpoint.test,b26490b115f19cb1118655f1fa9d950ca6adadd2f89d7f0dd4c4158f53499672,0,inet native flex,MODE=debug tests/run-test tests/protocol/flexray/FlexRaySyncRateMidpoint.test

@@ -1,6 +1,11 @@
 # RODAS test status and quality
 
-**[SOME/IP-TP reached Core](reports/black-box/64/README.md) and [FlexRay TT-D reached Survey](reports/black-box/68/README.md).** The register now has 29 verified and 160 partial assessments across 228 rows.
+**[RODAS PLCA participants recover after invalid carrier and stop at opportunity 255](reports/black-box/76/README.md).** The edge example selects the new participant. The [CAN review](reports/black-box/74/README.md) checks extended-format arbitration and retry, and the [FlexRay review](reports/black-box/75/README.md) checks the positive rate limit under drift.
+
+**[SOME/IP-TP reached Edge](reports/black-box/69/README.md) and [Classical CAN and CAN FD reached Survey](reports/black-box/70/README.md).** Thirteen more SOME/IP-TP assessments have bounded verification.
+[FlexRay clock checks](reports/black-box/71/README.md) distinguish the order of rate calculations and follow recovery. [PLCA diagnostics](reports/black-box/72/README.md) reproduced transmission after unvalidated carrier and counting beyond opportunity ID 255 in extended INET.
+
+**[SOME/IP-TP reached Core](reports/black-box/64/README.md) and [FlexRay TT-D reached Survey](reports/black-box/68/README.md).** That snapshot had 29 verified and 160 partial assessments across 228 rows.
 [CAN arbitration](reports/black-box/65/README.md) and [PLCA recovery](reports/black-box/66/README.md) have new fixtures. The [ISO-TP replay](reports/black-box/67/README.md) leaves the source-dependent verdicts open.
 
 **[Review 63](reports/black-box/63/README.md) raises the verified count to 26 of 228 assessments.** Three independently reviewed files cover SOME/IP-TP response limits, UDP matching and protected notifications at two clients.
@@ -17,6 +22,9 @@
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Reviews 74–76](reports/README.md), 31 December 2026 | All 13 invocations passed. | Each build ran the CAN and FlexRay fixtures, three PLCA fixtures and the edge comparison. Release also ran the link outage and shaping checks. |
+| [CAN release follow-up](reports/black-box/70/README.md#release-follow-up), 31 December 2026 | All 12 fixtures passed. | Six CAN and six ISO-TP fixtures after the CAN rebuild. |
+| [Reviews 69–71](reports/README.md), 31 December 2026 | All 144 invocations passed on the recorded inputs. | Each mode ran 21 SOME/IP checks, 50 CAN fixtures and one FlexRay fixture. The separate [PLCA traces](reports/black-box/72/events.txt) record two discrepancies. |
 | [Reviews 64–68](reports/README.md), 31 December 2026 | All 136 invocations passed. | Each build ran two SOME/IP-TP checks, 15 CAN fixtures, two PLCA fixtures, 15 ISO-TP fixtures and 34 FlexRay fixtures. |
 | [SOME/IP-TP, 31 December 2026](reports/black-box/63/README.md) | All 32 invocations passed. | Thirteen native fixtures and three scenario checkers in each build. |
 | [PLCA coordinator status, 31 December 2026](reports/black-box/62/README.md) | All 18 invocations passed. | Coordinator timing in both modes, two release scenario checkers and fourteen debug reruns. |
@@ -89,16 +97,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**153 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
+**160 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
-| Supported | 45 | 363 |
-| Regression | 213 | 971 |
-| Mixed | 94 | — |
+| Supported | 46 | 376 |
+| Regression | 213 | 978 |
+| Mixed | 100 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **359** | **1341** |
+| **Total** | **366** | **1361** |
 
 ## Open claims
 
@@ -193,9 +201,9 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/someip`](#testsmiscsomeip) | 4 | 3 | 0 | 1 | 0 | 0 |
 | [`tests/misc/sumo`](#testsmiscsumo) | 32 | 0 | 31 | 1 | 0 | 0 |
-| [`tests/module`](#testsmodule) | 27 | 1 | 24 | 2 | 0 | 0 |
-| [`tests/protocol/can`](#testsprotocolcan) | 43 | 6 | 9 | 28 | 0 | 0 |
-| [`tests/protocol/flexray`](#testsprotocolflexray) | 70 | 28 | 28 | 14 | 0 | 0 |
+| [`tests/module`](#testsmodule) | 28 | 1 | 24 | 3 | 0 | 0 |
+| [`tests/protocol/can`](#testsprotocolcan) | 44 | 6 | 9 | 29 | 0 | 0 |
+| [`tests/protocol/flexray`](#testsprotocolflexray) | 72 | 28 | 28 | 16 | 0 | 0 |
 | [`tests/protocol/isotp`](#testsprotocolisotp) | 15 | 2 | 8 | 3 | 0 | 2 |
 | [`tests/protocol/itsg5`](#testsprotocolitsg5) | 15 | 0 | 4 | 8 | 0 | 3 |
 | [`tests/protocol/itsg5/vanetza`](#testsprotocolitsg5vanetza) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -203,7 +211,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 7 | 0 | 7 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 32 | 4 | 12 | 16 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 35 | 5 | 12 | 18 | 0 | 0 |
 
 ### `examples/automotive`
 
@@ -576,6 +584,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [PacketExchangeCanvasVisualizer_1.test](module/PacketExchangeCanvasVisualizer_1.test) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Two roadside submissions carry matching bytes. The vehicle and receiver each signal one acceptance and the relay signals forwarding without acceptance. |
 | [PacketExchangeCanvasVisualizer_2.test](module/PacketExchangeCanvasVisualizer_2.test) | Baseline | Regression | 0 | 4 | 0 | Both layers ignore the background packet |
 | [PlcaBeaconRecovery.test](module/PlcaBeaconRecovery.test) | gpt-6.2-sol | Regression | 0 | 1 | 0 | One participant skips its transmit opportunity after losing one whole beacon and resumes after the next beacon |
+| [PlcaResync.test](module/PlcaResync.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Unconfirmed carrier triggers RESYNC within the invalid beacon interval and a timely BEACON prevents that transition |
 | [PlcaStatus.test](module/PlcaStatus.test) | gpt-6.2-sol | Mixed | 1 | 1 | 0 | Report active status at scripted coordinator SEND_BEACON entry and retain it across recovery when transmission resumes before nominal expiry |
 | [SomeIpTpUdp.test](module/SomeIpTpUdp.test) | gpt-6.2-sol | Supported | 2 | 0 | 0 | Deliver explicitly segmented responses in order across UDP at nine sizes from 1391 through 2785 bytes |
 | [TsnRegistration29.test](module/TsnRegistration29.test) | gpt-6.1-terra | Regression | 0 | 1 | 0 | Multicast forwarding table readback and VLAN isolation |
@@ -614,6 +623,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [Iso11898DlcService.test](protocol/can/Iso11898DlcService.test) | gpt-6.2-sol | Mixed | 1 | 1 | 0 | Carry eight bytes for Classical DLC 8 through 15 in base and extended data frames |
 | [Iso11898ErrorAndOverloadFrames.test](protocol/can/Iso11898ErrorAndOverloadFrames.test) | Baseline | Supported | 3 | 0 | 0 | Lone sender progresses to passive |
 | [Iso11898ErrorConfinement.test](protocol/can/Iso11898ErrorConfinement.test) | Baseline | Mixed | 3 | 1 | 0 | TEC crosses the passive threshold and returns to 127 while REC rises to 16 then falls |
+| [Iso11898ExtendedFormatArbitration.test](protocol/can/Iso11898ExtendedFormatArbitration.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Classical CEFF precedes same-ID FEFF at the FDF comparison |
 | [Iso11898FaultInjection.test](protocol/can/Iso11898FaultInjection.test) | gpt-6.2-sol | Mixed | 10 | 21 | 0 | Bad Classical CRC suppresses ACK and triggers the receiver at the first EOF bit |
 | [Iso11898FdAckTiming.test](protocol/can/Iso11898FdAckTiming.test) | Baseline | Mixed | 4 | 1 | 0 | FD accepts one or two recessive CRC delimiter bits |
 | [Iso11898ListenOnlyCrc.test](protocol/can/Iso11898ListenOnlyCrc.test) | gpt-6.2-sol | Mixed | 1 | 1 | 0 | A listen-only receiver neither requests an active error flag for the corrupted frame nor contributes to ACK on the clean frame |
@@ -677,6 +687,8 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [FlexRaySyncCrossChannelContentError.test](protocol/flexray/FlexRaySyncCrossChannelContentError.test) | Baseline | Supported | 2 | 0 | 0 | Opposite-channel content error excludes the ID from sync only |
 | [FlexRaySyncLoss.test](protocol/flexray/FlexRaySyncLoss.test) | Baseline | Supported | 1 | 0 | 0 | Missing remote terms cause passive reception and later halt |
 | [FlexRaySyncOffsetBoundary.test](protocol/flexray/FlexRaySyncOffsetBoundary.test) | Baseline | Regression | 0 | 1 | 0 | Odd offset changes macrotick and cycle boundaries |
+| [FlexRaySyncRateDynamics.test](protocol/flexray/FlexRaySyncRateDynamics.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Dual-channel rate averages signed same-slot differences and retains rate without a pair |
+| [FlexRaySyncRateMidpoint.test](protocol/flexray/FlexRaySyncRateMidpoint.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Eight sync IDs supply the trimmed offset midpoint |
 | [FlexRaySyncRatePairing.test](protocol/flexray/FlexRaySyncRatePairing.test) | Baseline | Supported | 2 | 0 | 0 | Same-channel pairs accumulate damped rate |
 | [FlexRayTtdColdstart.test](protocol/flexray/FlexRayTtdColdstart.test) | Baseline | Regression | 0 | 2 | 0 | Accelerated TT-D startup gates ordinary traffic |
 | [FlexRayTtdColdstartAbort.test](protocol/flexray/FlexRayTtdColdstartAbort.test) | Baseline | Regression | 0 | 2 | 0 | Header abort precedes truncated body completion |
@@ -822,7 +834,9 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [SignalPriority_1.test](unit/SignalPriority_1.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | Encode one request and one grant with selected field decoding |
 | [SomeIpMessageTypes_1.test](unit/SomeIpMessageTypes_1.test) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | Plain and segmented message type octets |
 | [SomeIpReassembly_1.test](unit/SomeIpReassembly_1.test) | gpt-6.2-sol | Mixed | 4 | 1 | 0 | Active session boundaries and rejection of zero |
+| [SomeIpTpBitFields_1.test](unit/SomeIpTpBitFields_1.test) | gpt-6.2-sol | Mixed | 2 | 2 | 0 | Serialize exact TP error pieces with aligned continuing data and clear reserved flags |
 | [SomeIpTpBoundary_1.test](unit/SomeIpTpBoundary_1.test) | gpt-6.1-terra | Supported | 1 | 0 | 0 | Serialized TP response bytes across two full payload segments |
+| [SomeIpTpFaults_1.test](unit/SomeIpTpFaults_1.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Withhold spurious responses on short TP words and high offsets while other and fresh transfers complete |
 | [SomeIpTpIdentity_1.test](unit/SomeIpTpIdentity_1.test) | gpt-6.2-sol | Supported | 2 | 0 | 0 | Preserve supplied message and request identifiers and code across all three pieces for the five TP type pairs |
 | [SomeIpTpIsolation_1.test](unit/SomeIpTpIsolation_1.test) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | Reassemble four concurrent requests distinguished by IP address or port or client ID while ignoring the reserved bits |
 | [SomeIpTpPartition_1.test](unit/SomeIpTpPartition_1.test) | gpt-6.1-terra | Mixed | 1 | 1 | 0 | Fill continuing response pieces to the default 1392-byte data limit |
@@ -831,5 +845,6 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [SomeIpTpReverse_1.test](unit/SomeIpTpReverse_1.test) | gpt-6.2-sol | Supported | 2 | 0 | 0 | Prevent completion using an old suffix after a descending gap and accept a new three-piece response |
 | [SomeIpTpSession_1.test](unit/SomeIpTpSession_1.test) | gpt-6.2-sol | Supported | 2 | 0 | 0 | Start the next response across a session rollover on one peer tuple |
 | [SomeIpTransport_1.test](unit/SomeIpTransport_1.test) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Subscription option index and selected fields |
+| [SomeIpTypeDomain_1.test](unit/SomeIpTypeDomain_1.test) | gpt-6.1-terra | Supported | 1 | 0 | 0 | Encode only the ten assigned message type octets and map each base type to its TP counterpart |
 | [SumoRoadGeometry.test](unit/SumoRoadGeometry.test) | Baseline | Regression | 0 | 4 | 0 | Normal lane and junction geometry retains signed XY and drops elevation without reapplying offset |
 | [VamCodec_1.test](unit/VamCodec_1.test) | gpt-6.1-terra | Mixed | 1 | 3 | 0 | Encode one cyclist VAM and read its principal fields |
