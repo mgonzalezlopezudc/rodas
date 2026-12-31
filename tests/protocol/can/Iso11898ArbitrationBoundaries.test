@@ -1,0 +1,259 @@
+%description:
+ISO 11898-1:2024, 6.6.10.2–3, 6.6.11.2 and 6.6.17.3–5.
+Five two-node contests exercise base Classical versus FD at FDF,
+base data versus extended at SRR, base remote versus extended at
+IDE, unequal extended identifiers at their last bit, and extended
+data versus remote at RTR. Each losing node acknowledges and receives
+the winner before re-arbitrating its original packet. Arbitration
+comparisons run at bid resolution in this digital model.
+
+%includes:
+#include <memory>
+#include <string>
+#include "../../CanPhaseObserver.h"
+#include "ProtocolTest.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+
+%global:
+
+using namespace inet;
+using namespace inet::can;
+using namespace inet::physicallayer;
+using namespace inet::protocoltest;
+
+class ArbitrationBoundaryObserver : public CanPhaseObserver
+{
+    void handleMessage(cMessage *msg) override
+    {
+        const auto *signal = dynamic_cast<const CanSignal *>(msg);
+        if (signal && signal->getSignalType() == CAN_SIG_ARB_BID) {
+            const auto port = msg->getArrivalGate()->getIndex();
+            auto *packet = check_and_cast<Packet *>(signal->getEncapsulatedPacket());
+            emit(registerSignal(port == 0 ? "bidPort0" : "bidPort1"), packet);
+        }
+        CanPhaseObserver::handleMessage(msg);
+    }
+};
+Define_Module(ArbitrationBoundaryObserver);
+
+Define_ProtocolTestProgram()
+{
+    struct Frame {
+        CanFrameFormat format;
+        int id;
+        bool remote;
+    };
+    struct Contest {
+        const char *link;
+        int startMs;
+        int differingBit;
+        Frame winner;
+        Frame loser;
+        std::shared_ptr<long> winnerTree = std::make_shared<long>(-1);
+        std::shared_ptr<long> loserTree = std::make_shared<long>(-1);
+    };
+    // Index 0 is SOF. The alternating base prefix 0x555 and extended suffix
+    // give no stuff bits through the respective first differences.
+    const Contest contests[] = {
+        {"fdf", 1, 14, {CAN_CBFF, 0x555, false}, {CAN_FBFF, 0x555, false}},
+        {"srr", 2, 12, {CAN_CBFF, 0x555, false}, {CAN_CEFF, 0x15555555, false}},
+        {"ide", 3, 13, {CAN_CBFF, 0x555, true},  {CAN_CEFF, 0x15555555, false}},
+        {"extendedId", 4, 31, {CAN_CEFF, 0x15555554, false}, {CAN_CEFF, 0x15555555, false}},
+        {"extendedRtr", 5, 32, {CAN_CEFF, 0x15555555, false}, {CAN_CEFF, 0x15555555, true}},
+    };
+
+    auto isFrame = [](const MatchContext& c, Frame frame, int fillByte) {
+        const auto header = c.event.packet->peekAtFront<CanFrameHeader>();
+        if (header->getFrameFormat() != frame.format || header->getCanId() != frame.id ||
+            header->getRtr() != frame.remote || header->getBrs() || header->getDlc() != 1)
+            return false;
+        const auto payloadLength = B(frame.remote ? 0 : 1);
+        return c.event.packet->getDataLength() == header->getChunkLength() + payloadLength &&
+            (frame.remote || c.event.packet->peekDataAt<BytesChunk>(header->getChunkLength(), payloadLength)
+                ->getBytes().at(0) == fillByte);
+    };
+    auto at = [](simtime_t time) {
+        return [time](const MatchContext& c) { return c.event.time == time; };
+    };
+    auto onTree = [](const MatchContext& c, const std::shared_ptr<long>& tree) {
+        return *tree >= 0 && c.event.treeId == *tree;
+    };
+
+    auto endpoint = [](const Contest& contest, const char *path) {
+        return on((std::string(contest.link) + path).c_str());
+    };
+    auto initialBid = [=](simtime_t start, Frame frame, int fillByte, std::shared_ptr<long> tree) {
+        return [=](const MatchContext& c) {
+            if (c.event.time != start || !isFrame(c, frame, fillByte))
+                return false;
+            *tree = c.event.treeId;
+            return true;
+        };
+    };
+    auto matchingPacket = [=](Frame frame, int fillByte, std::shared_ptr<long> tree) {
+        return [=](const MatchContext& c) {
+            return onTree(c, tree) && isFrame(c, frame, fillByte);
+        };
+    };
+    auto confirmation = [](std::shared_ptr<long> tree) {
+        return [tree](const MatchContext& c) { return *tree >= 0 && c.event.value == *tree; };
+    };
+
+    ProtocolTest test("iso11898_arbitration_boundaries");
+    constexpr double deadline = 0.006;
+    auto guard = [&](int expected, EventPattern pattern) {
+        test.meanwhile(exactlyTimes(expected, pattern.within(deadline)));
+    };
+    // Install every guard before the first ordered event so all links
+    // have the same observation window.
+    for (const auto& contest : contests) {
+        const auto bus = endpoint(contest, ".bus");
+        const auto winnerMac = endpoint(contest, ".winner.can[0].mac");
+        const auto loserMac = endpoint(contest, ".loser.can[0].mac");
+        const auto winnerPhy = endpoint(contest, ".winner.can[0].phy");
+        const auto loserPhy = endpoint(contest, ".loser.can[0].phy");
+        const auto start = SimTime(contest.startMs, SIMTIME_MS);
+
+        guard(1, EventPattern(bus).signal("bidPort1"));
+        guard(2, EventPattern(bus).signal("bidPort0"));
+        guard(1, EventPattern(bus).signal("bidPort1").filterEvent(initialBid(start, contest.winner, 0xa5, contest.winnerTree)));
+        guard(1, EventPattern(bus).signal("bidPort0").filterEvent(initialBid(start, contest.loser, 0x5a, contest.loserTree)));
+        guard(1, EventPattern(bus).signal("firstDifference"));
+        // The negative sign identifies the recessive port 0 on the submitted wire images.
+        guard(1, EventPattern(bus).signal("firstDifference").filterValue(-contest.differingBit).filterEvent(at(start)));
+        // A sample reports 4 * index + 2 * driven + monitored.
+        guard(1, EventPattern(winnerPhy).signal("canArbitrationSample")
+            .filterValue(4 * contest.differingBit).filterEvent(at(start)));
+        guard(1, EventPattern(loserPhy).signal("canArbitrationSample")
+            .filterValue(4 * contest.differingBit + 2).filterEvent(at(start)));
+        guard(2, EventPattern(bus).signal("frameStarter"));
+        guard(2, EventPattern(bus).signal("canAckContributor"));
+        guard(0, EventPattern(bus).signal("canBusErrorTime"));
+        guard(1, EventPattern(winnerMac).signal("canArbitrationAttempt"));
+        guard(2, EventPattern(loserMac).signal("canArbitrationAttempt"));
+        guard(0, EventPattern(winnerMac).signal("canArbitrationLost"));
+        guard(1, EventPattern(loserMac).signal("canArbitrationLost"));
+        for (const auto& mac : {winnerMac, loserMac}) {
+            guard(1, EventPattern(mac).signal("packetReceivedFromLower"));
+            guard(1, EventPattern(mac).signal("canTransmissionConfirmed"));
+            guard(0, EventPattern(mac).signal("canTecChanged"));
+            guard(0, EventPattern(mac).signal("canRecChanged"));
+        }
+        guard(1, EventPattern(winnerMac).signal("canTransmissionConfirmed").filterEvent(confirmation(contest.winnerTree)));
+        guard(1, EventPattern(loserMac).signal("canTransmissionConfirmed").filterEvent(confirmation(contest.loserTree)));
+
+    }
+    for (const auto& contest : contests) {
+        const auto bus = endpoint(contest, ".bus");
+        const auto winnerMac = endpoint(contest, ".winner.can[0].mac");
+        const auto loserMac = endpoint(contest, ".loser.can[0].mac");
+        const auto start = SimTime(contest.startMs, SIMTIME_MS);
+        test.once(EventPattern(bus).signal("frameStarter").filterValue(1).filterEvent(at(start)).within(deadline))
+            .once(EventPattern(loserMac).signal("canArbitrationLost")
+                .filterEvent(at(start + SimTime(2 * contest.differingBit, SIMTIME_US))).within(deadline))
+            .once(EventPattern(bus).signal("canAckContributor").filterValue(0).within(deadline))
+            .once(EventPattern(loserMac).signal("packetReceivedFromLower")
+                .filterEvent(matchingPacket(contest.winner, 0xa5, contest.winnerTree)).within(deadline))
+            .once(EventPattern(bus).signal("bidPort0")
+                .filterEvent(matchingPacket(contest.loser, 0x5a, contest.loserTree)).within(deadline))
+            .once(EventPattern(bus).signal("frameStarter").filterValue(0).within(deadline))
+            .once(EventPattern(bus).signal("canAckContributor").filterValue(1).within(deadline))
+            .once(EventPattern(winnerMac).signal("packetReceivedFromLower")
+                .filterEvent(matchingPacket(contest.loser, 0x5a, contest.loserTree)).within(deadline));
+    }
+    return test;
+}
+
+%activity:
+EV << "iso11898_arbitration_boundaries compiled\n";
+
+%file: test.ned
+
+import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
+
+simple ArbitrationBoundaryObserver extends CanPhaseObserver
+{
+    @class(ArbitrationBoundaryObserver);
+    @signal[bidPort0](type=inet::Packet);
+    @signal[bidPort1](type=inet::Packet);
+}
+
+module CanArbitrationBoundaryLink
+{
+    submodules:
+        bus: ArbitrationBoundaryObserver;
+        loser: CanNode;
+        winner: CanNode;
+    connections:
+        loser.cang[0] <--> bus.port++;
+        winner.cang[0] <--> bus.port++;
+}
+
+network CanArbitrationBoundariesNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        fdf: CanArbitrationBoundaryLink;
+        srr: CanArbitrationBoundaryLink;
+        ide: CanArbitrationBoundaryLink;
+        extendedId: CanArbitrationBoundaryLink;
+        extendedRtr: CanArbitrationBoundaryLink;
+}
+
+%inifile: omnetpp.ini
+
+[General]
+network = CanArbitrationBoundariesNet
+sim-time-limit = 7ms
+seed-set = 0
+
+*.*.bus.enableControllerMonitoring = true
+*.*.bus.enableAckTiming = true
+*.*.bus.reportArbitrationLossAtBitTime = true
+*.*.bus.nominalBitrate = 500kbps
+*.*.*.can[0].bitrate = 500kbps
+*.*.*.can[0].mac.controllerCapability = "canXl"
+*.*.*.numApps = 1
+*.*.*.app[0].sendCount = 1
+*.*.*.app[0].autoReplyRtr = false
+*.*.*.app[0].brs = false
+*.*.*.app[0].dlc = 1
+*.*.*.app[0].payloadLength = 1B
+*.*.winner.app[0].fillByte = 0xa5
+*.*.loser.app[0].fillByte = 0x5a
+
+*.fdf.*.app[0].startTime = 1ms
+*.fdf.*.app[0].canId = 0x555
+*.fdf.winner.app[0].frameFormat = "cbff"
+*.fdf.loser.app[0].frameFormat = "fbff"
+
+*.srr.*.app[0].startTime = 2ms
+*.srr.winner.app[0].frameFormat = "cbff"
+*.srr.winner.app[0].canId = 0x555
+*.srr.loser.app[0].frameFormat = "ceff"
+*.srr.loser.app[0].canId = 0x15555555
+
+*.ide.*.app[0].startTime = 3ms
+*.ide.winner.app[0].frameFormat = "cbff"
+*.ide.winner.app[0].canId = 0x555
+*.ide.winner.app[0].rtr = true
+*.ide.loser.app[0].frameFormat = "ceff"
+*.ide.loser.app[0].canId = 0x15555555
+
+*.extendedId.*.app[0].startTime = 4ms
+*.extendedId.*.app[0].frameFormat = "ceff"
+*.extendedId.winner.app[0].canId = 0x15555554
+*.extendedId.loser.app[0].canId = 0x15555555
+
+*.extendedRtr.*.app[0].startTime = 5ms
+*.extendedRtr.*.app[0].frameFormat = "ceff"
+*.extendedRtr.*.app[0].canId = 0x15555555
+*.extendedRtr.loser.app[0].rtr = true
+
+%contains: stdout
+PROTOCOLTEST iso11898_arbitration_boundaries: PASS
+
+%not-contains: stdout
+PROTOCOLTEST iso11898_arbitration_boundaries: FAIL

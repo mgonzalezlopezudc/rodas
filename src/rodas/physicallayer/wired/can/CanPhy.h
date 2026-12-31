@@ -76,6 +76,7 @@ class INET_API CanPhy : public SimpleModule
     double fdDataSamplePoint = 0.75;                           ///< Fractional CAN FD data-phase sample point in (0, 1).
     simtime_t transceiverLoopDelay = SIMTIME_ZERO;             ///< Physical TX-to-RX transceiver loop delay.
     bool enableTransmitterDelayCompensation = false;           ///< Enable Secondary Sample Point (SSP) TDC in FD/XL data phase.
+    int fdFeedbackFaultBit = -1;  ///< SOF-based index of an inverted FD feedback sample.
     int fdSspOffset = -1;                                      ///< Explicit CAN FD SSP offset in time quanta (-1 = default sample point).
     int xlSspOffset = -1;                                      ///< Explicit CAN XL SSP offset in time quanta (-1 = default sample point).
     bool errorSignalling = true;                               ///< Tracked MAC error signalling capability.

@@ -1,5 +1,11 @@
 # In-vehicle network conformance evidence
 
+[Review 99](../black-box/99/README.md) extends local CAN arbitration to mixed formats and extended identifiers. A delayed dominant edge shifts the sample by one or two time quanta according to the configured jump width. [Review 100](../black-box/100/README.md) derives FlexRay startup deviations from wire arrivals and checks which channel qualifies across a cycle pair.
+
+[Review 94](../black-box/94/README.md) enables local sampling of propagated Classical bids. [Review 98](../black-box/98/README.md) exercises the final arbitration sample and shutdown between samples. [Review 95](../black-box/95/README.md) checks FlexRay passive recovery with exactly two distinct startup identities and a later halt.
+
+[CAN arbitration](../black-box/90/README.md) checks two receiver grids with unequal propagation. The winning bid remains a central decision. [FlexRay recovery](../black-box/91/README.md) distinguishes the two-channel rate correction from either single-channel result after an outage.
+
 [Reviews 45–59](../black-box/59/README.md) extend the receiver clock, transfer,
 synchronization and redundancy evidence. The [J1939 comparison](../black-box/57/README.md)
 bounds the Classical implementation. The [phase sweep](../black-box/58/README.md)
@@ -25,11 +31,15 @@ The baseline receiver could reset reception on a malformed FF or copy a short no
 
 ## Classical CAN, CAN FD and CAN XL
 
+[Review 84](../black-box/84/README.md) follows transitions through error counter 128 and back into the active state. The transmitted error state indicator agrees with the observed state on both identifier widths. Two receivers report the same successful packet trees 200 ns apart. [Review 89](../black-box/89/README.md) isolates the transmitter’s local feedback on the last CRC sequence bit. The delimiter sample still permits a comparison. The simulator schedules a simultaneous mismatch for reaction at the following ACK sample.
+
 The shared standards corpus has ISO 11898-1:2024 indexed by clause and page. The vector suite independently checks Classical CAN base data and extended remote prefixes through CRC-15, five selected FD prefixes through their appropriate CRC and fixed stuff bits, and XL prefixes through the format check pattern at 1 and 2,048 bytes. The event-scheduled bus models the trailer, acknowledgment, intermission and recovery. Positive codec results therefore say little about the timing or validity decisions that happen after the encoded prefix. The timed CAN tests support selected claims at those later boundaries, including an FD receiver's bit-rate transition, the transmitter's response to overlapping ACKs and an XL receiver acknowledging after the data-to-arbitration sequence (DAS). [ISO catalogue](https://www.iso.org/standard/86384.html) · [Vector fixture](../../unit/CanFrameVectors_1.test) · [Model audit](../../../doc/project/evidence/model/can/conformance.md)
 
 The [Classical CAN service check](wired-27.md#classical-can) follows all eight DLC values from 8 through 15 across both MACs and the upper indication. The recorded reception time precedes the buffered indication by 250 µs. A [separate exchange](wired-28.md#which-clock-is-sampled) checks transmit and receive timestamps on two local clocks. Physical sampling and precision time services remain open. Similarly, a receiver MAC may acknowledge a valid wire frame even if acceptance filtering suppresses the upper delivery. Separate assertions on request metadata, encoded bits, ACK contributors, completion and application delivery resolve these boundaries. [Transmit header construction](../../../src/rodas/linklayer/can/mac/CanMac.cc#L264) · [Acceptance filter fixture](../../protocol/can/Iso11898AcceptanceFilter.test)
 
-[Review 74](../black-box/74/README.md) observes extended Classical and FD frames competing with the same identifier. The FD sender receives the winning frame and retries its original packet. The review maps the remaining normal paths by role.
+[Review 82](../black-box/82/README.md) compares clean reception with dominant faults in the last two end-of-frame bits. All 32 combinations of FD format and length code with BRS set produce the same distinction. Both faults prevent sender confirmation, but only the earlier fault prevents delivery at the receiver MAC. [Review 79](../black-box/79/README.md) places a transmitter feedback discrepancy on either side of a primary sample and at the same instant. The reaction moves to the following sample in the coincident and later cases.
+
+[Review 78](../black-box/78/README.md) exercises the base FDF contest, two cross-width contests, the last extended identifier bit and the extended remote request bit. [Review 74](../black-box/74/README.md) observes extended Classical and FD frames competing with the same identifier. The FD sender receives the winning frame and retries its original packet. The review maps the remaining normal paths by role.
 
 [Review 70](../black-box/70/README.md) maps 169 Classical and FD claims. Its format checks exclude the XL trailer faults and XL secondary-sample intervention from the narrower Classical and FD assessments.
 
@@ -43,6 +53,10 @@ After adopting the specific SAE editions and clause text, use a live independent
 
 ## FlexRay
 
+[Review 85](../black-box/85/README.md) samples three macrotick boundaries per cycle under both signs of oscillator drift. Receiving only A in one cycle and only B in the next leaves a valid offset but no same-channel rate pair. The receiver retains the prior rate until B supplies a complete pair.
+
+[Review 80](../black-box/80/README.md) follows one receiver through two oscillator changes against two live reference nodes. It checks the aggregate duration of 31 cycles. The phase limits are scenario regressions. [Review 81](../black-box/81/README.md) checks both signs just inside, at and beyond the configured rate bound and observes the applied correction in the next cycle.
+
 [Review 75](../black-box/75/README.md) checks eight synchronization slot IDs at +100 ppm. The receiver accepts +121 microticks but clips +122 to +121 and enters NORMAL_PASSIVE.
 
 [Review 71](../black-box/71/README.md) follows the rate term through a missed channel pair and restoration. Both channel assignments check eight cycle starts and three sampled transitions.
@@ -52,6 +66,8 @@ The corpus contains the October 2010 Protocol Specification, Electrical Physical
 The highest-value follow-up is a PCTS-derived startup or recovery trace whose physical input times and contents are fixed independently of the controller under test. Exercise a startup pair at the inclusive limit and a pair immediately outside it, swap channels A and B, then remove one qualifying even/odd sample. Check provisional clock selection, explicit state transitions, and the absence or subsequent appearance of transmitted frames. A positive final active state alone could conceal a wrong intermediate transition.
 
 ## Automotive Ethernet and TSN
+
+[Review 86](../black-box/86/README.md) brackets a nominal invalid-beacon timeout with 39-, 40- and 41-bit transmit opportunities. Only the earliest starts DATA before RESYNC. [Review 87](../black-box/87/README.md) isolates the lower edge of the vector recovery window and separates shared from Individual histories on two redundant paths.
 
 [Review 76](../black-box/76/README.md) checks the RODAS participant selected by the edge example. It returns to RESYNC on invalid beacon timeout and at opportunity 255. An intervening peer COMMIT leaves the counter stopped.
 

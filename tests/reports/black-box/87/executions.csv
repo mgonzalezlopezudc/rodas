@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/misc/automotive/check_vector_reordering.py,1cf666c33dcc2bdf8e9346721c40dd41b8ce2505db54afafcada3d5f0adead77,0,inet launcher tsn,python3 tests/misc/automotive/check_vector_reordering.py --mode release
+debug,tests/misc/automotive/check_vector_reordering.py,1cf666c33dcc2bdf8e9346721c40dd41b8ce2505db54afafcada3d5f0adead77,0,inet launcher tsn,python3 tests/misc/automotive/check_vector_reordering.py --mode debug

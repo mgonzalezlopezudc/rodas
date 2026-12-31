@@ -1,0 +1,180 @@
+%description:
+Exercise timer reload on numbered duplicate and rogue discards in Individual
+vector recovery, with the same arrivals in shared recovery as controls.
+Observe forward wrap and late pre-wrap frames before any timer expiry.
+
+%extraargs: -r 0..4
+
+%file: RecoveryProbe.cc
+#include <map>
+#include <string>
+#include <vector>
+
+#include "inet/common/SequenceNumberTag_m.h"
+#include "inet/common/packet/Packet.h"
+#include "inet/common/packet/chunk/ByteCountChunk.h"
+#include "inet/protocolelement/redundancy/StreamTag_m.h"
+
+using namespace inet;
+
+namespace tsnrecoverytest {
+
+class RecoveryProbe : public cSimpleModule, public cListener
+{
+    struct Arrival {
+        int timeMs;
+        int sequence;
+    };
+
+    std::string scenario;
+    std::vector<Arrival> arrivals;
+    std::vector<int> forwarded;
+    std::vector<simtime_t> resetTimes;
+    std::map<simsignal_t, intval_t> latestCount;
+    size_t received = 0;
+    bool windowComplete = false;
+    bool wrap = false;
+    bool individual = false;
+    bool rogueInput = false;
+
+    const simsignal_t passed = registerSignal("recoveryPassedPackets");
+    const simsignal_t discarded = registerSignal("recoveryDiscardedPackets");
+    const simsignal_t rogue = registerSignal("recoveryRoguePackets");
+    const simsignal_t reordered = registerSignal("recoveryOutOfOrderPackets");
+    const simsignal_t reset = registerSignal("recoveryResets");
+
+    static SimTime ms(int value) { return SimTime(value, SIMTIME_MS); }
+
+    void initialize() override
+    {
+        scenario = par("scenario").stdstringValue();
+        wrap = scenario == "wrap";
+        individual = scenario == "duplicate-individual" || scenario == "rogue-individual";
+        rogueInput = scenario == "rogue-individual" || scenario == "rogue-shared";
+        const int repeated = rogueInput ? 31 : 27;
+        if (wrap) {
+            // The late 65535 moves from a seen history entry to the negative boundary.
+            arrivals = {{2, 65535}, {3, 0}, {4, 65535}, {5, 1}, {6, 65535}, {7, 2}, {8, 0}};
+            forwarded = {0, 1, 3, 5};
+        }
+        else {
+            // The 13 ms and 19 ms probes outlast the deadline set two arrivals earlier.
+            arrivals = {{2, 27}, {8, repeated}, {13, repeated}, {19, repeated}, {30, repeated}};
+            forwarded = individual ? std::vector<int>{0, 4} : std::vector<int>{0, 2, 4};
+        }
+
+        auto recovery = getParentModule()->getSubmodule("recovery");
+        for (auto signal : {passed, discarded, rogue, reordered, reset})
+            recovery->subscribe(signal, this);
+        for (size_t i = 0; i < arrivals.size(); ++i)
+            scheduleAt(ms(arrivals[i].timeMs), new cMessage("inject", i));
+        scheduleAt(ms(32), new cMessage("end observation", arrivals.size()));
+    }
+
+    void handleMessage(cMessage *message) override
+    {
+        const int marker = message->getKind();
+        if (message->isSelfMessage()) {
+            delete message;
+            if (static_cast<size_t>(marker) == arrivals.size()) {
+                windowComplete = true;
+                return;
+            }
+            auto packet = new Packet("frame", marker);
+            packet->insertAtBack(makeShared<ByteCountChunk>(B(46)));
+            packet->addTag<StreamInd>()->setStreamName("member");
+            packet->addTag<SequenceNumberInd>()->setSequenceNumber(arrivals.at(marker).sequence);
+            send(packet, "out");
+        }
+        else {
+            if (received >= forwarded.size() || marker != forwarded[received] ||
+                    simTime() != ms(arrivals.at(marker).timeMs))
+                throw cRuntimeError("%s: unexpected frame %d at %s", scenario.c_str(), marker, simTime().str().c_str());
+            ++received;
+            delete message;
+        }
+    }
+
+    void receiveSignal(cComponent *, simsignal_t signal, intval_t count, cObject *) override
+    {
+        latestCount[signal] = count;
+        if (signal == reset && simTime() > SIMTIME_ZERO)
+            resetTimes.push_back(simTime());
+    }
+
+    using cListener::finish;
+
+    void finish() override
+    {
+        const int expectedRogues = wrap ? 2 : (rogueInput ? (individual ? 3 : 1) : 0);
+        const int expectedDuplicates = arrivals.size() - forwarded.size() - expectedRogues;
+        const auto expectedResets = wrap ? std::vector<simtime_t>{}
+                : (individual ? std::vector<simtime_t>{ms(29)} : std::vector<simtime_t>{ms(12), ms(23)});
+
+        if (!windowComplete || received != forwarded.size() ||
+                latestCount.at(passed) != static_cast<intval_t>(forwarded.size()) ||
+                latestCount.at(discarded) != expectedDuplicates || latestCount.at(rogue) != expectedRogues ||
+                latestCount.at(reordered) != 0 || resetTimes != expectedResets ||
+                latestCount.at(reset) != static_cast<intval_t>(1 + expectedResets.size()))
+            throw cRuntimeError("%s: observed %zu frames, %lld duplicates, %lld rogues and %zu timer resets",
+                    scenario.c_str(), received, static_cast<long long>(latestCount.at(discarded)),
+                    static_cast<long long>(latestCount.at(rogue)), resetTimes.size());
+
+        EV_INFO << "PROTOCOLTEST vector-recovery-" << scenario << ": PASS\n";
+    }
+};
+
+Define_Module(RecoveryProbe);
+
+} // namespace tsnrecoverytest
+
+%file: RecoveryNetwork.ned
+import inet.protocolelement.redundancy.VectorStreamMerger;
+
+simple RecoveryProbe
+{
+    parameters:
+        string scenario;
+        @class(::tsnrecoverytest::RecoveryProbe);
+    gates:
+        input in;
+        output out;
+}
+
+network RecoveryNetwork
+{
+    submodules:
+        probe: RecoveryProbe;
+        recovery: VectorStreamMerger;
+    connections:
+        probe.out --> recovery.in;
+        recovery.out --> probe.in;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = RecoveryNetwork
+cmdenv-express-mode = false
+sim-time-limit = 33ms
+*.probe.scenario = "${scenario=duplicate-individual,duplicate-shared,rogue-individual,rogue-shared,wrap}"
+*.recovery.mapping = {member: ""}
+*.recovery.historyLength = 2
+*.recovery.ticksPerSecond = 1000
+*.recovery.backpressure = false
+*.recovery.resetTimeout = ("${scenario}" == "wrap") ? 100ms : 10ms
+*.recovery.individualRecovery = ("${scenario}" != "duplicate-shared" && "${scenario}" != "rogue-shared")
+
+%contains: stdout
+PROTOCOLTEST vector-recovery-duplicate-individual: PASS
+
+%contains: stdout
+PROTOCOLTEST vector-recovery-duplicate-shared: PASS
+
+%contains: stdout
+PROTOCOLTEST vector-recovery-rogue-individual: PASS
+
+%contains: stdout
+PROTOCOLTEST vector-recovery-rogue-shared: PASS
+
+%contains: stdout
+PROTOCOLTEST vector-recovery-wrap: PASS

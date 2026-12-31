@@ -1,0 +1,323 @@
+%description:
+ISO 11898-1:2024 6.6.11.3 and 8.1.4.2–3. The TEC link retries a
+switched FBFF across entry into and exit from error-passive. The REC
+link starts at REC 127 and uses two local receive faults to distinguish
+the threshold-crossing active flag from a fault while already passive.
+Switched FEFF transmissions bracket a successful recovery reception.
+Both links check the encoded ESI bit and the correlated MAC indications
+at two receivers with unequal propagation delays.
+
+%extraargs: -r 0
+
+%includes:
+#include <array>
+#include <memory>
+#include <string>
+#include <string_view>
+#include <vector>
+#include "ProtocolTest.h"
+#include "../../CanPhaseObserver.h"
+#include "rodas/linklayer/can/mac/CanMac.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
+
+%global:
+using namespace inet;
+using namespace inet::can;
+using namespace inet::physicallayer;
+using namespace inet::protocoltest;
+
+class PassiveThresholdMac : public CanMac
+{
+    void initialize(int stage) override
+    {
+        CanMac::initialize(stage);
+        if (stage == INITSTAGE_LOCAL)
+            rec = 127;
+    }
+};
+Define_Module(PassiveThresholdMac);
+
+class EsiBusObserver : public CanPhaseObserver
+{
+    void handleMessage(cMessage *msg) override
+    {
+        const auto *signal = dynamic_cast<const CanSignal *>(msg);
+        if (signal && msg->arrivedOn("port$i", 0)) {
+            if (signal->getSignalType() == CAN_SIG_ARB_BID) {
+                // Both identifiers alternate. The prefixes through BRS
+                // contain no dynamic stuff bit (Figures 18–21).
+                const std::string_view prefix = signal->getFrameFormat() == CAN_FEFF ?
+                    "010101010101110101010101010101010101" : "01010101010100101";
+                if (signal->getWireBitsArraySize() <= prefix.size())
+                    throw cRuntimeError("Missing ESI in FD bid");
+                for (size_t i = 0; i < prefix.size(); ++i)
+                    if (signal->getWireBits(i) != prefix[i] - '0')
+                        throw cRuntimeError("Unexpected FD prefix at bit %zu", i);
+                emit(registerSignal("observedEsiBit"), long(signal->getWireBits(prefix.size())));
+            }
+            if (signal->getSignalType() == CAN_SIG_ERROR_FRAME)
+                emit(registerSignal("receiverFlagRequest"), long(signal->getActiveErrorFlag()));
+        }
+        CanPhaseObserver::handleMessage(msg);
+    }
+};
+Define_Module(EsiBusObserver);
+
+Define_ProtocolTestProgram()
+{
+    ProtocolTest test("iso11898_passive_transitions_and_esi");
+    constexpr double deadline = 0.009;
+    auto sequence = [&](EventPattern event, std::vector<long> expected) {
+        test.meanwhile(exactlyTimes(expected.size(), event.within(deadline)));
+        if (!expected.empty()) {
+            const auto count = expected.size();
+            test.meanwhile(exactlyTimes(count, event.filterEvent(
+                [expected = std::move(expected), i = size_t(0)](const MatchContext& c) mutable {
+                    return i < expected.size() && c.event.value == expected[i++];
+                }).within(deadline)));
+        }
+    };
+    auto size = [&](int expected, EventPattern event) {
+        test.meanwhile(exactlyTimes(expected, event.within(deadline)));
+    };
+
+    for (bool receiveThreshold : {false, true}) {
+        const std::string link = receiveThreshold ? "recLink." : "tecLink.";
+        const auto dut = link + "dut.can[0].mac";
+        const auto nearMac = link + "nearNode.can[0].mac";
+        const auto farMac = link + "farNode.can[0].mac";
+        const auto bus = link + "bus";
+        const auto format = receiveThreshold ? CAN_FEFF : CAN_FBFF;
+        const auto id = receiveThreshold ? 0x15555555 : 0x555;
+        const int submissions = receiveThreshold ? 2 : 18;
+
+        struct Exchange {
+            std::array<long, 2> trees{-1, -1};
+            std::array<simtime_t, 2> nearDelivery{};
+            int attempts = 0;
+            simtime_t passiveCounterTime;
+            simtime_t activeCounterTime;
+            simtime_t activeStateTime;
+        };
+        auto observed = std::make_shared<Exchange>();
+        std::vector<long> counter;
+        std::vector<long> esi;
+        if (receiveThreshold) {
+            counter = {128, 129, 127};
+            esi = {1, 0};
+        }
+        else {
+            for (int attempt = 1; attempt <= 16; ++attempt)
+                counter.push_back(8 * attempt);
+            counter.insert(counter.end(), {127, 126});
+            esi.resize(16, 0);
+            esi.insert(esi.end(), {1, 0});
+        }
+
+        auto changing = on(dut.c_str()).signal(receiveThreshold ? "canRecChanged" : "canTecChanged");
+        const auto otherCounter = on(dut.c_str()).signal(receiveThreshold ? "canTecChanged" : "canRecChanged");
+        sequence(changing, counter);
+        size(0, otherCounter);
+        size(2, changing.filterEvent([=](const MatchContext& c) {
+            if (c.event.value == 128) {
+                observed->passiveCounterTime = c.event.time;
+                return true;
+            }
+            if (c.event.value == 127) {
+                observed->activeCounterTime = c.event.time;
+                return true;
+            }
+            return false;
+        }));
+
+        auto state = on(dut.c_str()).signal("canErrorStateChanged");
+        sequence(state, {CAN_ERROR_PASSIVE, CAN_ERROR_ACTIVE});
+        size(2, state.filterEvent([=](const MatchContext& c) {
+            if (c.event.value == CAN_ERROR_PASSIVE)
+                return c.event.time == observed->passiveCounterTime;
+            observed->activeStateTime = c.event.time;
+            return c.event.time == observed->activeCounterTime;
+        }));
+        sequence(on(bus.c_str()).signal("observedEsiBit"), esi);
+
+        auto submitted = on(dut.c_str()).signal("packetSentToLower");
+        size(submissions, submitted);
+        size(submissions, submitted.filterEvent([=](const MatchContext& c) {
+            const int i = observed->attempts++;
+            if (i >= submissions)
+                return false;
+            const auto header = c.event.packet->peekAtFront<CanFrameHeader>();
+            const auto tree = c.event.treeId;
+            if (i == 0)
+                observed->trees[0] = tree;
+            if (i == submissions - 1)
+                observed->trees[1] = tree;
+            const bool passive = esi[i] == 1;
+            const int exchange = i == submissions - 1 ? 1 : 0;
+            return (!passive || (observed->passiveCounterTime > SIMTIME_ZERO &&
+                    c.event.time > observed->passiveCounterTime && observed->activeStateTime == SIMTIME_ZERO)) &&
+                header->getFrameFormat() == format && header->getCanId() == id &&
+                header->getBrs() && header->getDlc() == 8 && header->getEsi() == passive &&
+                tree == observed->trees[exchange] && (exchange == 0 || tree != observed->trees[0]) &&
+                (passive || exchange == 0 || (observed->activeStateTime > SIMTIME_ZERO &&
+                    c.event.time > observed->activeStateTime));
+        }));
+
+        auto confirmed = on(dut.c_str()).signal("canTransmissionConfirmed");
+        size(2, confirmed);
+        size(2, confirmed.filterEvent([=, i = 0](const MatchContext& c) mutable {
+            if (i >= 2)
+                return false;
+            const int exchange = i++;
+            return c.event.value == observed->trees[exchange] &&
+                (receiveThreshold || exchange != 0 || c.event.time == observed->activeStateTime);
+        }));
+        size(0, on(dut.c_str()).signal("packetDropped"));
+
+        for (bool far : {false, true}) {
+            const auto mac = far ? farMac : nearMac;
+            auto upper = on(mac.c_str()).signal("packetSentToUpper");
+            size(far && receiveThreshold ? 4 : 2, upper);
+            size(2, upper.filterEvent([=, i = 0](const MatchContext& c) mutable {
+                const auto ind = c.event.packet->findTag<CanInd>();
+                if (!ind || ind->getCanId() != id || i >= 2)
+                    return false;
+                const int exchange = i++;
+                if (!far)
+                    observed->nearDelivery[exchange] = c.event.time;
+                return c.event.treeId == observed->trees[exchange] &&
+                    ind->getFrameFormat() == format && ind->getDlc() == 8 && ind->getBrs() &&
+                    ind->getAcked() && ind->getEsi() == (exchange == 0) &&
+                    (!far || c.event.time == observed->nearDelivery[exchange] + SimTime(200, SIMTIME_NS));
+            }));
+        }
+        if (receiveThreshold) {
+            sequence(on(bus.c_str()).signal("receiverFlagRequest"), {1, 0});
+            auto dominant = on(bus.c_str()).signal("dominantInterval");
+            size(1, dominant);
+            size(1, dominant.filterEvent([=](const MatchContext& c) {
+                return c.event.time == observed->passiveCounterTime &&
+                    SimTime(c.event.value) == SimTime(12, SIMTIME_US);
+            }));
+            auto peerTrees = std::make_shared<std::array<long, 3>>();
+            auto peerSubmission = on(nearMac.c_str()).signal("packetSentToLower");
+            size(3, peerSubmission);
+            size(3, peerSubmission.filterEvent([=, i = 0](const MatchContext& c) mutable {
+                if (i >= 3)
+                    return false;
+                const auto header = c.event.packet->peekAtFront<CanFrameHeader>();
+                (*peerTrees)[i++] = c.event.treeId;
+                return header->getCanId() == 0x100 && header->getFrameFormat() == CAN_CBFF &&
+                    c.event.time == SimTime(i, SIMTIME_MS);
+            }));
+            auto peerConfirmed = on(nearMac.c_str()).signal("canTransmissionConfirmed");
+            size(2, peerConfirmed);
+            size(2, peerConfirmed.filterEvent([=, i = 1](const MatchContext& c) mutable {
+                return i < 3 && c.event.value == (*peerTrees)[i++];
+            }));
+            auto peerDropped = on(nearMac.c_str()).signal("packetDropped");
+            size(1, peerDropped);
+            size(1, peerDropped.filterEvent([=](const MatchContext& c) {
+                return c.event.treeId == (*peerTrees)[0];
+            }));
+            auto peerDelivery = on(farMac.c_str()).signal("packetSentToUpper");
+            size(2, peerDelivery.filterEvent([=, i = 1](const MatchContext& c) mutable {
+                const auto ind = c.event.packet->findTag<CanInd>();
+                if (!ind || ind->getCanId() != 0x100 || ind->getFrameFormat() != CAN_CBFF || i >= 3)
+                    return false;
+                return c.event.treeId == (*peerTrees)[i++];
+            }));
+            auto recovery = on(dut.c_str()).signal("packetSentToUpper");
+            size(1, recovery);
+            size(1, recovery.filterEvent([=](const MatchContext& c) {
+                const auto ind = c.event.packet->findTag<CanInd>();
+                return ind && ind->getCanId() == 0x100 && ind->getFrameFormat() == CAN_CBFF &&
+                    c.event.treeId == (*peerTrees)[2] && c.event.time == observed->activeStateTime &&
+                    c.event.time > SimTime(3, SIMTIME_MS);
+            }));
+        }
+    }
+    return test.once(on("recLink.dut.can[0].mac").signal("canTransmissionConfirmed").within(deadline));
+}
+
+%activity:
+EV << "iso11898_passive_transitions_and_esi compiled\n";
+
+%file: test.ned
+import rodas.protocoltest.RodasProtocolTester;
+import rodas.node.can.CanNode;
+import rodas.linklayer.can.mac.CanMac;
+
+simple PassiveThresholdMac extends CanMac { @class(PassiveThresholdMac); }
+simple EsiBusObserver extends CanPhaseObserver
+{
+    parameters:
+        @class(EsiBusObserver);
+        @signal[observedEsiBit](type=long);
+        @signal[receiverFlagRequest](type=long);
+}
+
+module PassiveEsiLink
+{
+    submodules:
+        bus: EsiBusObserver;
+        dut: CanNode;
+        nearNode: CanNode;
+        farNode: CanNode;
+    connections:
+        dut.cang[0] <--> bus.port++;
+        nearNode.cang[0] <--> bus.port++;
+        farNode.cang[0] <--> bus.port++;
+}
+
+network PassiveEsiNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        tecLink: PassiveEsiLink;
+        recLink: PassiveEsiLink;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = PassiveEsiNet
+simtime-resolution = ps
+sim-time-limit = 9.1ms
+seed-set = 0
+*.*.bus.enableReceiverTrailerSampling = true
+*.*.bus.nodePositions = "0,10,50"
+*.*.bus.propagationSpeed = 2e8mps
+
+*.*.dut.numApps = 1
+*.*.dut.app[0].sendCount = 2
+*.*.dut.app[0].payloadLength = 8B
+*.*.dut.app[0].fillByte = 0xa5
+*.*.dut.app[0].brs = true
+*.tecLink.dut.app[0].canId = 0x555
+*.tecLink.dut.app[0].frameFormat = "fbff"
+*.tecLink.dut.app[0].startTime = 1ms
+*.tecLink.dut.app[0].sendInterval = 5ms
+*.tecLink.dut.can[0].phy.errorFrameSchedule = "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+
+*.recLink.dut.app[0].canId = 0x15555555
+*.recLink.dut.app[0].frameFormat = "feff"
+*.recLink.dut.app[0].startTime = 2.5ms
+*.recLink.dut.app[0].sendInterval = 4.5ms
+*.recLink.dut.can[0].mac.typename = "PassiveThresholdMac"
+*.recLink.dut.can[0].phy.rxErrorFrameSchedule = "1,2"
+
+*.recLink.nearNode.numApps = 1
+*.recLink.nearNode.can[0].mac.oneShotMode = true
+*.recLink.nearNode.app[0].canId = 0x100
+*.recLink.nearNode.app[0].startTime = 1ms
+*.recLink.nearNode.app[0].sendInterval = 1ms
+*.recLink.nearNode.numApps = 2
+*.recLink.nearNode.app[0].sendCount = 3
+*.tecLink.nearNode.numApps = 1
+*.tecLink.nearNode.app[0].sendCount = 0
+
+*.*.farNode.numApps = 1
+*.*.farNode.app[0].sendCount = 0
+
+%contains: stdout
+PROTOCOLTEST iso11898_passive_transitions_and_esi: PASS

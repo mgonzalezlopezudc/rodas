@@ -1,0 +1,252 @@
+%description:
+ISO 11898-1:2024, 6.6.17.4–5 and 7.3.2. Two Classical CAN contests
+reverse the propagation distances of the losing bidder and a third
+receiver. The central decision stays at the same bit. The analytical
+receiver sampler reads the winning wire image on two different
+sample-point grids. Both receivers contribute ACK and receive the
+winning frame with their respective propagation delays before the
+losing bidder retries its original request.
+
+%includes:
+#include <cmath>
+#include <memory>
+#include <string>
+#include <string_view>
+#include "../../CanPhaseObserver.h"
+#include "ProtocolTest.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+
+%global:
+
+using namespace inet;
+using namespace inet::can;
+using namespace inet::physicallayer;
+using namespace inet::protocoltest;
+
+class ArbitrationPropagationObserver : public CanPhaseObserver
+{
+    void handleMessage(cMessage *msg) override
+    {
+        const auto *signal = dynamic_cast<const CanSignal *>(msg);
+        if (signal && signal->getSignalType() == CAN_SIG_ARB_BID) {
+            const int port = msg->getArrivalGate()->getIndex();
+            auto *packet = check_and_cast<Packet *>(signal->getEncapsulatedPacket());
+            emit(registerSignal(port == 0 ? "losingBid" : "winningBid"), packet);
+        }
+        CanPhaseObserver::handleMessage(msg);
+    }
+};
+Define_Module(ArbitrationPropagationObserver);
+
+Define_ProtocolTestProgram()
+{
+    // SOF through the CRC delimiter. CRC-15 of destuffed SOF through
+    // data for ID 0x554 and byte 0xa5 is 0x67f2. Two dynamic stuff bits
+    // give 44 bits through the CRC sequence. ACK starts at bit 45.
+    constexpr std::string_view wire = "010101010100000100011010010111001111101100101";
+    constexpr int samplesPerPort = wire.size();
+    constexpr int decidingBit = 11;
+    constexpr double deadline = 0.003;
+    const auto bitTime = SimTime(2, SIMTIME_US);
+    const auto ackOffset = 45 * bitTime;
+    const auto receptionOffset = 53 * bitTime; // End of the penultimate EOF bit.
+    const auto retryOffset = 57 * bitTime; // ACK, delimiter, seven EOF and three intermission bits.
+
+    auto at = [](simtime_t time) {
+        return [time](const MatchContext& c) { return c.event.time == time; };
+    };
+    auto frame = [](int id, int byte, std::shared_ptr<long> tree, bool capture = false) {
+        return [=](const MatchContext& c) {
+            const auto header = c.event.packet->peekAtFront<CanFrameHeader>();
+            if (header->getFrameFormat() != CAN_CBFF || header->getCanId() != id || header->getRtr() ||
+                header->getDlc() != 1 || c.event.packet->getDataLength() != header->getChunkLength() + B(1) ||
+                c.event.packet->peekDataAt<BytesChunk>(header->getChunkLength(), B(1))->getBytes().at(0) != byte)
+                return false;
+            if (capture)
+                *tree = c.event.treeId;
+            return *tree >= 0 && c.event.treeId == *tree;
+        };
+    };
+    auto confirmed = [](std::shared_ptr<long> tree) {
+        return [tree](const MatchContext& c) { return *tree >= 0 && c.event.value == *tree; };
+    };
+
+    ProtocolTest test("iso11898_arbitration_propagation");
+    auto guard = [&](int expected, EventPattern pattern) {
+        test.meanwhile(exactlyTimes(expected, pattern.within(deadline)));
+    };
+    auto checkContest = [&](const char *name, simtime_t start, simtime_t loserDelay, simtime_t listenerDelay) {
+        const auto path = [name](const char *suffix) { return on((std::string(name) + suffix).c_str()); };
+        const auto bus = path(".bus");
+        const auto loserMac = path(".loser.can[0].mac");
+        const auto winnerMac = path(".winner.can[0].mac");
+        const auto listenerMac = path(".listener.can[0].mac");
+        const auto loserPhy = path(".loser.can[0].phy");
+        const auto winnerPhy = path(".winner.can[0].phy");
+        const auto winnerTree = std::make_shared<long>(-1);
+        const auto loserTree = std::make_shared<long>(-1);
+
+        guard(1, EventPattern(bus).signal("winningBid"));
+        guard(2, EventPattern(bus).signal("losingBid"));
+        guard(1, EventPattern(bus).signal("winningBid").filterEvent([=](const MatchContext& c) {
+            return c.event.time == start && frame(0x554, 0xa5, winnerTree, true)(c);
+        }));
+        guard(1, EventPattern(bus).signal("losingBid").filterEvent([=](const MatchContext& c) {
+            return c.event.time == start && frame(0x555, 0x5a, loserTree, true)(c);
+        }));
+        guard(1, EventPattern(bus).signal("losingBid").filterEvent([=](const MatchContext& c) {
+            return c.event.time == start + retryOffset && frame(0x555, 0x5a, loserTree)(c);
+        }));
+
+        guard(1, EventPattern(bus).signal("firstDifference"));
+        guard(1, EventPattern(bus).signal("firstDifference").filterValue(-decidingBit).filterEvent(at(start)));
+        guard(2, EventPattern(bus).signal("frameStarter"));
+        guard(1, EventPattern(bus).signal("frameStarter").filterValue(1).filterEvent(at(start)));
+        guard(1, EventPattern(bus).signal("frameStarter").filterValue(0).filterEvent(at(start + retryOffset)));
+        guard(1, EventPattern(loserPhy).signal("canArbitrationSample")
+            .filterValue(4 * decidingBit + 2).filterEvent(at(start)));
+        guard(1, EventPattern(winnerPhy).signal("canArbitrationSample")
+            .filterValue(4 * decidingBit).filterEvent(at(start)));
+        guard(1, EventPattern(loserMac).signal("canArbitrationLost"));
+        guard(1, EventPattern(loserMac).signal("canArbitrationLost").filterEvent(at(start + decidingBit * bitTime)));
+        guard(0, EventPattern(winnerMac).signal("canArbitrationLost"));
+        guard(0, EventPattern(listenerMac).signal("canArbitrationAttempt"));
+
+        // The bus emits an analytical sequence for port 0 and then port 2.
+        // Match every reported level and every local offset, with separate
+        // total counts so a surplus event cannot compensate for a mismatch.
+        const auto levels = EventPattern(bus).signal("canReceiverSample");
+        const auto times = EventPattern(bus).signal("canReceiverSampleTime");
+        guard(2 * samplesPerPort, EventPattern(levels).filterEvent(at(start)));
+        guard(2 * samplesPerPort, EventPattern(times).filterEvent(at(start)));
+        guard(2 * samplesPerPort, EventPattern(levels).filterEvent([=, sample = 0](const MatchContext& c) mutable {
+            if (c.event.time != start || sample >= 2 * samplesPerPort)
+                return false;
+            const int index = sample++;
+            const int port = index < samplesPerPort ? 0 : 2;
+            return c.event.value == 2 * port + (wire[index % samplesPerPort] - '0');
+        }));
+        guard(2 * samplesPerPort, EventPattern(times).filterEvent([=, sample = 0](const MatchContext& c) mutable {
+            if (c.event.time != start || sample >= 2 * samplesPerPort)
+                return false;
+            const int index = sample++;
+            const auto phase = SimTime(index < samplesPerPort ? 1500 : 1625, SIMTIME_NS);
+            const auto expected = (index % samplesPerPort) * bitTime + phase;
+            return std::abs(c.event.value - expected.dbl()) < 0.5e-12;
+        }));
+
+        const auto ackSample = start + ackOffset + SimTime(1500, SIMTIME_NS);
+        for (const int port : {0, 2}) {
+            guard(1, EventPattern(bus).signal("canAckPulseScheduled").filterValue(port).filterEvent(at(start)));
+            guard(1, EventPattern(bus).signal("canAckContributor").filterValue(port).filterEvent(at(ackSample)));
+        }
+        guard(1, EventPattern(bus).signal("canAckSample").filterValue(3).filterEvent(at(ackSample)));
+        guard(1, EventPattern(loserMac).signal("packetReceivedFromLower").filterEvent([=](const MatchContext& c) {
+            return c.event.time == start + receptionOffset + loserDelay && frame(0x554, 0xa5, winnerTree)(c);
+        }));
+        guard(1, EventPattern(listenerMac).signal("packetReceivedFromLower").filterEvent([=](const MatchContext& c) {
+            return c.event.time == start + receptionOffset + listenerDelay && frame(0x554, 0xa5, winnerTree)(c);
+        }));
+        guard(1, EventPattern(winnerMac).signal("packetReceivedFromLower").filterEvent(frame(0x555, 0x5a, loserTree)));
+        guard(1, EventPattern(listenerMac).signal("packetReceivedFromLower").filterEvent(frame(0x555, 0x5a, loserTree)));
+        guard(1, EventPattern(loserMac).signal("packetReceivedFromLower"));
+        guard(1, EventPattern(winnerMac).signal("packetReceivedFromLower"));
+        guard(2, EventPattern(listenerMac).signal("packetReceivedFromLower"));
+        guard(1, EventPattern(winnerMac).signal("canTransmissionConfirmed"));
+        guard(1, EventPattern(loserMac).signal("canTransmissionConfirmed"));
+        guard(1, EventPattern(winnerMac).signal("canTransmissionConfirmed").filterEvent(confirmed(winnerTree)));
+        guard(1, EventPattern(loserMac).signal("canTransmissionConfirmed").filterEvent(confirmed(loserTree)));
+        guard(0, EventPattern(bus).signal("canBusErrorTime"));
+        for (const auto& mac : {winnerMac, loserMac, listenerMac}) {
+            guard(0, EventPattern(mac).signal("canTecChanged"));
+            guard(0, EventPattern(mac).signal("canRecChanged"));
+        }
+    };
+    checkContest("loserNear", SimTime(1, SIMTIME_MS), SimTime(50, SIMTIME_NS), SimTime(250, SIMTIME_NS));
+    checkContest("loserFar", SimTime(2, SIMTIME_MS), SimTime(250, SIMTIME_NS), SimTime(50, SIMTIME_NS));
+    return test;
+}
+
+%activity:
+EV << "iso11898_arbitration_propagation compiled\n";
+
+%file: test.ned
+
+import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
+
+simple ArbitrationPropagationObserver extends CanPhaseObserver
+{
+    @class(ArbitrationPropagationObserver);
+    @signal[losingBid](type=inet::Packet);
+    @signal[winningBid](type=inet::Packet);
+}
+
+module CanArbitrationPropagationLink
+{
+    submodules:
+        bus: ArbitrationPropagationObserver;
+        loser: CanNode;
+        winner: CanNode;
+        listener: CanNode;
+    connections:
+        loser.cang[0] <--> bus.port++;
+        winner.cang[0] <--> bus.port++;
+        listener.cang[0] <--> bus.port++;
+}
+
+network CanArbitrationPropagationNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        loserNear: CanArbitrationPropagationLink;
+        loserFar: CanArbitrationPropagationLink;
+}
+
+%inifile: omnetpp.ini
+
+[General]
+network = CanArbitrationPropagationNet
+simtime-resolution = ps
+sim-time-limit = 3.1ms
+seed-set = 0
+
+*.*.bus.enableControllerMonitoring = true
+*.*.bus.reportArbitrationLossAtBitTime = true
+*.*.bus.enablePropagationDelay = true
+*.*.bus.enableNominalSampling = true
+*.*.bus.enableReceiverTrailerSampling = true
+*.*.bus.arbitrationWindow = 0s
+*.*.bus.nominalBitrate = 500kbps
+*.*.bus.propagationSpeed = 2e8mps
+*.loserNear.bus.nodePositions = "10,0,50"
+*.loserFar.bus.nodePositions = "50,0,10"
+
+*.*.*.can[0].bitrate = 500kbps
+*.*.*.can[0].phy.enableBitTimingCheck = true
+*.*.*.can[0].phy.timeQuanta = 16
+*.*.*.can[0].phy.propSeg = 5
+*.*.listener.can[0].phy.phaseSeg1 = 7
+*.*.listener.can[0].phy.phaseSeg2 = 3
+*.*.*.can[0].phy.phaseSeg1 = 6
+*.*.*.can[0].phy.phaseSeg2 = 4
+*.*.*.can[0].phy.sjw = 2
+*.*.*.numApps = 1
+*.*.listener.app[0].sendCount = 0
+*.*.*.app[0].sendCount = 1
+*.*.*.app[0].frameFormat = "cbff"
+*.*.*.app[0].dlc = 1
+*.*.*.app[0].payloadLength = 1B
+*.*.winner.app[0].canId = 0x554
+*.*.winner.app[0].fillByte = 0xa5
+*.*.loser.app[0].canId = 0x555
+*.*.loser.app[0].fillByte = 0x5a
+*.loserNear.*.app[0].startTime = 1ms
+*.loserFar.*.app[0].startTime = 2ms
+
+%contains: stdout
+PROTOCOLTEST iso11898_arbitration_propagation: PASS
+
+%not-contains: stdout
+PROTOCOLTEST iso11898_arbitration_propagation: FAIL

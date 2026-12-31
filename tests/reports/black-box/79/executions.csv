@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/protocol/can/Iso11898FdSecondarySampleBoundary.test,af42d1c162d6b2f49258ee6171923bd656d47413ab3c03ca75879aa2075b5e86,0,inet native can,MODE=release tests/run-test tests/protocol/can/Iso11898FdSecondarySampleBoundary.test
+debug,tests/protocol/can/Iso11898FdSecondarySampleBoundary.test,af42d1c162d6b2f49258ee6171923bd656d47413ab3c03ca75879aa2075b5e86,0,inet native can,MODE=debug tests/run-test tests/protocol/can/Iso11898FdSecondarySampleBoundary.test

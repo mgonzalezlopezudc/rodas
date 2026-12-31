@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/protocol/flexray/FlexRayMacroticksAcrossChannelLoss.test,41e0eafd9c9829897fe132d12d490a0385105999e907d0edd7ad7cc13489fac6,0,inet native flex,MODE=release tests/run-test tests/protocol/flexray/FlexRayMacroticksAcrossChannelLoss.test
+debug,tests/protocol/flexray/FlexRayMacroticksAcrossChannelLoss.test,41e0eafd9c9829897fe132d12d490a0385105999e907d0edd7ad7cc13489fac6,0,inet native flex,MODE=debug tests/run-test tests/protocol/flexray/FlexRayMacroticksAcrossChannelLoss.test

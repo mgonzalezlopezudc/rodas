@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/module/PlcaShortOpportunity.test,b53cfb6b613a8d6c5f13c075f962232e84a5ecfe2d506a174711a59629ff6057,0,inet native plca,MODE=release tests/run-test tests/module/PlcaShortOpportunity.test
+debug,tests/module/PlcaShortOpportunity.test,b53cfb6b613a8d6c5f13c075f962232e84a5ecfe2d506a174711a59629ff6057,0,inet native plca,MODE=debug tests/run-test tests/module/PlcaShortOpportunity.test

@@ -1,0 +1,232 @@
+%description:
+Exercise a queued participant frame just before, at and just after the
+nominal invalid-beacon deadline, then verify recovery on a valid beacon.
+
+%extraargs: -r 0..2
+
+%file: PlcaShortOpportunityProbe.cc
+#include <vector>
+
+#include <omnetpp.h>
+#include "inet/physicallayer/wired/ethernet/EthernetPlca.h"
+
+using namespace omnetpp;
+using namespace inet::physicallayer;
+
+class PlcaShortOpportunityProbe : public cSimpleModule, public cListener
+{
+    struct DataStart {
+        simtime_t time;
+        simtime_t duration;
+        int64_t signalId;
+        int64_t packetTreeId;
+    };
+
+    EthernetPlca *plca = nullptr;
+    int opportunityBits = 0;
+    int currentId = -1;
+    bool startsBeforeDeadline = false;
+    simtime_t deadline;
+    simtime_t beaconStart;
+    simtime_t recoverySlot;
+    std::vector<std::pair<simtime_t, int>> opportunities;
+    std::vector<simtime_t> syncing, resync, beaconCommands, peerCommits, holds, offers;
+    std::vector<int64_t> offeredPackets;
+    std::vector<int> transmissionKinds;
+    std::vector<DataStart> dataStarts;
+    size_t completedFrames = 0;
+
+    const simsignal_t controlChanged = registerSignal("controlStateChanged");
+    const simsignal_t dataChanged = registerSignal("dataStateChanged");
+    const simsignal_t opportunityChanged = registerSignal("curID");
+    const simsignal_t receiveCommand = registerSignal("rxCmd");
+    const simsignal_t transmitStart = registerSignal("transmissionStarted");
+    const simsignal_t transmitEnd = registerSignal("transmissionEnded");
+    const simsignal_t appSent = registerSignal("packetSent");
+
+    void require(bool condition, const char *description)
+    {
+        if (!condition)
+            throw cRuntimeError("PLCA %d-bit opportunity at %s: %s",
+                                opportunityBits, simTime().str().c_str(), description);
+    }
+
+    void initialize() override
+    {
+        opportunityBits = par("opportunityBits");
+        startsBeforeDeadline = opportunityBits == 39;
+        const auto opportunityDuration = SimTime(opportunityBits * 100, SIMTIME_NS);
+        deadline = SimTime(15, SIMTIME_US);
+        beaconStart = SimTime(startsBeforeDeadline ? 100005 : 30005, SIMTIME_NS);
+        recoverySlot = beaconStart + SimTime(2, SIMTIME_US) + opportunityDuration;
+
+        auto host = getParentModule()->getSubmodule("participant");
+        plca = check_and_cast<EthernetPlca *>(host->getModuleByPath(".eth[0].plca"));
+        auto phy = host->getModuleByPath(".eth[0].phy");
+        for (auto signal : {controlChanged, dataChanged, opportunityChanged, receiveCommand})
+            plca->subscribe(signal, this);
+        phy->subscribe(transmitStart, this);
+        phy->subscribe(transmitEnd, this);
+        host->getModuleByPath(".app[0].io")->subscribe(appSent, this);
+
+        scheduleAt(SimTime(10, SIMTIME_US), new cMessage("carrier without receive command", 1));
+        scheduleAt(SimTime(11, SIMTIME_US), new cMessage("clear carrier", 2));
+        if (startsBeforeDeadline)
+            scheduleAt(SimTime(90, SIMTIME_US), new cMessage("peer COMMIT", 3));
+        scheduleAt(beaconStart - SimTime(5, SIMTIME_NS), new cMessage("valid BEACON", 4));
+    }
+
+    void handleMessage(cMessage *message) override
+    {
+        if (message->isSelfMessage()) {
+            switch (message->getKind()) {
+                case 1:
+                    plca->handleCarrierSenseStart();
+                    break;
+                case 2:
+                    plca->handleCarrierSenseEnd();
+                    break;
+                default:
+                    auto signal = new EthernetSignal(message->getName(), message->getKind() == 3 ? COMMIT : BEACON);
+                    signal->setBitLength(20);
+                    signal->setBitrate(10e6);
+                    signal->setDuration(SimTime(2, SIMTIME_US));
+                    send(signal, SendOptions().transmissionId(signal->getId()).duration(signal->getDuration()), "wire$o");
+                    break;
+            }
+        }
+        delete message;
+    }
+
+    void receiveSignal(cComponent *, simsignal_t signal, intval_t value, cObject *) override
+    {
+        if (simTime() == SIMTIME_ZERO)
+            return;
+        if (signal == controlChanged) {
+            if (value == EthernetPlca::CS_SYNCING)
+                syncing.push_back(simTime());
+            else if (value == EthernetPlca::CS_RESYNC)
+                resync.push_back(simTime());
+        }
+        else if (signal == opportunityChanged) {
+            currentId = value;
+            if (simTime() < recoverySlot || value <= 1)
+                opportunities.emplace_back(simTime(), value);
+        }
+        else if (signal == dataChanged && value == EthernetPlca::DS_HOLD)
+            holds.push_back(simTime());
+        else if (signal == receiveCommand && value == EthernetPlca::CMD_BEACON)
+            beaconCommands.push_back(simTime());
+        else if (signal == receiveCommand && value == EthernetPlca::CMD_COMMIT)
+            peerCommits.push_back(simTime());
+    }
+
+    void receiveSignal(cComponent *, simsignal_t signal, cObject *value, cObject *) override
+    {
+        if (signal == appSent) {
+            offers.push_back(simTime());
+            offeredPackets.push_back(check_and_cast<cPacket *>(value)->getTreeId());
+            return;
+        }
+
+        auto wire = check_and_cast<EthernetSignalBase *>(value);
+        const int kind = wire->getKind();
+        if (signal == transmitStart) {
+            const auto time = startsBeforeDeadline && transmissionKinds.size() < 2 ?
+                              SimTime(14900, SIMTIME_NS) : recoverySlot;
+            require(currentId == 1 && simTime() == time, "unexpected PHY transmission start");
+            transmissionKinds.push_back(kind);
+            if (kind == DATA) {
+                auto packet = check_and_cast<cPacket *>(wire->getEncapsulatedPacket());
+                dataStarts.push_back({simTime(), wire->getDuration(), wire->getId(), packet->getTreeId()});
+            }
+        }
+        else if (kind == DATA) {
+            require(completedFrames < dataStarts.size(), "DATA ended without matching start");
+            const auto& start = dataStarts[completedFrames];
+            require(wire->getId() == start.signalId && simTime() == start.time + start.duration &&
+                    wire->getDuration() == start.duration, "DATA did not end at its original PHY duration");
+            ++completedFrames;
+        }
+    }
+
+    using cListener::finish;
+
+    void finish() override
+    {
+        require(simTime() == SimTime(180, SIMTIME_US), "incomplete observation window");
+        const auto carrierClear = SimTime(11, SIMTIME_US);
+        const auto firstSlot = SimTime(14900, SIMTIME_NS);
+        require(syncing == std::vector<simtime_t>{carrierClear, beaconStart}, "unexpected synchronization");
+        require(resync == std::vector<simtime_t>{deadline}, "expected RESYNC at nominal deadline");
+        require(beaconCommands == std::vector<simtime_t>{beaconStart}, "unexpected BEACON commands");
+        require(peerCommits == (startsBeforeDeadline ? std::vector<simtime_t>{SimTime(90005, SIMTIME_NS)} :
+                                                      std::vector<simtime_t>{}), "unexpected peer COMMIT commands");
+
+        std::vector<std::pair<simtime_t, int>> expected = {{carrierClear, 0}};
+        std::vector<simtime_t> expectedOffers = {SimTime(9, SIMTIME_US)};
+        std::vector<int> expectedKinds;
+        if (startsBeforeDeadline) {
+            expected.emplace_back(firstSlot, 1);
+            expectedOffers.push_back(SimTime(99, SIMTIME_US));
+            expectedKinds = {COMMIT, DATA};
+        }
+        expected.emplace_back(beaconStart + SimTime(2, SIMTIME_US), 0);
+        expected.emplace_back(recoverySlot, 1);
+        expectedKinds.insert(expectedKinds.end(), {COMMIT, DATA});
+        require(opportunities == expected, "unexpected opportunity progression or stale opportunity after timeout");
+        require(offers == expectedOffers && holds == expectedOffers, "each offered frame must reach the hold state");
+        require(transmissionKinds == expectedKinds && completedFrames == offeredPackets.size() &&
+                completedFrames == dataStarts.size(), "missing or extra COMMIT or DATA");
+        for (size_t i = 0; i < completedFrames; ++i)
+            require(dataStarts[i].packetTreeId == offeredPackets[i], "PHY DATA did not carry the offered frame");
+        if (startsBeforeDeadline)
+            require(dataStarts.front().time < deadline && deadline < dataStarts.front().time + dataStarts.front().duration,
+                    "DATA must still be in flight when the nominal deadline expires");
+
+        EV << "PROTOCOLTEST PLCA short transmit opportunity: PASS\n";
+    }
+};
+Define_Module(PlcaShortOpportunityProbe);
+
+%file: test.ned
+import inet.node.ethernet.EthernetMultidropLink;
+import inet.node.ethernet.EthernetPlcaHost;
+
+simple PlcaShortOpportunityProbe
+{
+    parameters:
+        int opportunityBits;
+        @class(::PlcaShortOpportunityProbe);
+    gates:
+        inout wire;
+}
+
+network PlcaShortOpportunityNetwork
+{
+    submodules:
+        participant: EthernetPlcaHost;
+        probe: PlcaShortOpportunityProbe;
+    connections:
+        probe.wire <--> EthernetMultidropLink { length = 1m; } <--> participant.ethg++;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = PlcaShortOpportunityNetwork
+sim-time-limit = 180us
+*.probe.opportunityBits = ${opportunityBits=39,40,41}
+*.participant.eth[0].plca.typename = "rodas.physicallayer.wired.ethernet.ResyncPlca"
+*.participant.eth[0].plca.plca_node_count = 3
+*.participant.eth[0].plca.local_nodeID = 1
+*.participant.eth[0].plca.to_timer_length = ${opportunity=39b,40b,41b ! opportunityBits}
+*.participant.numApps = 1
+*.participant.app[0].typename = "EthernetSourceApp"
+*.participant.app[0].io.interface = "eth0"
+*.participant.app[0].io.remoteAddress = "02-00-00-00-00-99"
+*.participant.app[0].source.packetLength = 8B
+*.participant.app[0].source.initialProductionOffset = 9us
+*.participant.app[0].source.productionInterval = ${offerInterval=90us,1s,1s ! opportunityBits}
+
+%contains: stdout
+PROTOCOLTEST PLCA short transmit opportunity: PASS

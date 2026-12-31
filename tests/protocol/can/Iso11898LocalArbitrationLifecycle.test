@@ -1,0 +1,244 @@
+%description:
+Two identical Classical base frames tie through IDE, which completes
+a run of five dominant bits. The following stuff bit is outside
+arbitration. On a separate link, the last bidder shuts down between
+the two sample points of the deciding bit. The bidder that already
+lost transmits its pending frame, then both nodes bid again after restart.
+
+%includes:
+#include <initializer_list>
+#include <memory>
+#include <string>
+#include <string_view>
+#include "ProtocolTest.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+
+%global:
+using namespace inet;
+using namespace inet::can;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+    ProtocolTest test("iso11898_local_arbitration_lifecycle");
+    const auto start = SimTime(1, SIMTIME_MS);
+    const auto restartContest = SimTime(3, SIMTIME_MS);
+    const auto shutdown = SimTime(1023550, SIMTIME_NS);
+    const auto bitTime = SimTime(2, SIMTIME_US);
+    const auto earlyPhase = SimTime(1500, SIMTIME_NS);
+    const auto latePhase = SimTime(1625, SIMTIME_NS);
+    const auto listenerDelay = SimTime(25, SIMTIME_NS);
+    const auto peerDelay = SimTime(50, SIMTIME_NS);
+    const auto receiveOffset = SimTime(106, SIMTIME_US);
+    const auto retryOffset = SimTime(114, SIMTIME_US);
+    auto count = [&](int expected, EventPattern pattern) {
+        test.meanwhile(exactlyTimes(expected, pattern.within(0.0035)));
+    };
+    auto at = [](simtime_t time) {
+        return [time](const MatchContext& c) { return c.event.time == time; };
+    };
+    auto checkTimes = [&](EventPattern pattern, std::initializer_list<simtime_t> times) {
+        count(times.size(), pattern);
+        for (const auto& time : times)
+            count(1, EventPattern(pattern).filterEvent(at(time)));
+    };
+    auto signal = [](const char *link, const char *path, const char *name) {
+        return on((std::string(link) + "." + path).c_str()).signal(name);
+    };
+    auto mac = [&](const char *link, const char *node, const char *name) {
+        return signal(link, (std::string(node) + ".can[0].mac").c_str(), name);
+    };
+    auto phySamples = [&](const char *link, const char *node) {
+        return signal(link, (std::string(node) + ".can[0].phy").c_str(), "canArbitrationSample");
+    };
+    auto checkSamples = [&](EventPattern pattern, std::string_view driven, simtime_t sof, simtime_t phase,
+                            bool loseLast = false) {
+        for (size_t i = 0; i < driven.size(); ++i) {
+            const int drive = driven[i] - '0';
+            const int read = loseLast && i + 1 == driven.size() ? 0 : drive;
+            count(1, EventPattern(pattern).filterValue(4 * i + 2 * drive + read)
+                .filterEvent(at(sof + i * bitTime + phase)));
+        }
+    };
+    auto frame = [](const MatchContext& c, int id, int byte) {
+        const auto header = c.event.packet->peekAtFront<CanFrameHeader>();
+        return header->getFrameFormat() == CAN_CBFF && header->getCanId() == id && !header->getRtr() &&
+            header->getDlc() == 1 && c.event.packet->getDataLength() == header->getChunkLength() + B(1) &&
+            c.event.packet->peekDataAt<BytesChunk>(header->getChunkLength(), B(1))->getBytes().at(0) == byte;
+    };
+    auto transmit = [&](const char *link, const char *node, int app, int id, int byte,
+                        simtime_t offered, simtime_t won) {
+        auto tree = std::make_shared<long>(-1);
+        count(1, signal(link, (std::string(node) + ".app[" + std::to_string(app) + "]").c_str(), "packetSent")
+            .filterEvent([=](const MatchContext& c) {
+                if (c.event.time != offered)
+                    return false;
+                *tree = c.event.treeId;
+                return true;
+            }));
+        count(1, mac(link, node, "packetSentToLower").filterEvent([=](const MatchContext& c) {
+            return c.event.time == won && *tree >= 0 && c.event.treeId == *tree && frame(c, id, byte);
+        }));
+        count(1, mac(link, node, "canTransmissionConfirmed").filterEvent([=](const MatchContext& c) {
+            return c.event.time > won && *tree >= 0 && c.event.value == *tree;
+        }));
+        return tree;
+    };
+    auto receive = [&](const char *link, const char *node, simtime_t time, int id, int byte,
+                       std::shared_ptr<long> tree, std::shared_ptr<long> other = {}) {
+        count(1, mac(link, node, "packetReceivedFromLower").filterEvent([=](const MatchContext& c) {
+            return c.event.time == time && *tree >= 0 &&
+                (c.event.treeId == *tree || (other && *other >= 0 && c.event.treeId == *other)) && frame(c, id, byte);
+        }));
+    };
+
+    // SOF, 0x008 MSB first, RTR and IDE. The stuff bit after the
+    // first five dominant bits is included. IDE completes another run
+    // of five, with the following stuff bit assigned to the control phase.
+    constexpr std::string_view tiedPrefix = "000001000100000";
+    const auto tieWon = start + 14 * bitTime + latePhase;
+    for (const bool early : {true, false}) {
+        const auto node = early ? "early" : "late";
+        const auto samples = phySamples("tie", node);
+        count(tiedPrefix.size(), samples);
+        checkSamples(samples, tiedPrefix, start, early ? earlyPhase : latePhase);
+        checkTimes(mac("tie", node, "canArbitrationAttempt"), {start});
+        checkTimes(mac("tie", node, "canArbitrationWon"), {tieWon});
+        count(0, mac("tie", node, "canArbitrationLost"));
+        count(0, mac("tie", node, "packetReceivedFromLower"));
+        count(1, mac("tie", node, "packetSentToLower"));
+        count(1, mac("tie", node, "canTransmissionConfirmed"));
+    }
+    const auto tieEarly = transmit("tie", "early", 0, 0x008, 0xa5, start, tieWon);
+    const auto tieLate = transmit("tie", "late", 0, 0x008, 0xa5, start, tieWon);
+    count(1, mac("tie", "listener", "packetReceivedFromLower"));
+    receive("tie", "listener", start + receiveOffset, 0x008, 0xa5, tieEarly, tieLate);
+    const auto tieAck = signal("tie", "bus", "canAckContributor");
+    const auto ackSlot = start + 45 * bitTime;
+    count(2, tieAck);
+    checkTimes(EventPattern(tieAck).filterValue(2), {ackSlot + earlyPhase, ackSlot + latePhase});
+
+    // The early node bids 0x555 and loses to 0x554 at the last ID bit.
+    // Once the last bidder withdraws, the early node can bid immediately.
+    const auto firstLoss = start + 11 * bitTime + earlyPhase;
+    const auto nextLoss = restartContest + 11 * bitTime + earlyPhase;
+    const auto nextWin = restartContest + 11 * bitTime + latePhase;
+    const auto nextRetry = restartContest + retryOffset;
+    const auto earlySamples = phySamples("withdraw", "early");
+    const auto lateSamples = phySamples("withdraw", "late");
+    count(24, earlySamples);
+    count(23, lateSamples);
+    checkSamples(earlySamples, "010101010101", start, earlyPhase, true);
+    checkSamples(lateSamples, "01010101010", start, latePhase);
+    checkSamples(earlySamples, "010101010101", restartContest, earlyPhase, true);
+    checkSamples(lateSamples, "010101010100", restartContest, latePhase);
+    checkTimes(mac("withdraw", "early", "canArbitrationAttempt"), {start, shutdown, restartContest, nextRetry});
+    checkTimes(mac("withdraw", "late", "canArbitrationAttempt"), {start, restartContest});
+    checkTimes(mac("withdraw", "early", "canArbitrationLost"), {firstLoss, nextLoss});
+    count(0, mac("withdraw", "late", "canArbitrationLost"));
+    checkTimes(mac("withdraw", "early", "canArbitrationWon"), {shutdown, nextRetry});
+    checkTimes(mac("withdraw", "late", "canArbitrationWon"), {nextWin});
+    for (const auto name : {"packetSentToLower", "canTransmissionConfirmed"}) {
+        count(2, mac("withdraw", "early", name));
+        count(1, mac("withdraw", "late", name));
+    }
+    const auto earlyRetry = transmit("withdraw", "early", 0, 0x555, 0x5a, start, shutdown);
+    const auto earlyAfterRestart = transmit("withdraw", "early", 1, 0x555, 0x5a, restartContest, nextRetry);
+    const auto lateAfterRestart = transmit("withdraw", "late", 1, 0x554, 0xa5, restartContest, nextWin);
+    count(1, mac("withdraw", "early", "packetReceivedFromLower"));
+    count(1, mac("withdraw", "late", "packetReceivedFromLower"));
+    count(3, mac("withdraw", "listener", "packetReceivedFromLower"));
+    receive("withdraw", "early", restartContest + receiveOffset + peerDelay, 0x554, 0xa5, lateAfterRestart);
+    receive("withdraw", "late", nextRetry + receiveOffset + peerDelay, 0x555, 0x5a, earlyAfterRestart);
+    receive("withdraw", "listener", shutdown + receiveOffset + listenerDelay, 0x555, 0x5a, earlyRetry);
+    receive("withdraw", "listener", restartContest + receiveOffset + listenerDelay, 0x554, 0xa5, lateAfterRestart);
+    receive("withdraw", "listener", nextRetry + receiveOffset + listenerDelay, 0x555, 0x5a, earlyAfterRestart);
+    for (const auto link : {"tie", "withdraw"})
+        count(0, signal(link, "bus", "canBusErrorTime"));
+    return test;
+}
+
+%activity:
+EV << "iso11898_local_arbitration_lifecycle compiled\n";
+
+%file: test.ned
+import inet.common.scenario.ScenarioManager;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+import rodas.protocoltest.RodasProtocolTester;
+
+module CanLocalLifecycleLink
+{
+    submodules:
+        bus: CanBus;
+        early: CanNode;
+        late: CanNode;
+        listener: CanNode;
+    connections:
+        early.cang[0] <--> bus.port++;
+        late.cang[0] <--> bus.port++;
+        listener.cang[0] <--> bus.port++;
+}
+
+network CanLocalArbitrationLifecycleNet
+{
+    submodules:
+        scenarioManager: ScenarioManager;
+        protocolTester: RodasProtocolTester;
+        tie: CanLocalLifecycleLink;
+        withdraw: CanLocalLifecycleLink;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = CanLocalArbitrationLifecycleNet
+simtime-resolution = ps
+sim-time-limit = 3.501ms
+seed-set = 0
+
+*.scenarioManager.script = xml("<scenario><at t='1.02355ms'><shutdown module='withdraw.late'/></at><at t='2ms'><startup module='withdraw.late'/></at></scenario>")
+*.withdraw.late.hasStatus = true
+
+*.*.bus.enableControllerMonitoring = true
+*.*.bus.enableLocalArbitration = true
+*.*.bus.enablePropagationDelay = true
+*.*.bus.enableNominalSampling = true
+*.*.bus.enableReceiverTrailerSampling = true
+*.*.bus.arbitrationWindow = 0s
+*.*.bus.nominalBitrate = 500kbps
+*.*.bus.propagationSpeed = 2e8mps
+*.*.bus.nodePositions = "0,10,5"
+
+*.*.*.can[0].bitrate = 500kbps
+*.*.*.can[0].phy.enableBitTimingCheck = true
+*.*.*.can[0].phy.timeQuanta = 16
+*.*.*.can[0].phy.propSeg = 5
+*.*.late.can[0].phy.phaseSeg1 = 7
+*.*.late.can[0].phy.phaseSeg2 = 3
+*.*.*.can[0].phy.phaseSeg1 = 6
+*.*.*.can[0].phy.phaseSeg2 = 4
+*.*.*.can[0].phy.sjw = 2
+
+*.*.listener.numApps = 1
+*.withdraw.*.numApps = 2
+*.tie.*.numApps = 1
+*.*.listener.app[0].sendCount = 0
+*.*.*.app[*].sendCount = 1
+*.*.*.app[1].receiveEnabled = false
+*.*.*.app[*].frameFormat = "cbff"
+*.*.*.app[*].dlc = 1
+*.*.*.app[*].payloadLength = 1B
+*.tie.*.app[0].canId = 0x008
+*.withdraw.early.app[*].canId = 0x555
+*.withdraw.early.app[*].fillByte = 0x5a
+*.withdraw.late.app[*].canId = 0x554
+*.*.*.app[*].fillByte = 0xa5
+*.*.*.app[0].startTime = 1ms
+*.withdraw.*.app[1].startTime = 3ms
+
+%contains: stdout
+PROTOCOLTEST iso11898_local_arbitration_lifecycle: PASS
+
+%not-contains: stdout
+PROTOCOLTEST iso11898_local_arbitration_lifecycle: FAIL

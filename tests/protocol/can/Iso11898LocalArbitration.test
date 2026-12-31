@@ -1,0 +1,167 @@
+%description:
+Two simultaneous Classical base contenders sample the propagated bus at
+different phases. Swap identifier assignments and vary distance. Two
+additional links deliberately exceed the propagation budget to distinguish
+a delayed SOF edge from a comparison of the current identifier bits.
+
+%includes:
+#include <string>
+#include "ProtocolTest.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+
+%global:
+using namespace inet;
+using namespace inet::can;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+    ProtocolTest test("iso11898_local_arbitration");
+    auto guard = [&](int count, EventPattern pattern) {
+        test.meanwhile(exactlyTimes(count, pattern.within(0.002025)));
+    };
+    auto at = [](simtime_t time) {
+        return [time](const MatchContext& c) { return c.event.time == time; };
+    };
+    auto contest = [&](const char *name, bool lowFirst, int delayNs, bool boundary) {
+        const auto start = SimTime(boundary ? 2 : 1, SIMTIME_MS);
+        const auto path = [name](const char *suffix) { return on((std::string(name) + suffix).c_str()); };
+        const auto bus = path(".bus");
+        const auto earlyMac = path(".early.can[0].mac");
+        const auto lateMac = path(".late.can[0].mac");
+        const auto earlyPhy = path(".early.can[0].phy");
+        const auto latePhy = path(".late.can[0].phy");
+        const auto earlyPhase = SimTime(1500, SIMTIME_NS);
+        const auto latePhase = SimTime(1625, SIMTIME_NS);
+        const auto bit = SimTime(2, SIMTIME_US);
+        // IDs 0x554 and 0x555 share the first ten identifier bits.
+        // On the 1501 ns link the early sample of bit 1 still sees SOF.
+        const bool staleSof = delayNs > 1500;
+        const int decision = staleSof ? 1 : 11;
+        const bool earlyLoses = staleSof || !lowFirst;
+        const auto loser = earlyLoses ? earlyMac : lateMac;
+        const auto winner = earlyLoses ? lateMac : earlyMac;
+        for (const auto& mac : {earlyMac, lateMac})
+            guard(1, EventPattern(mac).signal("canArbitrationAttempt").filterEvent(at(start)));
+        for (bool early : {true, false}) {
+            const auto samples = EventPattern(early ? earlyPhy : latePhy).signal("canArbitrationSample");
+            guard(decision + 1, samples);
+            for (int i = 0; i <= decision; ++i) {
+                // SOF at index zero. Neither identifier prefix needs stuffing.
+                const int id = early == lowFirst ? 0x554 : 0x555;
+                const int drive = i == 0 ? 0 : (id >> (11 - i)) & 1;
+                const int monitored = i == decision && early == earlyLoses ? 0 : drive;
+                guard(1, EventPattern(samples).filterValue(4 * i + 2 * drive + monitored)
+                    .filterEvent(at(start + i * bit + (early ? earlyPhase : latePhase))));
+            }
+        }
+        guard(1, EventPattern(loser).signal("canArbitrationLost"));
+        guard(1, EventPattern(loser).signal("canArbitrationLost")
+            .filterEvent(at(start + decision * bit + (earlyLoses ? earlyPhase : latePhase))));
+        guard(0, EventPattern(winner).signal("canArbitrationLost"));
+        guard(1, EventPattern(winner).signal("canArbitrationWon"));
+        guard(1, EventPattern(winner).signal("canArbitrationWon").filterEvent(at(start + decision * bit + latePhase)));
+        guard(boundary ? 0 : 1, EventPattern(loser).signal("canArbitrationWon"));
+        if (boundary)
+            return;
+
+        // For ID 0x554 with one byte 0xa5 the ACK slot starts at bit 45.
+        const auto ack = start + 45 * bit + (earlyLoses ? latePhase : earlyPhase);
+        guard(1, EventPattern(bus).signal("canAckContributor").filterValue(earlyLoses ? 0 : 1).filterEvent(at(ack)));
+        const auto reception = start + 53 * bit + SimTime(delayNs, SIMTIME_NS);
+        guard(1, EventPattern(loser).signal("packetReceivedFromLower"));
+        guard(1, EventPattern(loser).signal("packetReceivedFromLower").filterEvent([=](const MatchContext& c) {
+            const auto header = c.event.packet->peekAtFront<CanFrameHeader>();
+            return c.event.time == reception && header->getFrameFormat() == CAN_CBFF && header->getCanId() == 0x554;
+        }));
+        guard(2, EventPattern(loser).signal("canArbitrationAttempt"));
+        guard(1, EventPattern(loser).signal("canArbitrationAttempt").filterEvent(at(start + 57 * bit)));
+        guard(1, EventPattern(winner).signal("canArbitrationAttempt"));
+        guard(1, EventPattern(loser).signal("canTransmissionConfirmed"));
+        guard(1, EventPattern(winner).signal("canTransmissionConfirmed"));
+        guard(0, EventPattern(bus).signal("canBusErrorTime"));
+    };
+    contest("nearLink", true, 50, false);
+    contest("farLink", false, 250, false);
+    contest("onEdge", true, 1500, true);
+    contest("pastEdge", true, 1501, true);
+    return test;
+}
+
+%activity:
+EV << "iso11898_local_arbitration compiled\n";
+
+%file: test.ned
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+import rodas.protocoltest.RodasProtocolTester;
+
+module CanLocalContest
+{
+    submodules:
+        bus: CanBus;
+        early: CanNode;
+        late: CanNode;
+    connections:
+        early.cang[0] <--> bus.port++;
+        late.cang[0] <--> bus.port++;
+}
+
+network CanLocalArbitrationNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        nearLink: CanLocalContest;
+        farLink: CanLocalContest;
+        onEdge: CanLocalContest;
+        pastEdge: CanLocalContest;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = CanLocalArbitrationNet
+simtime-resolution = ps
+sim-time-limit = 2.026ms
+seed-set = 0
+
+*.*.bus.enableControllerMonitoring = true
+*.*.bus.enableLocalArbitration = true
+*.*.bus.enablePropagationDelay = true
+*.*.bus.enableNominalSampling = true
+*.*.bus.enableReceiverTrailerSampling = true
+*.*.bus.arbitrationWindow = 0s
+*.*.bus.nominalBitrate = 500kbps
+*.*.bus.propagationSpeed = 2e8mps
+*.nearLink.bus.nodePositions = "0,10"
+*.farLink.bus.nodePositions = "0,50"
+*.onEdge.bus.nodePositions = "0,300"
+*.pastEdge.bus.nodePositions = "0,300.2"
+
+*.*.*.can[0].bitrate = 500kbps
+*.*.*.can[0].phy.enableBitTimingCheck = true
+*.*.*.can[0].phy.timeQuanta = 16
+*.*.*.can[0].phy.propSeg = 5
+*.*.early.can[0].phy.phaseSeg1 = 6
+*.*.early.can[0].phy.phaseSeg2 = 4
+*.*.late.can[0].phy.phaseSeg1 = 7
+*.*.late.can[0].phy.phaseSeg2 = 3
+*.*.*.can[0].phy.sjw = 2
+*.*.*.numApps = 1
+*.*.*.app[0].sendCount = 1
+*.*.*.app[0].frameFormat = "cbff"
+*.*.*.app[0].dlc = 1
+*.*.*.app[0].payloadLength = 1B
+*.*.*.app[0].fillByte = 0xa5
+*.farLink.early.app[0].canId = 0x555
+*.farLink.late.app[0].canId = 0x554
+*.*.early.app[0].canId = 0x554
+*.*.late.app[0].canId = 0x555
+*.nearLink.*.app[0].startTime = 1ms
+*.farLink.*.app[0].startTime = 1ms
+*.*.*.app[0].startTime = 2ms
+
+%contains: stdout
+PROTOCOLTEST iso11898_local_arbitration: PASS
+
+%not-contains: stdout
+PROTOCOLTEST iso11898_local_arbitration: FAIL

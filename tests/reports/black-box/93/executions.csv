@@ -1,0 +1,11 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/misc/cellular/check_pool_transition.py,65c1f737dbbaa0caf89791069099d45ae489b408d3f40f7c7b6c64833550f089,0,inet launcher pc5,python3 tests/misc/cellular/check_pool_transition.py --mode release
+release,tests/misc/cellular/check_pc5_28.py,210e4bc1c98e059f6fba0affcdd8ddb95930d42cd38f7605dc43fdd6a2004955,0,inet launcher pc5,python3 tests/misc/cellular/check_pc5_28.py --mode release
+release,tests/misc/cellular/check_pc5_29.py,184ee655f07170ef2eb4739e7fcfcb1fe1c013e4d52af127f0e2f55dad97b1be,0,inet launcher pc5,python3 tests/misc/cellular/check_pc5_29.py --mode release
+release,tests/misc/cellular/check_pc5_30.py,9a234d2305e3c3b5fda3a01f22ad8537779cba8ef0aba0994b6482f2b8a523ce,0,inet launcher pc5,python3 tests/misc/cellular/check_pc5_30.py --mode release
+release,tests/misc/cellular/check_pc5_messages.py,d5ee8d8bab8b68465fbb152f781be5d425610cadfbf0f971954ba98e2970d706,0,inet launcher pc5,python3 tests/misc/cellular/check_pc5_messages.py --mode release
+release,tests/misc/cellular/check_window.py,f02548602984feb117806ccdc81bbc3c16fc86fd6ec694311f3d8194163743f8,0,inet launcher pc5,python3 tests/misc/cellular/check_window.py --mode release
+release,tests/misc/cellular/check_sidelink.py,0908caa0b3a1f387e10fccb5cde07c3cb061c9d8a116af54c8bdfe70730db8d5,0,inet launcher pc5,python3 tests/misc/cellular/check_sidelink.py --mode release
+debug,tests/misc/cellular/check_pool_transition.py,65c1f737dbbaa0caf89791069099d45ae489b408d3f40f7c7b6c64833550f089,0,inet launcher pc5,python3 tests/misc/cellular/check_pool_transition.py --mode debug
+release,tests/misc/cellular/check_pool_coverage.py,f1333f7e8536db5a514aecc3a399ae52a2d97c263648257a7f0cb437c2a185d2,0,inet launcher pc5,python3 tests/misc/cellular/check_pool_coverage.py --mode release
+debug,tests/misc/cellular/check_pool_coverage.py,f1333f7e8536db5a514aecc3a399ae52a2d97c263648257a7f0cb437c2a185d2,0,inet launcher pc5,python3 tests/misc/cellular/check_pool_coverage.py --mode debug

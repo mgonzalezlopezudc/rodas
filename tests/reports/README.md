@@ -1,6 +1,16 @@
 # Independent test reviews
 
+[CAN](black-box/99/README.md) checks extended identifiers, mixed formats and delayed arbitration samples. [FlexRay](black-box/100/README.md) accepts both signed startup limits and rejects a deviation one tick beyond either limit. [TSN](black-box/101/README.md) tracks two streams with overlapping sequence numbers through an Ethernet MAC. [PC5](black-box/102/README.md) changes the receive map independently of transmit selection and exercises exceptional resources when sensing is unavailable.
+
+[Local CAN arbitration](black-box/94/README.md) now samples propagated bids and handles [ties and shutdown](black-box/98/README.md). [FlexRay](black-box/95/README.md) distinguishes one startup identity from two during passive recovery. [TSN](black-box/96/README.md) checks R-tag decoding across sequence wrap and at timer expiry. [PC5](black-box/97/README.md) applies encoded common and dedicated time maps and reuses a stored map across cells.
+
+[CAN arbitration](black-box/90/README.md) reverses receiver delivery order when distances swap, while the central decision stays fixed. [FlexRay](black-box/91/README.md) combines oscillator changes with six cycles of complete channel loss. [TSN recovery](black-box/92/README.md) checks sequence wrap and timer reloads after discards. [PC5](black-box/93/README.md) now distinguishes target-carrier coverage from configuration supplied on another carrier.
+
+[CAN FD feedback](black-box/89/README.md) now reports the final CRC comparison and its reaction across the delimiter. [Passive-state tests](black-box/84/README.md) check both error counters and the transmitted error state indicator. [FlexRay](black-box/85/README.md) checks macrotick placement through channel loss. Ethernet checks cover [short PLCA opportunities](black-box/86/README.md) and [late redundant frames](black-box/87/README.md). [PC5](black-box/88/README.md) retains the prior time pool during scripted acquisition.
+
 [Review 83](black-box/83/README.md) checks vector recovery at the forward window boundary and after a timeout. [Review 77](black-box/77/README.md) identifies six unsupported Group C payloads across four ETSI message types.
+
+[CAN FD frame validity](black-box/82/README.md) now covers all 16 data length codes in both FD formats with BRS set. A dominant final EOF bit permits reception while preventing sender confirmation. Separate reviews cover [five arbitration boundaries](black-box/78/README.md) and [secondary sample timing](black-box/79/README.md). FlexRay checks cover [changing oscillator drift](black-box/80/README.md) and [both rate limits](black-box/81/README.md).
 
 **[RODAS PLCA participants recover after invalid carrier and stop at opportunity 255](black-box/76/README.md).** The edge example selects the new participant. The [CAN review](black-box/74/README.md) checks extended-format arbitration and retry, and the [FlexRay review](black-box/75/README.md) checks the positive rate limit under drift.
 

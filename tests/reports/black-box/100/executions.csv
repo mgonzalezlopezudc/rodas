@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/protocol/flexray/FlexRayStartupAcceptanceLimits.test,e1ce9d4a06399fc2f0ebdf2eba7b1fa60ec891bdff68cabd1d846600326dc352,0,inet native flex,MODE=release tests/run-test tests/protocol/flexray/FlexRayStartupAcceptanceLimits.test
+debug,tests/protocol/flexray/FlexRayStartupAcceptanceLimits.test,e1ce9d4a06399fc2f0ebdf2eba7b1fa60ec891bdff68cabd1d846600326dc352,0,inet native flex,MODE=debug tests/run-test tests/protocol/flexray/FlexRayStartupAcceptanceLimits.test

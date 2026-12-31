@@ -16,7 +16,14 @@ simple Mode2Pool extends SimpleModule
         string destinationMobility = default("^.rear.mobility");
 
         int numerology = default(0); // 0, 1 or 2. Slot offsets use the selected clock.
+        // Scripted acquisition on one carrier. Switch maps between slot transactions.
+        // "acquiring" keeps the last applied pool until the new source is selected.
+        string poolSource @mutable = default("preconfigured");
+        // "network" accepts decoded scan and segment events after startup.
+        string networkObservation @mutable = default("");
         string poolBitmap = default("11101");
+        string commonPoolBitmap = default("");
+        string dedicatedPoolBitmap = default("");
         string unavailableSlots = default(""); // S-SSB and non-SL slot indices in a 10,240 ms cycle.
         int subchannels = default(2);
         string rrcPoolUper = default(""); // Restricted SL-ResourcePool-r16 UPER overrides subchannels.

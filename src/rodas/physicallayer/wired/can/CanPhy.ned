@@ -62,6 +62,9 @@ simple CanPhy extends SimpleModule like ICanPhy
         double fdDataSamplePoint = default(0.75); // fractional CAN FD data-phase sample point position within a data bit time
         double transceiverLoopDelay @unit(s) = default(0s); // physical delay from local transmit output to local receive input
         bool enableTransmitterDelayCompensation = default(false); // enable Secondary Sample Point (SSP) Transmitter Delay Compensation in FD/XL data phases
+        // Invert only the local SSP observation of this encoded bit on each
+        // switched FD attempt. Index 0 is SOF and -1 disables the fault.
+        int fdFeedbackFaultBit = default(-1);
         int fdSspOffset = default(-1); // CAN FD secondary sample offset in minimum data TQ (-1 uses the normal data sample offset)
         int xlSspOffset = default(-1); // CAN XL secondary sample offset in minimum data TQ (-1 uses the normal data sample offset)
         // Bit comparisons encode 4 * wire index + 2 * driven level + sampled level.

@@ -1,6 +1,16 @@
 # RODAS test status and quality
 
+[CAN](reports/black-box/99/README.md) checks extended identifiers, mixed formats and delayed arbitration samples. [FlexRay](reports/black-box/100/README.md) accepts both signed startup limits and rejects a deviation one tick beyond either limit. [TSN](reports/black-box/101/README.md) tracks two streams with overlapping sequence numbers through an Ethernet MAC. [PC5](reports/black-box/102/README.md) changes the receive map independently of transmit selection and exercises exceptional resources when sensing is unavailable.
+
+[Local CAN arbitration](reports/black-box/94/README.md) now samples propagated bids and handles [ties and shutdown](reports/black-box/98/README.md). [FlexRay](reports/black-box/95/README.md) distinguishes one startup identity from two during passive recovery. [TSN](reports/black-box/96/README.md) checks R-tag decoding across sequence wrap and at timer expiry. [PC5](reports/black-box/97/README.md) applies encoded common and dedicated time maps and reuses a stored map across cells.
+
+[CAN arbitration](reports/black-box/90/README.md) reverses receiver delivery order when distances swap, while the central decision stays fixed. [FlexRay](reports/black-box/91/README.md) combines oscillator changes with six cycles of complete channel loss. [TSN recovery](reports/black-box/92/README.md) checks sequence wrap and timer reloads after discards. [PC5](reports/black-box/93/README.md) now distinguishes target-carrier coverage from configuration supplied on another carrier.
+
+[CAN FD feedback](reports/black-box/89/README.md) now reports the final CRC comparison and its reaction across the delimiter. [Passive-state tests](reports/black-box/84/README.md) check both error counters and the transmitted error state indicator. [FlexRay](reports/black-box/85/README.md) checks macrotick placement through channel loss. Ethernet checks cover [short PLCA opportunities](reports/black-box/86/README.md) and [late redundant frames](reports/black-box/87/README.md). [PC5](reports/black-box/88/README.md) retains the prior time pool during scripted acquisition.
+
 [Review 83](reports/black-box/83/README.md) checks vector recovery at the forward window boundary and after a timeout. [Review 77](reports/black-box/77/README.md) identifies six unsupported Group C payloads across four ETSI message types.
+
+[CAN FD frame validity](reports/black-box/82/README.md) now covers all 16 data length codes in both FD formats with BRS set. A dominant final EOF bit permits reception while preventing sender confirmation. Separate reviews cover [five arbitration boundaries](reports/black-box/78/README.md) and [secondary sample timing](reports/black-box/79/README.md). FlexRay checks cover [changing oscillator drift](reports/black-box/80/README.md) and [both rate limits](reports/black-box/81/README.md).
 
 **[RODAS PLCA participants recover after invalid carrier and stop at opportunity 255](reports/black-box/76/README.md).** The edge example selects the new participant. The [CAN review](reports/black-box/74/README.md) checks extended-format arbitration and retry, and the [FlexRay review](reports/black-box/75/README.md) checks the positive rate limit under drift.
 
@@ -101,16 +111,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**162 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
+**185 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
-| Supported | 47 | 379 |
-| Regression | 213 | 982 |
-| Mixed | 101 | — |
+| Supported | 51 | 427 |
+| Regression | 215 | 1013 |
+| Mixed | 118 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **368** | **1368** |
+| **Total** | **391** | **1447** |
 
 ## Open claims
 
@@ -200,14 +210,14 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`showcases/wireless/itsg5/replay`](#showcaseswirelessitsg5replay) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`showcases/wireless/itsg5/salzburg`](#showcaseswirelessitsg5salzburg) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests`](#tests) | 1 | 0 | 1 | 0 | 0 | 0 |
-| [`tests/misc/automotive`](#testsmiscautomotive) | 11 | 1 | 10 | 0 | 0 | 0 |
-| [`tests/misc/cellular`](#testsmisccellular) | 10 | 1 | 8 | 1 | 0 | 0 |
+| [`tests/misc/automotive`](#testsmiscautomotive) | 12 | 2 | 10 | 0 | 0 | 0 |
+| [`tests/misc/cellular`](#testsmisccellular) | 14 | 2 | 8 | 4 | 0 | 0 |
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/someip`](#testsmiscsomeip) | 4 | 3 | 0 | 1 | 0 | 0 |
 | [`tests/misc/sumo`](#testsmiscsumo) | 32 | 0 | 31 | 1 | 0 | 0 |
-| [`tests/module`](#testsmodule) | 28 | 1 | 24 | 3 | 0 | 0 |
-| [`tests/protocol/can`](#testsprotocolcan) | 44 | 6 | 9 | 29 | 0 | 0 |
-| [`tests/protocol/flexray`](#testsprotocolflexray) | 72 | 28 | 28 | 16 | 0 | 0 |
+| [`tests/module`](#testsmodule) | 32 | 2 | 25 | 5 | 0 | 0 |
+| [`tests/protocol/can`](#testsprotocolcan) | 53 | 7 | 10 | 36 | 0 | 0 |
+| [`tests/protocol/flexray`](#testsprotocolflexray) | 77 | 28 | 28 | 21 | 0 | 0 |
 | [`tests/protocol/isotp`](#testsprotocolisotp) | 15 | 2 | 8 | 3 | 0 | 2 |
 | [`tests/protocol/itsg5`](#testsprotocolitsg5) | 15 | 0 | 4 | 8 | 0 | 3 |
 | [`tests/protocol/itsg5/vanetza`](#testsprotocolitsg5vanetza) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -498,6 +508,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [check_tsn29.py](misc/automotive/check_tsn29.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Bidirectional VLAN admission for untagged, priority tagged, and VLAN 10 frames |
 | [check_tsn_boundaries.py](misc/automotive/check_tsn_boundaries.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Measure primary receipt expiry after three updates with two timeout counts and check recovery |
 | [check_vector_recovery.py](misc/automotive/check_vector_recovery.py) | gpt-6.2-sol | Supported | 2 | 0 | 0 | Pass the inclusive +2 forward boundary and discard both copies at +3 and +4 with a two-position shared recovery history and no intervening reset |
+| [check_vector_reordering.py](misc/automotive/check_vector_reordering.py) | gpt-6.2-sol | Supported | 2 | 0 | 0 | Shared vector recovery accepts an unseen older frame inside the negative history boundary and rejects it at the boundary |
 | [test_emergency_replay.py](misc/automotive/test_emergency_replay.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | At three seek times the replay controls show the most recent speed, visibility and queue depth and count non-null acceptances through the selected time. |
 
 ### `tests/misc/cellular`
@@ -511,6 +522,10 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [check_pc5_30.py](misc/cellular/check_pc5_30.py) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | Bounded two-resource SCI fields |
 | [check_pc5_capacity_table.py](misc/cellular/check_pc5_capacity_table.py) | gpt-6.1-terra | Regression | 0 | 1 | 0 | Compare stored capacities against a native fixed-pool query |
 | [check_pc5_messages.py](misc/cellular/check_pc5_messages.py) | gpt-6.2-sol | Supported | 1 | 0 | 0 | Bounded PC5-S request accept and reject bytes |
+| [check_pool_coverage.py](misc/cellular/check_pool_coverage.py) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | The shared selector distinguishes target-carrier coverage from inter-carrier provisioning in decoded cell scans |
+| [check_pool_monitoring.py](misc/cellular/check_pool_monitoring.py) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | The supplied common receive map gates SCI and data while transmit configuration changes |
+| [check_pool_rrc.py](misc/cellular/check_pool_rrc.py) | gpt-6.2-sol | Supported | 3 | 0 | 0 | Reassemble the supplied UPER SIB12 segments before using the common transmit map across tag and cell changes |
+| [check_pool_transition.py](misc/cellular/check_pool_transition.py) | gpt-6.2-sol | Mixed | 1 | 3 | 0 | The scripted Mode 2 selector keeps the previous time pool through acquisition and switches after the new source is supplied |
 | [check_sidelink.py](misc/cellular/check_sidelink.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Priority-dependent candidates and slot clocks |
 | [check_window.py](misc/cellular/check_window.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Compare the slot 810 selection windows and reset decisions |
 | [test_pc5_replay.py](misc/cellular/test_pc5_replay.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Preserve input order and repeated slots when projecting control reports across two overlapping sensing windows. |
@@ -590,9 +605,13 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [PacketExchangeCanvasVisualizer_2.test](module/PacketExchangeCanvasVisualizer_2.test) | Baseline | Regression | 0 | 4 | 0 | Both layers ignore the background packet |
 | [PlcaBeaconRecovery.test](module/PlcaBeaconRecovery.test) | gpt-6.2-sol | Regression | 0 | 1 | 0 | One participant skips its transmit opportunity after losing one whole beacon and resumes after the next beacon |
 | [PlcaResync.test](module/PlcaResync.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Unconfirmed carrier triggers RESYNC within the invalid beacon interval and a timely BEACON prevents that transition |
+| [PlcaShortOpportunity.test](module/PlcaShortOpportunity.test) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Nominal invalid-beacon expiry permits an earlier COMMIT and DATA start while suppressing starts at and after the deadline |
 | [PlcaStatus.test](module/PlcaStatus.test) | gpt-6.2-sol | Mixed | 1 | 1 | 0 | Report active status at scripted coordinator SEND_BEACON entry and retain it across recovery when transmission resumes before nominal expiry |
 | [SomeIpTpUdp.test](module/SomeIpTpUdp.test) | gpt-6.2-sol | Supported | 2 | 0 | 0 | Deliver explicitly segmented responses in order across UDP at nine sizes from 1391 through 2785 bytes |
+| [TsnEthernetStreamRecovery.test](module/TsnEthernetStreamRecovery.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Recognize the R-tag EtherType in complete Ethernet MAC frames and extract the 16-bit sequence |
+| [TsnIndividualRecovery.test](module/TsnIndividualRecovery.test) | gpt-6.2-sol | Supported | 3 | 0 | 0 | Numbered duplicate discards reload the Individual vector recovery timer and expiry allows the next repeated number to pass |
 | [TsnRegistration29.test](module/TsnRegistration29.test) | gpt-6.1-terra | Regression | 0 | 1 | 0 | Multicast forwarding table readback and VLAN isolation |
+| [TsnTaggedRecovery.test](module/TsnTaggedRecovery.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | The R-tag decoder extracts the 16-bit sequence into recovery metadata and leaves the payload intact for the supplied post-TPID headers |
 | [WireJunctionTransmissionTracking_1.test](module/WireJunctionTransmissionTracking_1.test) | Baseline | Regression | 0 | 2 | 0 | Sequential traffic leaves one tracked transmission per tap after each callback |
 | [can_lifecycle.test](module/can_lifecycle.test) | Baseline | Regression | 0 | 1 | 0 | Sender lifecycle changes deliveries |
 | [can_pcap_socketcan.test](module/can_pcap_socketcan.test) | Baseline | Regression | 0 | 5 | 0 | Recorder emits six complete records with link type 227 |
@@ -606,7 +625,9 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [Iso11898AcceptanceFilter.test](protocol/can/Iso11898AcceptanceFilter.test) | Baseline | Mixed | 1 | 1 | 0 | Filtering leaves acknowledgements enabled |
 | [Iso11898Arbitration.test](protocol/can/Iso11898Arbitration.test) | Baseline | Mixed | 4 | 1 | 0 | Three simultaneous bidders win in priority order without a MAC drop |
+| [Iso11898ArbitrationBoundaries.test](protocol/can/Iso11898ArbitrationBoundaries.test) | gpt-6.2-sol | Mixed | 6 | 1 | 0 | A Classical base data frame wins over an FD base data frame with the same 11-bit identifier at FDF in the XL-capable digital contest. |
 | [Iso11898ArbitrationNoAck.test](protocol/can/Iso11898ArbitrationNoAck.test) | Baseline | Supported | 2 | 0 | 0 | Both transmitters receive detector ACK error indications and reach TEC 8 |
+| [Iso11898ArbitrationPropagation.test](protocol/can/Iso11898ArbitrationPropagation.test) | gpt-6.2-sol | Mixed | 2 | 3 | 0 | The lower identifier starts the winning Classical base frame in both simultaneous contests. The bids first differ at the last identifier bit. |
 | [Iso11898ArbitrationTie.test](protocol/can/Iso11898ArbitrationTie.test) | Baseline | Mixed | 2 | 7 | 0 | B itself detects a bit error at the first differing bit and starts the flag in each collision |
 | [Iso11898BitTimingModel.test](protocol/can/Iso11898BitTimingModel.test) | Baseline | Mixed | 1 | 4 | 0 | BRS switches at the sample point |
 | [Iso11898BitTimingViolations.test](protocol/can/Iso11898BitTimingViolations.test) | Baseline | Regression | 0 | 3 | 0 | Long link produces modeled bit error and TEC 8, REC 1 |
@@ -631,11 +652,18 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [Iso11898ExtendedFormatArbitration.test](protocol/can/Iso11898ExtendedFormatArbitration.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Classical CEFF precedes same-ID FEFF at the FDF comparison |
 | [Iso11898FaultInjection.test](protocol/can/Iso11898FaultInjection.test) | gpt-6.2-sol | Mixed | 10 | 21 | 0 | Bad Classical CRC suppresses ACK and triggers the receiver at the first EOF bit |
 | [Iso11898FdAckTiming.test](protocol/can/Iso11898FdAckTiming.test) | Baseline | Mixed | 4 | 1 | 0 | FD accepts one or two recessive CRC delimiter bits |
+| [Iso11898FdCrcFeedback.test](protocol/can/Iso11898FdCrcFeedback.test) | gpt-6.2-sol | Mixed | 1 | 4 | 0 | FD transmitter reacts to a final CRC sequence bit discrepancy at the following primary CRC delimiter sample |
+| [Iso11898FdFrameValidity.test](protocol/can/Iso11898FdFrameValidity.test) | gpt-6.2-sol | Supported | 2 | 0 | 0 | For clean FBFF and FEFF with BRS set the receiving MAC reports one frame for each of the sixteen legal DLC and payload size pairs |
+| [Iso11898FdSecondarySampleBoundary.test](protocol/can/Iso11898FdSecondarySampleBoundary.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | FD transmitter reacts to its secondary-sample discrepancy at the following primary sample |
 | [Iso11898ListenOnlyCrc.test](protocol/can/Iso11898ListenOnlyCrc.test) | gpt-6.2-sol | Mixed | 1 | 1 | 0 | A listen-only receiver neither requests an active error flag for the corrupted frame nor contributes to ACK on the clean frame |
+| [Iso11898LocalArbitration.test](protocol/can/Iso11898LocalArbitration.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | In two simultaneous Classical base contests the recessive bidder loses at its local dominant sample and the lower identifier wins on either port. |
+| [Iso11898LocalArbitrationFormats.test](protocol/can/Iso11898LocalArbitrationFormats.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Simultaneous Classical extended data bids that differ only at the last identifier bit resolve at that bit on a 50 m link. |
+| [Iso11898LocalArbitrationLifecycle.test](protocol/can/Iso11898LocalArbitrationLifecycle.test) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Two identical Classical base frames tie through IDE when IDE completes a run of five dominant bits. |
 | [Iso11898MalformedFrameAck.test](protocol/can/Iso11898MalformedFrameAck.test) | Baseline | Mixed | 4 | 2 | 0 | Receiver receives dynamic stuff detector indication |
 | [Iso11898MixedGenerationAndAck.test](protocol/can/Iso11898MixedGenerationAndAck.test) | Baseline | Mixed | 3 | 1 | 0 | No eligible XL acknowledger produces ACK failure |
 | [Iso11898NominalSampling.test](protocol/can/Iso11898NominalSampling.test) | Baseline | Mixed | 1 | 2 | 0 | Receiver originates the active error flag |
 | [Iso11898PassiveErrorAndOverload.test](protocol/can/Iso11898PassiveErrorAndOverload.test) | Baseline | Regression | 0 | 3 | 0 | Passive receiver’s local error allows a peer to validate |
+| [Iso11898PassiveTransitionsAndEsi.test](protocol/can/Iso11898PassiveTransitionsAndEsi.test) | gpt-6.2-sol | Mixed | 4 | 1 | 0 | The FBFF sender becomes error-passive at TEC 128 and returns to error-active when a successful retry reduces TEC to 127. |
 | [Iso11898QueueingAndLoopback.test](protocol/can/Iso11898QueueingAndLoopback.test) | gpt-6.2-sol | Mixed | 1 | 6 | 0 | One-shot mode still permits re-arbitration |
 | [Iso11898RateSwitchEdges.test](protocol/can/Iso11898RateSwitchEdges.test) | Baseline | Supported | 1 | 0 | 0 | FD samples before and through BRS and CRC delimiter |
 | [Iso11898ReceiverClocks.test](protocol/can/Iso11898ReceiverClocks.test) | gpt-6.2-sol | Regression | 0 | 1 | 0 | Distinguish a clock mismatch at either of two listen-only monitors while the active CAN peer receives and acknowledges |
@@ -679,10 +707,13 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [FlexRayDynamicSegmentOffset.test](protocol/flexray/FlexRayDynamicSegmentOffset.test) | Baseline | Supported | 1 | 0 | 0 | Different action offsets add one macrotick |
 | [FlexRayDynamicSlotRollover.test](protocol/flexray/FlexRayDynamicSlotRollover.test) | Baseline | Supported | 1 | 0 | 0 | Slot counter reports zero after 2047 until static restart |
 | [FlexRayFrameValidation.test](protocol/flexray/FlexRayFrameValidation.test) | Baseline | Mixed | 2 | 1 | 0 | Valid and reserved-bit frames pass while a bad frame CRC fails |
+| [FlexRayMacroticksAcrossChannelLoss.test](protocol/flexray/FlexRayMacroticksAcrossChannelLoss.test) | gpt-6.2-sol | Mixed | 1 | 1 | 0 | An alternating A/B outage leaves a valid offset in each cycle while rate correction waits for a same-channel pair |
+| [FlexRayMultiSyncPassiveRecovery.test](protocol/flexray/FlexRayMultiSyncPassiveRecovery.test) | gpt-6.2-sol | Mixed | 4 | 1 | 0 | Calculate offset across three distinct received sync IDs, including while passive |
 | [FlexRayNormalCorrectionResult.test](protocol/flexray/FlexRayNormalCorrectionResult.test) | Baseline | Supported | 3 | 0 | 0 | Even-cycle bounds preserve missing counts |
 | [FlexRayNormalPassiveRecovery.test](protocol/flexray/FlexRayNormalPassiveRecovery.test) | Baseline | Mixed | 8 | 2 | 0 | Zero disables recovery |
 | [FlexRayPassiveClockMeasurement.test](protocol/flexray/FlexRayPassiveClockMeasurement.test) | Baseline | Mixed | 2 | 1 | 0 | Local zero participates only while active |
 | [FlexRayScriptedDrift.test](protocol/flexray/FlexRayScriptedDrift.test) | Baseline | Regression | 0 | 3 | 0 | Idle timing fixture with positive controls |
+| [FlexRayStartupAcceptanceLimits.test](protocol/flexray/FlexRayStartupAcceptanceLimits.test) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | Measure signed synchronization deviations from the compensated receive reference and the receiver action point |
 | [FlexRayStaticActionPoint.test](protocol/flexray/FlexRayStaticActionPoint.test) | Baseline | Mixed | 2 | 1 | 0 | Assembly precedes transmission and respects cycle wrap |
 | [FlexRayStaticDualChannel.test](protocol/flexray/FlexRayStaticDualChannel.test) | gpt-6.2-sol | Mixed | 2 | 2 | 0 | Independent static assignments on A and B |
 | [FlexRayStaticNullFrame.test](protocol/flexray/FlexRayStaticNullFrame.test) | Baseline | Supported | 2 | 0 | 0 | Assigned empty static buffer sends zero-filled null |
@@ -690,11 +721,13 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [FlexRaySyncBounds.test](protocol/flexray/FlexRaySyncBounds.test) | Baseline | Mixed | 1 | 1 | 0 | Exceeded offset halts A or clips and degrades B |
 | [FlexRaySyncCorrection.test](protocol/flexray/FlexRaySyncCorrection.test) | Baseline | Regression | 0 | 2 | 0 | Faster clock emits a shorter frame |
 | [FlexRaySyncCrossChannelContentError.test](protocol/flexray/FlexRaySyncCrossChannelContentError.test) | Baseline | Supported | 2 | 0 | 0 | Opposite-channel content error excludes the ID from sync only |
+| [FlexRaySyncDriftConvergence.test](protocol/flexray/FlexRaySyncDriftConvergence.test) | gpt-6.2-sol | Mixed | 1 | 1 | 0 | Recalculate valid receiver rate and offset from two live sync IDs across changing drift |
 | [FlexRaySyncLoss.test](protocol/flexray/FlexRaySyncLoss.test) | Baseline | Supported | 1 | 0 | 0 | Missing remote terms cause passive reception and later halt |
 | [FlexRaySyncOffsetBoundary.test](protocol/flexray/FlexRaySyncOffsetBoundary.test) | Baseline | Regression | 0 | 1 | 0 | Odd offset changes macrotick and cycle boundaries |
 | [FlexRaySyncRateDynamics.test](protocol/flexray/FlexRaySyncRateDynamics.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Dual-channel rate averages signed same-slot differences and retains rate without a pair |
 | [FlexRaySyncRateMidpoint.test](protocol/flexray/FlexRaySyncRateMidpoint.test) | gpt-6.2-sol | Mixed | 2 | 1 | 0 | Eight sync IDs supply the trimmed offset midpoint |
 | [FlexRaySyncRatePairing.test](protocol/flexray/FlexRaySyncRatePairing.test) | Baseline | Supported | 2 | 0 | 0 | Same-channel pairs accumulate damped rate |
+| [FlexRaySyncThroughChannelOutage.test](protocol/flexray/FlexRaySyncThroughChannelOutage.test) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | The offset matches the minimum reported deviation in the observed cycles and reports a missing term during full sync loss |
 | [FlexRayTtdColdstart.test](protocol/flexray/FlexRayTtdColdstart.test) | Baseline | Regression | 0 | 2 | 0 | Accelerated TT-D startup gates ordinary traffic |
 | [FlexRayTtdColdstartAbort.test](protocol/flexray/FlexRayTtdColdstartAbort.test) | Baseline | Regression | 0 | 2 | 0 | Header abort precedes truncated body completion |
 | [FlexRayTtdColdstartAbortLongListen.test](protocol/flexray/FlexRayTtdColdstartAbortLongListen.test) | Baseline | Supported | 2 | 0 | 0 | A correct header aborts collision resolution before the truncated transmission ends |

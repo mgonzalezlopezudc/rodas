@@ -109,6 +109,9 @@ void CanPhy::initialize()
     fdDataSamplePoint = par("fdDataSamplePoint");
     transceiverLoopDelay = par("transceiverLoopDelay");
     enableTransmitterDelayCompensation = par("enableTransmitterDelayCompensation");
+    fdFeedbackFaultBit = par("fdFeedbackFaultBit");
+    if (fdFeedbackFaultBit < -1 || (fdFeedbackFaultBit >= 0 && !enableTransmitterDelayCompensation))
+        throw cRuntimeError("Set fdFeedbackFaultBit to -1 or a nonnegative bit index with transmitter delay compensation enabled");
     fdSspOffset = par("fdSspOffset");
     xlSspOffset = par("xlSspOffset");
     if (transceiverLoopDelay < SIMTIME_ZERO || fdSspOffset < -1 || xlSspOffset < -1)
@@ -247,8 +250,10 @@ simtime_t CanPhy::getTxBitErrorOffset(const CanFrameBitstream& wire, bool xl)
         // Equal levels in adjacent bits would not prove this for a later frame.
         if (after != bitStarts.begin() + i + 1)
             samplesOwnBits = false;
-        const auto received = after == bitStarts.begin() || after == bitStarts.end() ? 1 :
+        auto received = after == bitStarts.begin() || after == bitStarts.end() ? 1 :
             wire.bits[after - bitStarts.begin() - 1];
+        if (!xl && i == fdFeedbackFaultBit)
+            received ^= 1;
         if (received == wire.bits[i])
             continue;
 
@@ -257,8 +262,14 @@ simtime_t CanPhy::getTxBitErrorOffset(const CanFrameBitstream& wire, bool xl)
             // A mismatch at the SSP is detected at the next normal sample.
             while (detectionBit <= end && bitStarts[detectionBit] + normalOffset <= sample)
                 ++detectionBit;
-            if (detectionBit < end)
-                loopCheck = {sample, bitStarts[detectionBit] + normalOffset, i, detectionBit, wire.bits[i], uint8_t(received)};
+            // The FD wire vector ends before the CRC delimiter. Its sample
+            // is still in the fast phase. An SSP exactly there reacts at
+            // the next primary sample, one nominal bit later in the ACK slot.
+            if (detectionBit < end || !xl) {
+                const auto reaction = detectionBit <= end ? bitStarts[detectionBit] + normalOffset :
+                    dataEnd + SimTime(1.0 / nominalBitrate.get());
+                loopCheck = {sample, reaction, i, detectionBit, wire.bits[i], uint8_t(received)};
+            }
         }
         if (xl) {
             if (detectionBit < end)

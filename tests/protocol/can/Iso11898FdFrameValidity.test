@@ -1,0 +1,131 @@
+%description:
+ISO 11898-1:2024 Table 5 and 6.6.15.2. Compare clean, penultimate
+and final dominant EOF samples for switched base and extended FD frames.
+Each independent link permits a single transmission attempt.
+
+%includes:
+#include <algorithm>
+#include <array>
+#include "ProtocolTest.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+
+%global:
+using namespace inet;
+using namespace inet::can;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+    auto network = cSimulation::getActiveSimulation()->getSystemModule();
+    constexpr std::array lengths{0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 20, 24, 32, 48, 64};
+    const int dlc = network->par("code").intValue();
+    const int length = lengths.at(dlc);
+    const bool extended = network->par("extended").boolValue();
+    auto frame = [=](const MatchContext& c) {
+        const auto packet = c.event.packet;
+        const auto header = packet->peekAtFront<CanFrameHeader>();
+        if (header->getCanId() != (extended ? 0x15555555 : 0x555) ||
+            header->getFrameFormat() != (extended ? CAN_FEFF : CAN_FBFF) ||
+            header->getRtr() || !header->getBrs() || header->getDlc() != dlc ||
+            header->getPayloadLength() != length || packet->getDataLength() != header->getChunkLength() + B(length))
+            return false;
+        if (length == 0)
+            return true;
+        const auto payload = packet->peekDataAt<BytesChunk>(header->getChunkLength(), B(length));
+        const auto& bytes = payload->getBytes();
+        return std::all_of(bytes.begin(), bytes.end(), [](auto byte) { return byte == 0xa5; });
+    };
+
+    ProtocolTest test("iso11898_fd_frame_validity");
+    auto link = [&](const char *bus, const char *sender, const char *receiver, int fault) {
+        constexpr double window = 0.003;
+        auto count = [&](int expected, auto event) {
+            test.meanwhile(exactlyTimes(expected, event.within(window)));
+        };
+        // Port 1 contributes the ACK even when a later EOF error prevents confirmation.
+        count(1, on(bus).signal("canAckContributor"));
+        count(1, on(bus).signal("canAckContributor").filterValue(1));
+        count(fault != 0, on(bus).signal("canReceiverEofFault"));
+        if (fault)
+            count(1, on(bus).signal("canReceiverEofFault").filterValue(fault));
+        count(fault == 3, on(bus).signal("canReceiverOverload"));
+        if (fault == 3)
+            count(1, on(bus).signal("canReceiverOverload").filterValue(1));
+        count(fault == 0, on(sender).signal("canTransmissionConfirmed"));
+        count(fault != 0, on(sender).signal("canTecChanged"));
+        if (fault)
+            count(1, on(sender).signal("canTecChanged").filterValue(8));
+        count(fault != 2, on(receiver).signal("packetReceivedFromLower"));
+        if (fault != 2)
+            count(1, on(receiver).signal("packetReceivedFromLower").filterEvent(frame));
+    };
+    // Fault signal values encode twice the receiver port plus the final-bit flag.
+    link("clean.bus", "clean.sender.can[0].mac", "clean.receiver.can[0].mac", 0);
+    link("early.bus", "early.sender.can[0].mac", "early.receiver.can[0].mac", 2);
+    link("last.bus", "last.sender.can[0].mac", "last.receiver.can[0].mac", 3);
+    return test.once(on("clean.sender.can[0].mac").signal("canTransmissionConfirmed").within(0.003));
+}
+
+%activity:
+EV << "iso11898_fd_frame_validity compiled\n";
+
+%file: test.ned
+import rodas.protocoltest.RodasProtocolTester;
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+
+module FdValidityLink
+{
+    submodules:
+        bus: CanBus;
+        sender: CanNode;
+        receiver: CanNode;
+    connections:
+        sender.cang[0] <--> bus.port++;
+        receiver.cang[0] <--> bus.port++;
+}
+
+network FdValidityNetwork
+{
+    parameters:
+        int code;
+        bool extended;
+    submodules:
+        protocolTester: RodasProtocolTester;
+        clean: FdValidityLink;
+        early: FdValidityLink;
+        last: FdValidityLink;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = FdValidityNetwork
+simtime-resolution = ps
+sim-time-limit = 3.1ms
+seed-set = 0
+*.code = ${code=0..15}
+*.extended = ${extended=false,true}
+*.*.bus.enableReceiverTrailerSampling = true
+*.*.bus.busLength = 100m
+*.early.sender.can[0].phy.injectedErrorType = "eofPenultimate"
+*.last.sender.can[0].phy.injectedErrorType = "eof"
+*.early.sender.can[0].phy.errorFrameSchedule = "1"
+*.last.sender.can[0].phy.errorFrameSchedule = "1"
+*.*.sender.can[0].mac.oneShotMode = true
+*.*.sender.numApps = 1
+*.*.sender.app[0].frameFormat = ${format="fbff","feff" ! extended}
+*.*.sender.app[0].canId = ${id=0x555,0x15555555 ! extended}
+*.*.sender.app[0].payloadLength = ${length=0B,1B,2B,3B,4B,5B,6B,7B,8B,12B,16B,20B,24B,32B,48B,64B ! code}
+*.*.sender.app[0].brs = true
+*.*.sender.app[0].fillByte = 0xa5
+*.*.sender.app[0].sendCount = 1
+*.*.sender.app[0].receiveEnabled = false
+*.*.sender.app[0].startTime = 1ms
+*.*.receiver.numApps = 1
+*.*.receiver.app[0].sendCount = 0
+
+%extraargs: -r 0..31
+
+%contains: stdout
+PROTOCOLTEST iso11898_fd_frame_validity: PASS

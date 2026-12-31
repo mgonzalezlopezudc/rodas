@@ -26,6 +26,7 @@ Shared CAN MAC/PCS,ISO 11898-1:2024,8.1.4.2 to 8.1.4.4,error confinement and rec
 Shared CAN MAC/PCS,ISO 11898-1:2024,6.4.5.5 and 6.5.7,LLC and time provider,Exercise the selected service primitives and any configured precision timestamp or time-provider mode
 CAN XL,ISO 11898-1:2024,"6.6.12.3, 6.6.12.5, 6.6.12.6 and 6.6.13.3.2",receiver,Sample the XL bit stream through both rate transitions
 CAN XL,ISO 11898-1:2024,6.6.12.3 and 6.6.21.2 d),receiver,Report a form error when both ADS high bits are dominant
+CAN FD,ISO 11898-1:2024,6.6.15.2,transmitter and receiver,Distinguish dominant penultimate and final EOF faults on one-shot FBFF and FEFF links with BRS set and error signalling enabled
 CAN,iso-11898-1-2024,6.6.14,receiver,Acceptance filtering and ACK
 CAN,iso-11898-1-2024,6.6.17.4,contender,Withdraw at the contested recessive bit
 CAN,iso-11898-1-2024,6.6.10.6,transmitter,Identical co-winners and missing ACK

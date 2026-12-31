@@ -1,0 +1,284 @@
+%description:
+Integrate an ordinary TT-D receiver from wire startup frames. Exercise
+both signed acceptance limits, one tick outside each limit, and startup
+copies that qualify on different channels in the two cycles of a pair.
+Derive the signed measurements and correction results from wire times.
+
+%extraargs: -r 0..5
+
+%includes:
+#include "FlexRayTestSupport.h"
+#include <algorithm>
+#include <array>
+#include <cstdlib>
+#include <string_view>
+
+%global:
+using namespace inet;
+using namespace inet::flexray;
+using namespace inet::protocoltest;
+
+namespace {
+
+constexpr int startupLimit = 281;
+constexpr int microtickNs = 25;
+constexpr int macroPerCycle = 5000;
+constexpr int ticksPerCycle = 40 * macroPerCycle;
+constexpr int slotUs = 45;
+constexpr int actionPointUs = 12;
+// The second BSS bit starts after 11 TSS bits, one FSS bit, and one BSS
+// bit. A tick-aligned edge precedes the digital PHY strobe by 3 microticks.
+constexpr int referenceNs = (11 + 2) * 100 + 3 * microtickNs;
+constexpr int decodingTicks = 54;
+constexpr std::array propagationNs{400, 625};
+constexpr std::array delayCompensationTicks{13, 29};
+
+constexpr int ready = 0, normalActive = 1, integrationListen = 12;
+constexpr int initializeSchedule = 13, integrationConsistencyCheck = 16;
+constexpr int validCorrection = 0;
+
+constexpr const char *receiverHost = "node[1].host";
+constexpr const char *receiverController = "node[1].flexray.controller";
+constexpr std::array receiverPhys{"node[1].flexray.phyA", "node[1].flexray.phyB"};
+constexpr std::array signals{
+    "controllerState", "startupAborted", "cycleStarted", "syncMeasured", "startupIdentityEligible",
+    "offsetCorrection", "offsetCorrectionStatus", "rateCorrection", "rateCorrectionStatus"
+};
+
+using TimedValue = std::pair<simtime_t, int>;
+using Sample = std::array<int, 4>;
+using CycleValue = std::pair<int, int>;
+
+struct Receiver : cListener {
+    int cycle = -1;
+    std::array<std::vector<std::pair<simtime_t, long>>, 2> arrivals;
+    std::vector<TimedValue> states, aborts;
+    std::vector<Sample> deviations, eligible;
+    std::vector<CycleValue> offsets, offsetStatuses, rates, rateStatuses;
+
+    void receiveSignal(cComponent *source, simsignal_t, cObject *value, cObject *) override
+    {
+        const int channel = std::string_view(source->getName()) == "phyA" ? 0 : 1;
+        const auto *wire = check_and_cast<FlexRayWireSignal *>(value);
+        // Wire junctions duplicate messages and assign branch-specific TX IDs.
+        arrivals[channel].emplace_back(simTime(), wire->getTreeId());
+    }
+
+    void receiveSignal(cComponent *, simsignal_t id, intval_t value, cObject *details) override
+    {
+        const std::string_view name = cComponent::getSignalName(id);
+        if (name == "controllerState")
+            states.emplace_back(simTime(), value);
+        else if (name == "startupAborted")
+            aborts.emplace_back(simTime(), value);
+        else if (name == "cycleStarted")
+            cycle = value;
+        else if (name == "syncMeasured" || name == "startupIdentityEligible") {
+            const auto *measurement = check_and_cast<FlexRaySyncMeasurement *>(details);
+            auto& target = name == "syncMeasured" ? deviations : eligible;
+            target.push_back({measurement->cycle, measurement->frameId, measurement->channel, static_cast<int>(value)});
+        }
+        else {
+            auto& target = name == "offsetCorrection" ? offsets : name == "offsetCorrectionStatus" ? offsetStatuses :
+                name == "rateCorrection" ? rates : rateStatuses;
+            target.emplace_back(cycle, value);
+        }
+    }
+};
+
+struct Frame {
+    int cycle;
+    int slot;
+    int channel;
+    int targetTicks;
+    long signalId = -1;
+
+    simtime_t actionPoint() const
+    {
+        return SimTime(100 + macroPerCycle * cycle + slotUs * (slot - 1) + actionPointUs, SIMTIME_US);
+    }
+
+    simtime_t sendTime() const
+    {
+        return actionPoint() + SimTime((targetTicks + decodingTicks + delayCompensationTicks[channel]) * microtickNs -
+            referenceNs - propagationNs[channel], SIMTIME_NS);
+    }
+};
+
+std::vector<Frame> framesForRun(int sign, int boundaryChannel, bool outside, bool split)
+{
+    std::vector<Frame> frames{{0, 1, 0, 0}, {1, 1, 0, 0}};
+    for (int cycle = 2; cycle <= (outside ? 4 : 5); ++cycle) {
+        frames.push_back({cycle, 1, 0, -sign * (startupLimit - 1)});
+        int qualifyingChannel = split && cycle == 5 ? 1 - boundaryChannel : boundaryChannel;
+        for (int channel = 0; channel < 2; ++channel) {
+            int magnitude = cycle < 4 ? startupLimit - 1 - channel :
+                outside ? startupLimit + 1 :
+                channel == qualifyingChannel ? startupLimit : startupLimit + (cycle == 4 ? 1 : 21);
+            frames.push_back({cycle, 2, channel, sign * magnitude});
+        }
+    }
+    std::sort(frames.begin(), frames.end(), [](const Frame& a, const Frame& b) {
+        return a.sendTime() < b.sendTime();
+    });
+    return frames;
+}
+
+void verify(const Receiver& receiver, const FlexRayTestHost& host, const std::vector<Frame>& frames,
+        bool outside, bool activates)
+{
+    std::array<size_t, 2> received{};
+    std::vector<Sample> deviations, eligible;
+    int ticks[6][2][2]{};
+    for (const auto& frame : frames) {
+        const int channel = frame.channel;
+        const size_t index = received[channel]++;
+        const auto expectedArrival = frame.sendTime() + SimTime(propagationNs[channel], SIMTIME_NS);
+        if (index >= receiver.arrivals[channel].size())
+            throw cRuntimeError("Missing wire start for cycle %d slot %d channel %d", frame.cycle, frame.slot, channel);
+        const auto& [arrival, signalId] = receiver.arrivals[channel][index];
+        if (arrival != expectedArrival || signalId != frame.signalId || frame.signalId < 0)
+            throw cRuntimeError("Wrong wire start for cycle %d slot %d channel %d: time %s instead of %s, ID %ld instead of %ld",
+                frame.cycle, frame.slot, channel, arrival.str().c_str(), expectedArrival.str().c_str(), signalId, frame.signalId);
+        if (frame.cycle < 2)
+            continue;
+        const auto secondary = arrival + SimTime(referenceNs, SIMTIME_NS);
+        const auto primary = secondary - SimTime((decodingTicks + delayCompensationTicks[channel]) * microtickNs, SIMTIME_NS);
+        const int deviation = (primary - frame.actionPoint()).inUnit(SIMTIME_NS) / microtickNs;
+        ticks[frame.cycle][frame.slot - 1][channel] = deviation;
+        deviations.push_back({frame.cycle, frame.slot, channel, deviation});
+        eligible.push_back({frame.cycle, frame.slot, channel, std::abs(deviation) <= startupLimit});
+    }
+    if (received[0] != receiver.arrivals[0].size() || received[1] != receiver.arrivals[1].size())
+        throw cRuntimeError("Unexpected additional receive wire start");
+    auto equalSamples = [](auto observed, auto expected) {
+        std::sort(observed.begin(), observed.end());
+        std::sort(expected.begin(), expected.end());
+        return observed == expected;
+    };
+    if (!equalSamples(receiver.deviations, deviations))
+        throw cRuntimeError("Measured deviations differ from the compensated wire timing");
+    if (!equalSamples(receiver.eligible, eligible))
+        throw cRuntimeError("Startup eligibility differs from the inclusive signed range");
+
+    int appliedRate = 0;
+    simtime_t start = SimTime(10100, SIMTIME_US);
+    std::vector<std::pair<int, simtime_t>> cycleStarts;
+    std::vector<CycleValue> offsets, offsetStatuses, rates, rateStatuses;
+    for (int cycle = 2; cycle <= (outside ? 4 : 5); ++cycle) {
+        cycleStarts.emplace_back(cycle, start);
+        const auto& [reference, candidate] = ticks[cycle];
+        const int offset = (reference[0] + std::min(candidate[0], candidate[1])) / 2;
+        offsets.emplace_back(cycle, offset);
+        offsetStatuses.emplace_back(cycle, validCorrection);
+        start += SimTime((ticksPerCycle + appliedRate + (cycle % 2 ? offset : 0)) * microtickNs, SIMTIME_NS);
+        if (cycle % 2) {
+            const auto& [evenReference, evenCandidate] = ticks[cycle - 1];
+            const int candidateDifference = (candidate[0] - evenCandidate[0] + candidate[1] - evenCandidate[1]) / 2;
+            appliedRate += (reference[0] - evenReference[0] + candidateDifference) / 2;
+            appliedRate -= std::clamp(appliedRate, -2, 2);
+            rates.emplace_back(cycle, appliedRate);
+            rateStatuses.emplace_back(cycle, validCorrection);
+        }
+    }
+    if (receiver.offsets != offsets || receiver.offsetStatuses != offsetStatuses ||
+            receiver.rates != rates || receiver.rateStatuses != rateStatuses)
+        throw cRuntimeError("Startup correction did not match the wire-derived terms and validity");
+
+    if (activates)
+        cycleStarts.emplace_back(6, start);
+    if (host.cycleStarts != cycleStarts)
+        throw cRuntimeError("Integration cycle grid differs from the predicted cycle starts");
+    const std::vector expectedStates{ready, integrationListen, initializeSchedule, integrationConsistencyCheck,
+        activates ? normalActive : integrationListen};
+    std::vector<int> states;
+    for (const auto& [time, state] : receiver.states)
+        states.push_back(state);
+    const auto expectedAborts = activates ? std::vector<TimedValue>{} :
+        std::vector<TimedValue>{{start, integrationConsistencyCheck}};
+    if (states != expectedStates || receiver.states.back().first != start || receiver.aborts != expectedAborts)
+        throw cRuntimeError("Integration did not activate or abort at the predicted cycle boundary");
+
+    const auto& tx = host.transmittedFrames;
+    if (tx.size() != static_cast<size_t>(activates) || !host.lowStarts[0].empty() || !host.lowStarts[1].empty())
+        throw cRuntimeError("Unexpected receiver wire activity during integration or after its outcome");
+    if (activates) {
+        const auto& frame = tx.front();
+        const int slot3ActionPoint = 2 * slotUs + actionPointUs;
+        const int actionTicks = (slot3ActionPoint * (ticksPerCycle + appliedRate) + macroPerCycle - 1) / macroPerCycle;
+        if (frame.frameId != 3 || frame.channel != 0 || frame.cycle != 6 || !frame.nonNull || frame.startup || frame.sync ||
+                frame.time != start + SimTime(actionTicks * microtickNs, SIMTIME_NS))
+            throw cRuntimeError("Expected the first normal slot 3 transmission on the corrected cycle 6 grid");
+    }
+    EV_INFO << "Checked " << deviations.size() << " signed deviations, then "
+            << (activates ? "normal operation" : "startup abort") << " at " << start << "\n";
+}
+
+} // namespace
+
+Define_ProtocolTestProgram()
+{
+    const int run = getEnvir()->getConfigEx()->getActiveRunNumber();
+    const int sign = run % 2 == 0 ? 1 : -1;
+    const bool outside = run / 2 == 1;
+    const bool split = run / 2 == 2;
+    const bool activates = !outside && !split;
+    auto frames = std::make_shared<std::vector<Frame>>(framesForRun(sign, run % 2, outside, split));
+    auto receiver = std::make_shared<Receiver>();
+    ProtocolTest test("flexray_startup_acceptance_limits");
+    test.act(action().at(0).run<FlexRayController>(receiverController, [receiver](auto& controller) {
+        for (const char *signal : signals)
+            controller.subscribe(signal, receiver.get());
+    }));
+    for (const char *phy : receiverPhys)
+        test.act(action().at(0).run<FlexRayPhy>(phy, [receiver](auto& module) {
+            module.subscribe("wireReceptionStarted", receiver.get());
+        }));
+    test.act(FlexRayTestSupport::command(receiverHost, SimTime(1, SIMTIME_US), FLEXRAY_CONFIG_COMPLETE));
+    test.act(FlexRayTestSupport::command(receiverHost, SimTime(2, SIMTIME_US), FLEXRAY_RUN));
+    test.act(FlexRayTestSupport::write(receiverHost, SimTime(3, SIMTIME_US), 3, 0, {0x52, 0x33}));
+
+    for (size_t i = 0; i < frames->size(); ++i) {
+        const auto& frame = frames->at(i);
+        const char *path = frame.slot == 1 ? "node[0].flexray.phyA" :
+            frame.channel == 0 ? "node[2].flexray.phyA" : "node[2].flexray.phyB";
+        test.act(action().at(frame.sendTime().dbl()).run<FlexRayPhy>(path, [frames, i](FlexRayPhy& phy) {
+            auto& frame = frames->at(i);
+            frame.signalId = FlexRayTestSupport::sendFrame(phy, frame.slot, frame.cycle, frame.channel,
+                true, true, true, false, false, false, -1, false, 4);
+        }));
+    }
+    test.act(action().at(0.0304).run<FlexRayTestHost>(receiverHost, [=](auto& host) {
+        verify(*receiver, host, *frames, outside, activates);
+    }));
+    test.act(action().at(0.0304).run<FlexRayController>(receiverController, [receiver](auto& controller) {
+        for (const char *signal : signals)
+            controller.unsubscribe(signal, receiver.get());
+    }));
+    for (const char *phy : receiverPhys)
+        test.act(action().at(0.0304).run<FlexRayPhy>(phy, [receiver](auto& module) {
+            module.unsubscribe("wireReceptionStarted", receiver.get());
+        }));
+    return test;
+}
+
+%activity:
+EV << "flexray_startup_acceptance_limits compiled\n";
+
+%inifile: omnetpp.ini
+[General]
+network = rodas.tests.flexray.FlexRayPassiveTestNetwork
+simtime-resolution = fs
+sim-time-limit = 31ms
+seed-set = ${0..5}
+*.numNodes = 3
+*.dualChannel = true
+*.delayA = 400ns
+*.delayB = 625ns
+*.node[0].hasChannelB = false
+*.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
+*.node[*].clock.oscillator.driftRate = 0ppm
+*.configuration.schedule = xml("<cluster gNumberOfStaticSlots='50' gdStaticSlot='45' gdActionPointOffset='12' gPayloadLengthStatic='4' gNumberOfMinislots='300' gdSymbolWindow='0' gdNIT='42'><node name='node[0]' channels='A' pKeySlotID='1'><transmit slotId='1' channel='A' headerCrc='0x42d' mode='continuous'/></node><node name='node[1]' channels='AB' pDecodingCorrection='54' pDelayCompensationA='13' pDelayCompensationB='29' pdAcceptedStartupRange='281'><transmit slotId='3' channel='A' headerCrc='0xe4' mode='continuous'/></node><node name='node[2]' channels='AB' pKeySlotID='2'><transmit slotId='2' channel='A' headerCrc='0x632' mode='continuous'/><transmit slotId='2' channel='B' headerCrc='0x632' mode='continuous'/></node></cluster>")
+
+%contains: stdout
+PROTOCOLTEST flexray_startup_acceptance_limits: PASS

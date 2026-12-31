@@ -1,0 +1,230 @@
+%description:
+Decode R-tag sequence bytes and exercise Individual vector recovery before, at
+and after timer expiry. Check forward wrap and late replays with active history.
+
+%extraargs: -r 0..3
+
+%file: TaggedRecoveryProbe.cc
+#include <map>
+#include <string>
+#include <vector>
+
+#include "inet/common/ProtocolTag_m.h"
+#include "inet/common/SequenceNumberTag_m.h"
+#include "inet/common/packet/Packet.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "inet/protocolelement/redundancy/StreamTag_m.h"
+
+using namespace inet;
+
+namespace tsntaggedrecoverytest {
+
+class TaggedRecoveryProbe : public cSimpleModule, public cListener
+{
+    struct Arrival {
+        int timeMs;
+        uint16_t sequence;
+        size_t timedResetsAtIngress;
+    };
+
+    std::string scenario;
+    std::vector<Arrival> arrivals;
+    std::vector<int> forwarded;
+    std::vector<simtime_t> resetTimes;
+    std::vector<simtime_t> expectedResetTimes;
+    std::map<simsignal_t, intval_t> latestCount;
+    size_t decoded = 0;
+    size_t received = 0;
+    bool observationComplete = false;
+    int expectedDuplicates = 0;
+    int expectedRogues = 0;
+
+    const simsignal_t ingress = registerSignal("packetPushedIn");
+    const simsignal_t passed = registerSignal("recoveryPassedPackets");
+    const simsignal_t discarded = registerSignal("recoveryDiscardedPackets");
+    const simsignal_t rogue = registerSignal("recoveryRoguePackets");
+    const simsignal_t reordered = registerSignal("recoveryOutOfOrderPackets");
+    const simsignal_t reset = registerSignal("recoveryResets");
+
+    static SimTime ms(int value) { return SimTime(value, SIMTIME_MS); }
+
+    static std::vector<uint8_t> payload(int marker)
+    {
+        std::vector<uint8_t> bytes(46, 0xA5);
+        bytes.front() = marker;
+        return bytes;
+    }
+
+    void initialize() override
+    {
+        scenario = par("scenario").stdstringValue();
+        if (scenario == "wrap") {
+            arrivals = {{2, 65535, 0}, {3, 0, 0}, {4, 65535, 0}, {5, 1, 0},
+                        {6, 65535, 0}, {7, 2, 0}, {8, 0, 0}};
+            forwarded = {0, 1, 3, 5};
+            expectedDuplicates = 1;
+            expectedRogues = 2;
+        }
+        else {
+            // The first acceptance at 2 ms sets a deadline at 12 ms.
+            arrivals = {{2, 0x1234, 0}};
+            if (scenario == "before") {
+                arrivals.push_back({11, 0x1234, 0});
+                forwarded = {0};
+                expectedDuplicates = 1;
+                expectedResetTimes = {ms(21)};
+            }
+            else if (scenario == "at") {
+                arrivals.push_back({12, 0x1234, 1});
+                forwarded = {0, 1};
+                expectedResetTimes = {ms(12), ms(22)};
+            }
+            else if (scenario == "after") {
+                arrivals.push_back({13, 0x1234, 1});
+                forwarded = {0, 1};
+                expectedResetTimes = {ms(12), ms(23)};
+            }
+            else
+                throw cRuntimeError("Unknown scenario %s", scenario.c_str());
+        }
+
+        auto recovery = getParentModule()->getSubmodule("recovery");
+        recovery->subscribe(ingress, this);
+        for (auto signal : {passed, discarded, rogue, reordered, reset})
+            recovery->subscribe(signal, this);
+
+        // Queue the packets before recovery can schedule its timer. The checker
+        // pushes directly into recovery at the packet event, so FIFO at equal
+        // priority would let the packet enter recovery before the reset.
+        for (size_t i = 0; i < arrivals.size(); ++i) {
+            const auto& arrival = arrivals[i];
+            auto packet = new Packet("R-tagged packet", i);
+            auto bytes = payload(i);
+            // The checker starts after TPID: reserved, sequence, next EtherType.
+            const uint8_t sequenceHigh = arrival.sequence >> 8;
+            const uint8_t sequenceLow = arrival.sequence & 0xFF;
+            bytes.insert(bytes.begin(), {0, 0, sequenceHigh, sequenceLow, 0x08, 0x00});
+            packet->insertAtBack(makeShared<BytesChunk>(bytes));
+            packet->addTag<PacketProtocolTag>()->setProtocol(&Protocol::ieee8021rTag);
+            packet->addTag<StreamInd>()->setStreamName("member");
+            sendDelayed(packet, ms(arrival.timeMs), "out");
+        }
+        scheduleAt(ms(25), new cMessage("observation complete"));
+    }
+
+    void handleMessage(cMessage *message) override
+    {
+        if (message->isSelfMessage())
+            observationComplete = true;
+        else {
+            auto packet = check_and_cast<Packet *>(message);
+            const int marker = packet->getKind();
+            if (received >= forwarded.size() || marker != forwarded[received] ||
+                    simTime() != ms(arrivals.at(marker).timeMs) ||
+                    packet->peekDataAsBytes()->getBytes() != payload(marker))
+                throw cRuntimeError("%s: unexpected output marker %d at %s",
+                        scenario.c_str(), marker, simTime().str().c_str());
+            ++received;
+        }
+        delete message;
+    }
+
+    void receiveSignal(cComponent *, simsignal_t, cObject *object, cObject *) override
+    {
+        auto packet = check_and_cast<const Packet *>(object);
+        const int marker = packet->getKind();
+        if (decoded >= arrivals.size() || marker != static_cast<int>(decoded))
+            throw cRuntimeError("%s: unexpected decoded marker %d", scenario.c_str(), marker);
+        const auto& arrival = arrivals[decoded];
+        const auto sequence = packet->findTag<SequenceNumberInd>();
+        const auto protocol = packet->findTag<PacketProtocolTag>();
+        if (simTime() != ms(arrival.timeMs) || sequence == nullptr ||
+                sequence->getSequenceNumber() != arrival.sequence || protocol == nullptr ||
+                protocol->getProtocol() != &Protocol::ipv4 ||
+                packet->peekDataAsBytes()->getBytes() != payload(marker))
+            throw cRuntimeError("%s: incorrect decode for marker %d at %s",
+                    scenario.c_str(), marker, simTime().str().c_str());
+        if (resetTimes.size() != arrival.timedResetsAtIngress)
+            throw cRuntimeError("%s: marker %d reached recovery after %zu timed resets, expected %zu",
+                    scenario.c_str(), marker, resetTimes.size(), arrival.timedResetsAtIngress);
+        ++decoded;
+    }
+
+    void receiveSignal(cComponent *, simsignal_t signal, intval_t count, cObject *) override
+    {
+        latestCount[signal] = count;
+        if (signal == reset && simTime() > SIMTIME_ZERO)
+            resetTimes.push_back(simTime());
+    }
+
+    using cListener::finish;
+
+    void finish() override
+    {
+        if (!observationComplete || decoded != arrivals.size() || received != forwarded.size() ||
+                latestCount.at(passed) != static_cast<intval_t>(forwarded.size()) ||
+                latestCount.at(discarded) != expectedDuplicates || latestCount.at(rogue) != expectedRogues ||
+                latestCount.at(reordered) != 0 || resetTimes != expectedResetTimes ||
+                latestCount.at(reset) != static_cast<intval_t>(1 + expectedResetTimes.size()))
+            throw cRuntimeError("%s: decoded %zu, received %zu, observed %lld duplicates, %lld rogues and %zu timed resets",
+                    scenario.c_str(), decoded, received, static_cast<long long>(latestCount.at(discarded)),
+                    static_cast<long long>(latestCount.at(rogue)), resetTimes.size());
+
+        EV_INFO << "PROTOCOLTEST tagged-recovery-" << scenario << ": PASS\n";
+    }
+};
+
+Define_Module(TaggedRecoveryProbe);
+
+} // namespace tsntaggedrecoverytest
+
+%file: TaggedRecoveryNetwork.ned
+import inet.linklayer.ieee8021r.Ieee8021rTagEpdHeaderChecker;
+import inet.protocolelement.redundancy.VectorStreamMerger;
+
+simple TaggedRecoveryProbe
+{
+    parameters:
+        string scenario;
+        @class(::tsntaggedrecoverytest::TaggedRecoveryProbe);
+    gates:
+        input in;
+        output out;
+}
+
+network TaggedRecoveryNetwork
+{
+    submodules:
+        probe: TaggedRecoveryProbe;
+        checker: Ieee8021rTagEpdHeaderChecker;
+        recovery: VectorStreamMerger;
+    connections:
+        probe.out --> checker.in;
+        checker.out --> recovery.in;
+        recovery.out --> probe.in;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = TaggedRecoveryNetwork
+cmdenv-express-mode = false
+sim-time-limit = 26ms
+*.probe.scenario = "${scenario=before,at,after,wrap}"
+*.recovery.mapping = {member: ""}
+*.recovery.historyLength = 2
+*.recovery.ticksPerSecond = 1000
+*.recovery.backpressure = false
+*.recovery.resetTimeout = ("${scenario}" == "wrap") ? 100ms : 10ms
+*.recovery.individualRecovery = true
+
+%contains: stdout
+PROTOCOLTEST tagged-recovery-before: PASS
+
+%contains: stdout
+PROTOCOLTEST tagged-recovery-at: PASS
+
+%contains: stdout
+PROTOCOLTEST tagged-recovery-after: PASS
+
+%contains: stdout
+PROTOCOLTEST tagged-recovery-wrap: PASS

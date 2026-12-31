@@ -9,8 +9,10 @@
 #include <optional>
 #include <sstream>
 #include <string>
+#include <string_view>
 #include <vector>
 
+#include "Mode2Provisioning.h"
 #include "Pc5Sci.h"
 #include "Pc5SciBits.h"
 #include "Pc5Signaling.h"
@@ -102,6 +104,10 @@ class Mode2Pool : public SimpleModule
     };
 
     std::array<StationState, STATION_COUNT> stations;
+    bool networkMode = false;
+    Mode2Provisioning provisioning;
+    std::string activeBitmap;
+    std::vector<bool> receiveSlots;
     std::vector<int> logicalIndices;
     std::vector<int> physicalIndices;
     std::array<double, 64> thresholdsDbm;
@@ -124,8 +130,12 @@ class Mode2Pool : public SimpleModule
 
     void initialize() override;
     void handleMessage(cMessage *message) override;
+    void handleParameterChange(const char *name) override;
 
     void configurePool();
+    void applyBitmap(const std::string& bitmap);
+    std::vector<bool> enabledSlots(const std::string& bitmap) const;
+    void clearPoolHistory();
     void configureThresholds();
     void submit(Packet *packet);
     void traceSignaling(const Pc5Signaling& message);
@@ -332,6 +342,8 @@ void Mode2Pool::initialize()
         || !std::isnormal(secondStageThreshold) || !std::isnormal(dataThreshold) || !std::isnormal(feedbackThreshold))
         throw cRuntimeError("Invalid Mode 2 link budget");
     configurePool();
+    if (*par("networkObservation").stringValue())
+        throw cRuntimeError("Supply Mode 2 network observations after startup");
     configureThresholds();
 
     attemptsSignal = registerSignal("attempts");
@@ -352,9 +364,91 @@ void Mode2Pool::initialize()
             << " reservationSlots=" << reservationSlots << " subchannels=" << subchannels << endl;
 }
 
+void Mode2Pool::handleParameterChange(const char *name)
+{
+    SimpleModule::handleParameterChange(name);
+    if (!slotEnd || !name)
+        return;
+    if (std::string_view(name) == "networkObservation") {
+        if (!networkMode)
+            throw cRuntimeError("Mode 2 observations require network pool selection");
+        if (!work.empty())
+            throw cRuntimeError("Cannot update Mode 2 observations with scheduled slot work");
+        const bool wasExceptional = provisioning.exceptional();
+        provisioning.observe(par(name).stdstringValue(), frequency, simTime(),
+                             slotsPerMs == 1 && subchannels == 2 && poolStartRb == 0);
+        const bool configured = !provisioning.bitmap().empty();
+        // Receive monitoring follows the common configuration even when
+        // a dedicated transmit map overrides the common transmit pool.
+        const auto& rx = provisioning.receiveBitmap();
+        receiveSlots = rx.empty() ? std::vector<bool>{} : enabledSlots(rx);
+        if (wasExceptional != provisioning.exceptional())
+            clearPoolHistory();
+        if (provisioning.blocked())
+            clearPoolHistory();
+        else
+            applyBitmap(configured ? provisioning.bitmap() : par("poolBitmap").stdstringValue());
+        EV_INFO << "mode2 coverage covered=" << int(provisioning.inCoverage())
+                << " cell=" << provisioning.cell() << " tag=" << provisioning.tag()
+                << " source=" << (provisioning.blocked() ? "blocked" : provisioning.exceptional() ? "exceptional" :
+                                  provisioning.hasDedicated() ? "dedicated" :
+                                  configured ? "common" : "preconfigured")
+                << " bitmap=" << (provisioning.blocked() ? "-" : activeBitmap)
+                << " rxBitmap=" << (rx.empty() ? "shared" : rx)
+                << " connection=" << provisioning.connection() << endl;
+    }
+    else if (std::string_view(name) == "poolSource") {
+        if (networkMode || par("poolSource").stdstringValue() == "network")
+            throw cRuntimeError("Select Mode 2 network provisioning only at startup");
+        configurePool();
+        EV_INFO << "mode2 poolSource source=" << par("poolSource").stringValue() << " bitmap=" << activeBitmap << endl;
+    }
+}
+
 void Mode2Pool::configurePool()
 {
-    const std::string bitmap = par("poolBitmap").stdstringValue();
+    const std::string source = par("poolSource").stdstringValue();
+    if (source == "acquiring") {
+        if (activeBitmap.empty())
+            throw cRuntimeError("Mode 2 acquisition needs a previously applied pool");
+        return;
+    }
+    networkMode = source == "network";
+    const char *parameter = (networkMode || source == "preconfigured") ? "poolBitmap" :
+        source == "common" ? "commonPoolBitmap" : source == "dedicated" ? "dedicatedPoolBitmap" : nullptr;
+    if (!parameter)
+        throw cRuntimeError("Unknown Mode 2 pool source '%s'", source.c_str());
+    applyBitmap(par(parameter).stdstringValue());
+}
+
+void Mode2Pool::applyBitmap(const std::string& bitmap)
+{
+    if (!activeBitmap.empty()) {
+        if (bitmap == activeBitmap)
+            return;
+        // A scheduled transmission or feedback still refers to the old logical slot map.
+        if (!work.empty())
+            throw cRuntimeError("Cannot replace the Mode 2 pool with scheduled slot work");
+    }
+    auto enabled = enabledSlots(bitmap);
+    physicalIndices.clear();
+    logicalIndices.assign(cycleSlots, -1);
+    for (int slot = 0; slot < cycleSlots; ++slot) {
+        if (enabled[slot]) {
+            logicalIndices[slot] = physicalIndices.size();
+            physicalIndices.push_back(slot);
+        }
+    }
+    reservationSlots = physicalIndices.size() * reservationMs / CYCLE_MS;
+    competitorSlots = physicalIndices.size() * competitorMs / CYCLE_MS;
+    if (reservationSlots < 1 || competitorSlots < 1)
+        throw cRuntimeError("Mode 2 pool has no usable logical reservation period");
+    activeBitmap = bitmap;
+    clearPoolHistory();
+}
+
+std::vector<bool> Mode2Pool::enabledSlots(const std::string& bitmap) const
+{
     if (bitmap.empty() || bitmap.size() > 160 || bitmap.find_first_not_of("01") != std::string::npos
         || bitmap.find('1') == std::string::npos)
         throw cRuntimeError("Mode 2 pool bitmap must contain 1 to 160 binary digits and at least one set bit");
@@ -371,7 +465,7 @@ void Mode2Pool::configurePool()
     const int usable = std::count(unavailable.begin(), unavailable.end(), false);
     const int reserved = usable % bitmap.size();
     int usableIndex = 0, bitmapIndex = 0, reservedIndex = 0;
-    logicalIndices.assign(cycleSlots, -1);
+    std::vector<bool> enabled(cycleSlots);
     for (int slot = 0; slot < cycleSlots; ++slot) {
         if (unavailable[slot])
             continue;
@@ -381,15 +475,20 @@ void Mode2Pool::configurePool()
             ++reservedIndex;
             continue;
         }
-        if (bitmap[bitmapIndex++ % bitmap.size()] == '1') {
-            logicalIndices[slot] = physicalIndices.size();
-            physicalIndices.push_back(slot);
-        }
+        enabled[slot] = bitmap[bitmapIndex++ % bitmap.size()] == '1';
     }
-    reservationSlots = physicalIndices.size() * reservationMs / CYCLE_MS;
-    competitorSlots = physicalIndices.size() * competitorMs / CYCLE_MS;
-    if (reservationSlots < 1 || competitorSlots < 1)
-        throw cRuntimeError("Mode 2 pool has no usable logical reservation period");
+    return enabled;
+}
+
+void Mode2Pool::clearPoolHistory()
+{
+    // Grants and sensing projections use pool-relative indices. Established
+    // service relationships survive a change in the time resource pattern.
+    for (auto& station : stations) {
+        station.grant.reset();
+        station.observations.clear();
+        station.missed.clear();
+    }
 }
 
 void Mode2Pool::configureThresholds()
@@ -490,6 +589,22 @@ std::vector<Mode2Pool::Resource> Mode2Pool::candidates(int sender, Slot now, sim
     const Slot deadlineSlot = slotOf(deadline);
     const Slot last = selectionWindowMin == 0 ? std::min(now + selectionEnd, deadlineSlot - 1) :
                       std::min(now + std::max(selectionEnd, selectionWindowMin), deadlineSlot);
+    if (provisioning.exceptional()) {
+        // No normal sensing results. Draw from the exceptional grid
+        // without applying missed-slot or SCI exclusions.
+        std::vector<Resource> available;
+        for (Slot slot = now + selectionStart; slot <= last; ++slot) {
+            const Slot poolSlot = logical(slot);
+            if (poolSlot >= 0)
+                for (int subchannel = 0; subchannel < subchannels; ++subchannel)
+                    available.push_back({poolSlot, subchannel});
+        }
+        EV_INFO << "mode2 exceptional tx=" << role(sender) << " now=" << now;
+        for (const auto& resource : available)
+            EV_INFO << " " << physical(resource.logical) << ":" << resource.subchannel;
+        EV_INFO << endl;
+        return available;
+    }
     const auto sensingEnd = now - sensingProcessingSlots; // Exclusive.
     std::vector<Candidate> grid;
     for (Slot slot = now + selectionStart; slot <= last; ++slot) {
@@ -592,7 +707,7 @@ std::optional<Mode2Pool::Resource> Mode2Pool::select(int sender, Slot now, simti
             }), resources.end());
         return resources;
     };
-    if (initial && grant && (grant->remaining > 0 || (keepProbability > 0 && uniform(0, 1) < keepProbability))) {
+    if (initial && !provisioning.exceptional() && grant && (grant->remaining > 0 || (keepProbability > 0 && uniform(0, 1) < keepProbability))) {
         const int remaining = grant->remaining > 0 ? grant->remaining : newCounter();
         bool preempt = false;
         const auto eligible = eligibleResources(remaining, true, &preempt);
@@ -608,11 +723,11 @@ std::optional<Mode2Pool::Resource> Mode2Pool::select(int sender, Slot now, simti
             return grant->next;
         }
     }
-    const int repetitions = initial ? newCounter() : 1;
+    const int repetitions = initial && !provisioning.exceptional() ? newCounter() : 1;
     const auto eligible = eligibleResources(repetitions, false);
     if (eligible.empty())
         return {};
-    const auto index = station.preference < 0 ? intuniform(0, eligible.size() - 1) :
+    const auto index = provisioning.exceptional() || station.preference < 0 ? intuniform(0, eligible.size() - 1) :
                        station.preference % eligible.size();
     const auto selected = eligible[index];
     if (initial) {
@@ -733,6 +848,11 @@ void Mode2Pool::admit(int sender, std::unique_ptr<Packet> owned, simtime_t deadl
                 << " service=" << station.service << " action=" << (accepted ? "established" : "rejected") << endl;
         station.peers[receiver] = accepted;
     }
+    if (provisioning.blocked()) {
+        emit(droppedSignal, 1L);
+        EV_INFO << "mode2 drop tx=" << role(sender) << " tree=" << packet->getTreeId() << " reason=noNetworkPool" << endl;
+        return;
+    }
     auto resource = select(sender, slotOf(simTime()), deadline, true, B(packet->getDataLength()).get());
     if (!resource) {
         emit(droppedSignal, 1L);
@@ -744,7 +864,7 @@ void Mode2Pool::admit(int sender, std::unique_ptr<Packet> owned, simtime_t deadl
     scheduleAttempt(transport, *resource, 0);
     // Slot work runs at the end of the indicated slot. Never schedule a check in the past.
     const Slot reviewSlot = physical(resource->logical) - lateCheckSlots;
-    if (lateCheckSlots && timeOf(reviewSlot) > simTime() && (!station.grant->advertised || preemptionEnabled))
+    if (!provisioning.exceptional() && lateCheckSlots && timeOf(reviewSlot) > simTime() && (!station.grant->advertised || preemptionEnabled))
         work[reviewSlot - 1].reviews.push_back(sender);
 }
 
@@ -752,7 +872,9 @@ void Mode2Pool::review(int sender, Slot now)
 {
     auto& station = stations[sender];
     auto& grant = *station.grant;
-    auto& pending = work.at(physical(grant.next.logical)).data;
+    const Slot scheduledSlot = physical(grant.next.logical);
+    auto& scheduled = work.at(scheduledSlot);
+    auto& pending = scheduled.data;
     auto attempt = std::find_if(pending.begin(), pending.end(), [sender](const Attempt& item) {
         return item.transport->sender == sender;
     });
@@ -773,6 +895,9 @@ void Mode2Pool::review(int sender, Slot now)
         return;
 
     pending.erase(attempt);
+    // An abandoned slot must not keep the old pool busy after a late move.
+    if (pending.empty() && scheduled.feedback.empty() && scheduled.reviews.empty())
+        work.erase(scheduledSlot);
     eligible.erase(std::remove_if(eligible.begin(), eligible.end(), [&](const Resource& resource) {
         return timeOf(physical(resource.logical) + 1) > transport->deadline;
     }), eligible.end());
@@ -847,7 +972,9 @@ void Mode2Pool::resolveData(Slot physical, const SlotWork& slot,
         const int sender = transport.sender;
         const auto tree = transport.packet->getTreeId();
         auto& station = stations[sender];
-        const bool reserve = attempt.number == 0;
+        const bool reserve = attempt.number == 0 && !provisioning.exceptional();
+        if (provisioning.exceptional())
+            station.grant->remaining = 0;
         if (reserve) {
             --station.grant->remaining;
             station.grant->next.logical += period(sender);
@@ -901,7 +1028,8 @@ void Mode2Pool::resolveData(Slot physical, const SlotWork& slot,
                     interference += linear(receivedPowerDbm(other.transport->sender, receiver,
                                                            range(other.transport->sender, receiver)));
             const double sinr = linear(receivedDbm) / interference;
-            const bool control = !busy[receiver] && sinr >= controlThreshold;
+            const bool monitored = receiveSlots.empty() || receiveSlots[physical % cycleSlots];
+            const bool control = monitored && !busy[receiver] && sinr >= controlThreshold;
             const bool secondStage = control && sinr >= secondStageThreshold;
             const auto wire1 = Pc5SciBits::decodeFirst(firstWire, subchannels, feedbackEnabled && feedbackPeriod != 1, attempt.subchannel);
             const auto wire2 = Pc5SciBits::decodeSecond(secondWire);
@@ -923,7 +1051,7 @@ void Mode2Pool::resolveData(Slot physical, const SlotWork& slot,
             emit(sinrSignal, decibels(sinr));
             EV_INFO << "mode2 receive tx=" << role(sender) << " rx=" << role(receiver) << " tree=" << tree
                     << " attempt=" << attempt.number << " physical=" << physical << " subchannel=" << attempt.subchannel
-                    << " halfDuplex=" << busy[receiver] << " distanceM=" << distance
+                    << " monitored=" << int(monitored) << " halfDuplex=" << busy[receiver] << " distanceM=" << distance
                     << " rsrpDbm=" << rsrp << " sinrDb=" << decibels(sinr)
                     << " control=" << control << " data=" << data << " secondStage=" << secondStage;
             if (feedbackEnabled && addressed && transport.combinedSinr > 0)

@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/protocol/flexray/FlexRaySyncDriftConvergence.test,93a2133734470a27aa5240e8f8a3dbef328a12f86b709e7052e9eb788762a976,0,inet native flex,MODE=release tests/run-test tests/protocol/flexray/FlexRaySyncDriftConvergence.test
+debug,tests/protocol/flexray/FlexRaySyncDriftConvergence.test,93a2133734470a27aa5240e8f8a3dbef328a12f86b709e7052e9eb788762a976,0,inet native flex,MODE=debug tests/run-test tests/protocol/flexray/FlexRaySyncDriftConvergence.test

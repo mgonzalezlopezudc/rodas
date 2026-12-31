@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/module/TsnTaggedRecovery.test,cc4ea4fd3375375012ea352273d7af2dc81594e550b3a4d8660737086b5b6186,0,inet native,MODE=release tests/run-test tests/module/TsnTaggedRecovery.test
+debug,tests/module/TsnTaggedRecovery.test,cc4ea4fd3375375012ea352273d7af2dc81594e550b3a4d8660737086b5b6186,0,inet native,MODE=debug tests/run-test tests/module/TsnTaggedRecovery.test

@@ -71,6 +71,8 @@ class INET_API CanBus : public SimpleModule
     std::multimap<simtime_t, std::function<void()>> monitorEvents;
     CanPhy *controller(int port);
     void monitorAt(simtime_t time, std::function<void()> check);
+    bool enableLocalArbitration = false;         ///< Resolve simultaneous contenders at their propagated sample points.
+    bool enableLocalResynchronization = false;  ///< Apply positive phase corrections to recessive bidders.
     bool reportArbitrationLossAtBitTime = false;  ///< Delay `CAN_SIG_ARB_LOST` notifications until the losing bit time.
     bool anyBitTimingCheckEnabled = false;        ///< True if at least one port requested bit-timing checks.
     bool enableNominalSampling = false;           ///< Enable quantum-grid waveform sampling at compatible receivers.
@@ -152,6 +154,14 @@ class INET_API CanBus : public SimpleModule
     std::vector<simtime_t> portRecessiveSince;           ///< Start time of uninterrupted recessive bus observation for port.
     std::vector<PortTimingConfig> portTiming;            ///< Bit-timing configuration per port.
     std::vector<double> portPositions;                   ///< Linear bus positions (meters) indexed by port.
+    struct Contender {
+        std::vector<uint8_t> prefix;                    ///< Stuffed SOF through the last comparison bit.
+        size_t arbitrationSize;                         ///< Excludes Classical drive needed only for a mixed contest.
+        simtime_t samplePhase;                          ///< Uncorrected sample offset.
+        simtime_t correction = SIMTIME_ZERO;            ///< One correction per sample interval.
+    };
+    std::map<int, Contender> contenders;
+    int arbitrationBit = 0;
     std::map<int, CanSignal *> pendingBids;              ///< Arbitration bids received during `BusPhase::ARBITRATION`.
     /// @}
 
@@ -277,6 +287,9 @@ class INET_API CanBus : public SimpleModule
      * completion or error aborts.
      */
     void resolveArbitration();
+
+    /// Returns true once all local samples of the deciding bit have run.
+    bool sampleArbitration();
 
     /**
      * Notifies compatible receivers when a recessive CAN XL `resXL` bit is

@@ -35,6 +35,156 @@ Each initial grant picks a candidate uniformly unless the experiment sets a fixe
 
 With `preemptionEnabled`, an already advertised opportunity that fits the window is surrendered only if conflicting SCI has strictly higher priority and exceeds the **final** threshold after relaxation. This rule applies both at submission and at the late check. The model implements the enabled setting, without an extra priority cutoff, multi-resource grants, congestion control or a separate check on the retry. See the [paired observations and worked example](../../../tests/reports/conformance/pc5-followup.md). [TS 38.214 §§8.1.4 and 8.1.6][38.214] [TS 38.321 V16.13.0 §5.22.1][38.321]
 
+## Changing the time pool during a run
+
+The default `poolSource` is `preconfigured`, which uses `poolBitmap`. The
+`common` and `dedicated` sources use `commonPoolBitmap` and
+`dedicatedPoolBitmap`. Supply the corresponding bitmap before selecting
+either source. All three share the same frequency, subchannels and
+unavailable slots. The optional scenario manager in `CellularBraking`
+can change the source between transmissions. For example, these settings
+begin acquisition at 360 ms and apply the common map at 460 ms.
+
+```ini
+*.hasPoolScenario = true
+*.pool.poolBitmap = "0010000000"
+*.pool.commonPoolBitmap = "0000100000"
+*.poolScenario.script = xml("<script><set-param t='360ms' module='pool' par='poolSource' value='acquiring'/><set-param t='460ms' module='pool' par='poolSource' value='common'/></script>")
+```
+
+During acquisition the existing map and grants stay active. A different
+bitmap changes the meaning of logical slot indices, so applying it clears
+grants, missed slots and sensing observations. Established services remain
+in place. A replacement while slot work is scheduled raises an error.
+The [transition check](../../../tests/misc/cellular/check_pool_transition.py)
+drives all three sources on a single carrier. The script supplies source
+events directly.
+
+### Selecting a pool from decoded observations
+
+Set `poolSource = "network"` at startup to let the pool choose between
+preconfiguration and a common time map. Use the same scenario manager to
+write `networkObservation` between slot transactions. Each update is one
+of the following space-separated records.
+
+* `scan` replaces the set of detected cells. Append one group of six
+  values per cell in preference order. Each group gives a positive cell
+  ID, carrier frequency in Hz, Srxlev and Squal margins in dB, advertised
+  sidelink frequency in Hz (zero for none) and value tag from 0 to 31.
+  A bare `scan` removes all cells.
+* `segment 2 4 1 1 00000` supplies cell 2, tag 4, segment index 1,
+  a last-segment flag of one and five bitmap digits. Indices start at zero.
+  Matching segments can arrive out of order. A provider or tag change
+  discards stored slices. A complete map needs 10 to 160 digits and at
+  least one enabled slot. The usable slots must also yield a positive
+  logical reservation period for each sender.
+
+For example, `scan 2 3500000000 1 1 5900000000 4` reports a 3.5 GHz cell
+providing a map for 5.9 GHz. With the target set to 5.9 GHz, the pool
+reports out of coverage because no cell on the target carrier meets
+both positive margins. Yet the advertisement prevents fallback to
+preconfiguration. After the segment above, `segment 2 4 0 0 00001`
+completes the common map `0000100000`.
+
+The model takes the first suitable provider, preferring the target
+carrier. When in coverage or when a matching advertisement exists, it
+blocks resource selection until a complete common map is available.
+Blocking clears grant and sensing history. With neither condition it
+uses the preconfigured map. This conservative policy differs from
+scripted acquisition, which retains the old map. The
+[coverage check](../../../tests/misc/cellular/check_pool_coverage.py)
+uses decoded margins and bitmap slices. Radio measurements, cell ranking,
+encoded SIB12 messages and per-station receive pools remain outside this
+profile.
+
+### Encoded pool configuration
+
+With `poolSource = "network"`, a `serving` observation selects the
+[restricted RRC profile](../../../tests/reports/black-box/97/README.md).
+The same `networkObservation` input accepts three records for this path.
+
+* `serving 00101 42 1 5900000000 1 1 5900000000 3` supplies the PLMN,
+  system information area and one cell observation in the six-field
+  format above. Use area −1 for cell-scoped information. This profile
+  requires one suitable provider on the target carrier.
+* `sib12 1 3 HEX` supplies cell ID, value tag and a hexadecimal
+  UPER-encoded SIB12-r16 segment. After all matching segments arrive,
+  the selector decodes their concatenated SIB12-IEs value.
+* `rrc 1 HEX` supplies a direct UPER RRCReconfiguration from cell 1.
+  A dedicated setup takes precedence over the common map. Release
+  returns to the available common map. Changing cell or PLMN clears
+  the dedicated configuration. A bare `scan` still reports loss.
+
+The model retains one completed SIB12 map across loss. A serving
+observation can reuse it when the PLMN, value tag and scope match.
+Area-scoped entries match the area ID across cells. Cell-scoped entries
+require the same cell. A successful confirmation restarts the three-hour
+reuse interval. Expiry is checked when observations arrive and limits
+future reuse. It does not by itself revoke an applied map. A change of
+cell, network, area or tag clears an incomplete assembly. The scenario's
+femtosecond clock cannot span three hours, so choose a coarser clock
+for long simulations.
+
+The [decoder](../src/rodas/cellular/Mode2Rrc.h) accepts one fixed layout
+with Point A NR-ARFCN 792000, 15 kHz spacing, 20 resource blocks and
+two ten-block subchannels starting at zero. One normal transmit pool
+supplies a 10–160 bit time map. The configured frequency in Hz labels
+the scenario carrier and drives the link budget independently of the
+encoded Point A. The model performs no spectrum placement check. The
+serving observation supplies cell identity and suitability directly.
+The profile omits radio channel wrappers, transaction acknowledgments
+and handover target receive pools.
+
+### Receive monitoring and exceptional resources
+
+An encoded SIB12 may include a receive pool and an exceptional transmit
+pool alongside the normal transmit pool. The receiver maps its own
+bitmap onto physical slots using the same exclusions as the transmitter.
+When a slot falls outside the receive map, the trace reports `monitored=0`
+and neither SCI stage nor data is decoded. All three stations share
+the receive configuration. If the receive bitmap is absent, the model
+retains its original behavior of monitoring every transmit opportunity.
+
+The [monitoring fixture](../../../tests/misc/cellular/check_pool_monitoring.py)
+illustrates why the maps are separate. A dedicated setup moves transmission
+from slot residue 4 to residue 6. The broadcast receive map still includes
+only residues 4 and 8. The transmitter can schedule the frame at 716 ms,
+but the destination misses it. When a later SIB12 changes the receive
+map to residue 6 alone, the dedicated transmission at 1316 ms reaches
+the destination and the common transmission at 1414 ms misses it.
+
+After selecting a serving cell, use `sensing unavailable` and
+`sensing available` to report normal-pool sensing readiness. The default
+is available. While unavailable, the selector uses the common exceptional
+pool if configured and otherwise blocks transmission. With an active
+dedicated pool, fallback also requires `sl-UE-SelectedConfig-r16` setup.
+The decoder accepts setup with all optional fields absent. It draws a slot
+and subchannel uniformly from the eligible exceptional opportunities,
+subject to capacity and deadline. It bypasses sensing exclusions, the
+preference index, periodic reservations and late checks. When normal
+sensing returns the selector uses the dedicated map if still configured,
+otherwise the common map. Readiness is an external input. The model
+does not estimate it from measurement history.
+
+Connection events use the same `networkObservation` input. The shared
+selector starts idle. The following transitions model the effect of
+selected connection events on the time maps. They omit RRC timers
+and control plane message exchange.
+
+| Input | Prior state | Result |
+| --- | --- | --- |
+| `connection establish` | Idle | Establishing |
+| `connection resume` | Inactive | Resuming |
+| `connection reject` | Establishing or resuming | Returns to idle or inactive respectively |
+| `rrc 1 HEX` | Serving cell 1 selected | Connected, with the supplied dedicated setup or release |
+| `connection suspend` | Connected | Inactive, dedicated override cleared |
+| `connection release` | Connected | Idle, dedicated override cleared |
+
+The direct RRC input can represent an already established connection.
+Releasing the dedicated pool inside that message leaves the connection
+active. Changing serving cell or PLMN returns the model to idle with
+sensing available. Submit updates between slot transactions.
+
 ## From control information to delivery
 
 The pool resolves all same-slot transmissions together. At each receiver, a free-space link budget converts the slot-end distance to received power, and the sum of co-channel interference and configured noise determines the signal-to-interference-plus-noise ratio (SINR). Half-duplex radios miss reception during any slot in which they transmit. Otherwise, separate thresholds govern first-stage SCI on PSCCH, second-stage SCI on PSSCH, and the payload. A first-stage SCI decode feeds the reservation history even if the second stage or the payload fails. The received power normalized to one subcarrier models the reference-signal power used for sensing. A configurable extra loss between source and competitor can hide those stations from each other while both remain audible to the destination. [TS 38.211 §8][38.211] [TS 38.212 V16.14.0 §§8.3–8.4][38.212] [TS 38.214 §8.4.2.1][38.214]

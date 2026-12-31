@@ -6,7 +6,7 @@ rate limit of +121 microticks and stays in NORMAL_ACTIVE. The second moves
 the odd-cycle frames one receiver microtick later, producing +122 before
 limiting. The receiver reports +121 with EXCEEDS_BOUNDS, enters
 NORMAL_PASSIVE and uses the clipped rate in the following even cycle.
-[Fixture](../../../protocol/flexray/FlexRaySyncRateMidpoint.test) ·
+[Fixture](https://github.com/mgonzalezlopezudc/rodas/blob/fb196ca329ce2541b84bc3214c736e5292dc7395/tests/protocol/flexray/FlexRaySyncRateMidpoint.test) ·
 [Review 71](../71/README.md)
 
 ## Stimulus and oracle

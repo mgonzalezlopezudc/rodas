@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/protocol/can/Iso11898FdFrameValidity.test,6d358a24004eb5e44c5c53a54e3b6195d787ae0c8a8a2244d61b28da30f75ebf,0,inet native can,MODE=release tests/run-test tests/protocol/can/Iso11898FdFrameValidity.test
+debug,tests/protocol/can/Iso11898FdFrameValidity.test,6d358a24004eb5e44c5c53a54e3b6195d787ae0c8a8a2244d61b28da30f75ebf,0,inet native can,MODE=debug tests/run-test tests/protocol/can/Iso11898FdFrameValidity.test

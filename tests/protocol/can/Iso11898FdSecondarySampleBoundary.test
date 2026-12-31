@@ -1,0 +1,182 @@
+%description:
+ISO 11898-1:2024 7.3.4 and 6.6.21.3.1. On three independent FBFF links,
+the loop delay moves the ESI bit's secondary sample point across the
+next primary sample without changing the transmitted bits or either
+clock. The sender detects the mismatch at the first primary sample
+strictly after the secondary sample and begins a nominal-rate active
+error flag after nominal Phase_Seg2. A fourth, compensated link
+completes despite delayed ESI feedback disagreeing at the primary sample.
+
+%includes:
+#include <cmath>
+#include <string>
+#include "../../CanConfirmation.h"
+#include "../../CanObservedPhy.h"
+#include "../../CanPhaseObserver.h"
+
+%global:
+using namespace inet;
+using namespace inet::physicallayer;
+using namespace inet::protocoltest;
+
+class FdSecondarySampleBus : public CanPhaseObserver
+{
+    void handleMessage(cMessage *msg) override
+    {
+        const auto *bid = dynamic_cast<const CanSignal *>(msg);
+        if (bid && bid->getSignalType() == CAN_SIG_ARB_BID) {
+            // Figures 18 and 20, from SOF to DLC. With ID 0x555, active ESI
+            // and DLC 8 there is no run of five equal bits in this prefix.
+            const std::string prefix = "0101010101010010101000";
+            if (bid->getWireBitsArraySize() < prefix.size())
+                throw cRuntimeError("Truncated FBFF bid");
+            for (size_t i = 0; i < prefix.size(); ++i)
+                if (bid->getWireBits(i) != prefix[i] - '0')
+                    throw cRuntimeError("Unexpected FBFF bit at index %zu", i);
+        }
+        CanPhaseObserver::handleMessage(msg);
+    }
+};
+Define_Module(FdSecondarySampleBus);
+
+Define_ProtocolTestProgram()
+{
+    ProtocolTest test("iso11898_fd_secondary_sample_boundary");
+    constexpr double deadline = 0.009;
+    auto at = [](int64_t offsetPs) {
+        return [when = SimTime(1, SIMTIME_MS) + SimTime(offsetPs, SIMTIME_PS)](const MatchContext& c) {
+            return c.event.time == when;
+        };
+    };
+    auto sampleOffset = [](int64_t offsetPs) {
+        return [when = SimTime(offsetPs, SIMTIME_PS)](const MatchContext& c) {
+            return SimTime(c.event.value) == when;
+        };
+    };
+    auto expectOne = [&](EventPattern event, MatchPredicate predicate) {
+        test.meanwhile(exactlyTimes(1, event.within(deadline)))
+            .meanwhile(exactlyTimes(1, event.filterEvent(predicate)));
+    };
+
+    // From BRS SP at 33.5 us, the 125 ns data Phase_Seg2 ends at
+    // ESI start (33.625 us). A 531.25 ns offset from delayed ESI start
+    // reads within the first DLC bit, recessive. That bit's primary SP
+    // is at 34.5 us; the next primary SP is at 35 us. Nominal
+    // Phase_Seg2 adds 500 ns before the flag starts.
+    const struct {
+        const char *link;
+        int64_t sspOffsetPs;
+        int reactionBit;
+        int64_t primaryPs;
+    } failures[] = {
+        {"before", 843750, 18, 34500000},
+        {"coincident", 875000, 19, 35000000},
+        {"after", 906250, 19, 35000000},
+    };
+    for (const auto& failure : failures) {
+        const auto phy = std::string(failure.link) + ".sender.can[0].phy";
+        const auto mac = std::string(failure.link) + ".sender.can[0].mac";
+        const auto bus = std::string(failure.link) + ".bus";
+        const auto rx = std::string(failure.link) + ".receiver.can[0].mac";
+        const auto flagPs = failure.primaryPs + 500000;
+        requireOneShotFailure(test, mac.c_str(), SimTime(1, SIMTIME_MS) + SimTime(flagPs, SIMTIME_PS));
+        expectOne(on(phy.c_str()).signal("canTxSampleOffset"), sampleOffset(failure.sspOffsetPs));
+        expectOne(on(phy.c_str()).signal("canSecondarySample"),
+            [when = at(33625000 + failure.sspOffsetPs)](const MatchContext& c) {
+                return when(c) && c.event.value == 4 * 17 + 1;
+            });
+        expectOne(on(phy.c_str()).signal("canTxMismatchReaction"),
+            [when = at(failure.primaryPs), bit = failure.reactionBit](const MatchContext& c) {
+                return when(c) && c.event.value == bit;
+            });
+        expectOne(on(bus.c_str()).signal("dominantInterval"), [when = at(flagPs)](const MatchContext& c) {
+            return when(c) && std::fabs(c.event.value - 12e-6) < 1e-12;
+        });
+        expectOne(on(phy.c_str()).signal("observedDetectorErrorType"), [when = at(flagPs)](const MatchContext& c) {
+            return when(c) && c.event.value == can::CAN_ERR_BIT;
+        });
+        expectOne(on(mac.c_str()).signal("canTecChanged"), [when = at(flagPs)](const MatchContext& c) {
+            return when(c) && c.event.value == 8;
+        });
+        test.meanwhile(never(on(rx.c_str()).signal("packetReceivedFromLower").within(deadline)));
+    }
+
+    // With 625 ns of delay, the primary ESI sample at 34 us would
+    // observe the recessive BRS bit. The compensated 1 us sample sees ESI.
+    requireConfirmation(test, "clean.sender.can[0].mac");
+    expectOne(on("clean.sender.can[0].phy").signal("canTxSampleOffset"), sampleOffset(1000000));
+    return test
+        .meanwhile(never(on("clean.sender.can[0].phy").signal("canTxMismatchReaction").within(deadline)))
+        .meanwhile(never(on("clean.bus").signal("dominantInterval").within(deadline)))
+        .meanwhile(exactlyTimes(1, on("clean.receiver.can[0].mac").signal("packetReceivedFromLower").within(deadline)));
+}
+
+%activity:
+EV << "iso11898_fd_secondary_sample_boundary compiled\n";
+
+%file: test.ned
+
+import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
+
+simple FdSecondarySampleBus extends CanPhaseObserver
+{
+    parameters:
+        @class(FdSecondarySampleBus);
+}
+
+module FdSecondarySampleLink
+{
+    submodules:
+        bus: FdSecondarySampleBus;
+        sender: CanNode;
+        receiver: CanNode;
+    connections:
+        sender.cang[0] <--> bus.port++;
+        receiver.cang[0] <--> bus.port++;
+}
+
+network FdSecondarySampleBoundaryNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        before: FdSecondarySampleLink;
+        coincident: FdSecondarySampleLink;
+        after: FdSecondarySampleLink;
+        clean: FdSecondarySampleLink;
+}
+
+%inifile: omnetpp.ini
+
+[General]
+network = FdSecondarySampleBoundaryNet
+sim-time-limit = 10ms
+simtime-resolution = ps
+seed-set = 0
+
+*.*.bus.enableControllerMonitoring = true
+
+*.before.sender.can[0].phy.transceiverLoopDelay = 312.5ns
+*.coincident.sender.can[0].phy.transceiverLoopDelay = 343.75ns
+*.after.sender.can[0].phy.transceiverLoopDelay = 375ns
+*.clean.sender.can[0].phy.transceiverLoopDelay = 625ns
+*.clean.sender.can[0].phy.fdSspOffset = 12
+*.*.sender.can[0].phy.fdSspOffset = 17
+*.*.sender.can[0].phy.typename = "CanObservedPhy"
+*.*.sender.can[0].phy.enableTransmitterDelayCompensation = true
+*.*.sender.can[0].mac.oneShotMode = true
+
+*.*.sender.numApps = 1
+*.*.sender.app[0].frameFormat = "fbff"
+*.*.sender.app[0].brs = true
+*.*.sender.app[0].canId = 0x555
+*.*.sender.app[0].payloadLength = 8B
+*.*.sender.app[0].fillByte = 0x55
+*.*.sender.app[0].sendCount = 1
+*.*.sender.app[0].startTime = 1ms
+*.*.sender.app[0].receiveEnabled = false
+*.*.receiver.numApps = 1
+*.*.receiver.app[0].sendCount = 0
+
+%contains: stdout
+PROTOCOLTEST iso11898_fd_secondary_sample_boundary: PASS

@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/protocol/can/Iso11898PassiveTransitionsAndEsi.test,4e132efe0f6dd51a11771424d6c61dc03d10a95d31c0b336c914295d9ff5a61f,0,inet native can,MODE=release tests/run-test tests/protocol/can/Iso11898PassiveTransitionsAndEsi.test
+debug,tests/protocol/can/Iso11898PassiveTransitionsAndEsi.test,4e132efe0f6dd51a11771424d6c61dc03d10a95d31c0b336c914295d9ff5a61f,0,inet native can,MODE=debug tests/run-test tests/protocol/can/Iso11898PassiveTransitionsAndEsi.test

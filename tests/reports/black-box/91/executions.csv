@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/protocol/flexray/FlexRaySyncThroughChannelOutage.test,0a853e48833617b4b2fdde99eb6d7c60c3ad67928fc4b040df3e3d75f52069a9,0,inet native flex,MODE=release tests/run-test tests/protocol/flexray/FlexRaySyncThroughChannelOutage.test
+debug,tests/protocol/flexray/FlexRaySyncThroughChannelOutage.test,0a853e48833617b4b2fdde99eb6d7c60c3ad67928fc4b040df3e3d75f52069a9,0,inet native flex,MODE=debug tests/run-test tests/protocol/flexray/FlexRaySyncThroughChannelOutage.test

@@ -1,5 +1,11 @@
 # TSN stream identification, recovery and timing amendments
 
+[Review 101](../black-box/101/README.md) sends nine frames through an Ethernet MAC. Five reach the destination because recovery keeps separate histories for two compound streams that reuse sequence numbers. The four duplicate events are counted in aggregate. A comparison with only the latest number in each stream could also pass.
+
+[Review 96](../black-box/96/README.md) supplies R-tag bytes after the tag protocol identifier. A packet at 12 ms arrives after the same-time reset at default priority. This ordering is a simulator convention. A separate trace checks the 16-bit wrap through decoding.
+
+[Review 92](../black-box/92/README.md) checks a 65535 to 0 transition at the numbered merger input. Duplicate and rogue discards postpone the Individual reset to 29 ms. The shared controls reset at 12 and 23 ms. The probe observes aggregate discard categories and sends no frame at a reset deadline.
+
 The automotive assessment uses IEEE 802.1DG-2025. Its dated references
 select IEEE 802.1CB-2017 for Frame Replication and Elimination for
 Reliability (FRER) and IEEE 802.1AS-2020 for generalized Precision Time
@@ -61,6 +67,8 @@ known-stream handle. [IEEE 802.1CBdb-2021 source, §9.1.6.7](../../../doc/projec
 [IEEE 802.1CB-2017/Cor 1-2026 source, pp. 14–15](../../../doc/project/evidence/standard/ieee/802.1cb-2017-cor1-2026/sources.csv)
 
 ## Amended FRER recovery
+
+[Review 87](../black-box/87/README.md) extends the forward-gap experiment with a delayed secondary path. When the primary path loses sequence 1, the bridge receives that number one or two positions late. At history length two the older of these arrivals is outside the window. Increasing the history to three admits it. Assigning a separate recovery instance to each member instead passes both initial copies of sequence 0.
 
 In IEEE 802.1CBdb-2021 §7.4.3.4, vector recovery uses a signed modular
 sequence-number difference `delta` from the recovery reference. For
@@ -133,9 +141,7 @@ discard total equals the number of delivered frames, as expected from the
 second copy of each delivery. These are aggregate counts, with
 initialization included in the reset count. Individual discard reasons
 and the exact reset instant are unobserved. The regression covers the
-forward window and recovery after this gap. It leaves the negative edge,
-wraparound, Individual recovery and match recovery outside the RODAS
-run. [Checker assertions](../../misc/automotive/check_vector_recovery.py)
+forward window and recovery after this gap. The [late-frame runs](../black-box/87/README.md) add the negative edge and separate Individual histories. Wraparound and match recovery remain open. [Checker assertions](../../misc/automotive/check_vector_recovery.py)
 
 ## Corrected and amended gPTP
 

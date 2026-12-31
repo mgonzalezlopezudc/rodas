@@ -1,6 +1,6 @@
 %description:
 Use eight sync slot IDs and a receiver oscillator at +100 ppm to exercise
-the fault-tolerant midpoint, the inclusive rate bound and application of
+the fault-tolerant midpoint, both inclusive rate bounds and application of
 the clipped rate in NORMAL_PASSIVE.
 
 %includes:
@@ -21,8 +21,9 @@ namespace {
 using CycleValue = std::pair<int, long>;
 using Measurement = std::tuple<int, int, int, long>;
 
-constexpr std::array evenDeviations{-70, 18, -9, 75, -34, 55, 7, 45};
-constexpr std::array deviationChanges{177, 151, 102, -17, 24, 136, 147, 100};
+constexpr std::array positiveCase{-70, 18, -9, 75, -34, 55, 7, 45};
+constexpr std::array negativeCase{70, 90, 81, 75, 60, 55, 50, 45};
+constexpr std::array deviationChanges{177, 151, 102, -17, 24, 128, 147, 100};
 
 struct MidpointObserver : cListener
 {
@@ -80,14 +81,17 @@ Define_ProtocolTestProgram()
     }));
     test.act(FlexRayTestSupport::epoch(target, 0, tickTime(400) + SimTime(3, SIMTIME_NS), true));
 
-    const bool crossLimit = cSimulation::getActiveSimulation()->getSystemModule()->par("crossLimit").boolValue();
+    auto network = cSimulation::getActiveSimulation()->getSystemModule();
+    const int sign = network->par("negative").boolValue() ? -1 : 1;
+    const int margin = network->par("margin").intValue();
+    const auto evenDeviations = sign > 0 ? positiveCase : negativeCase;
     for (int cycle = 0; cycle < 2; cycle++) {
         for (int index = 0; index < static_cast<int>(evenDeviations.size()); index++) {
-            // The second run moves each odd arrival one receiver tick later.
+            // A positive margin moves the odd arrival farther beyond the rate limit.
             // Send at the first half of the sample tick after subtracting the
             // 13 wire bit periods and 125 ns propagation preceding that edge.
             int sampleTick = 400 + cycle * 200000 + (index * 35 + 4) * 40 + evenDeviations[index]
-                + (cycle == 1 ? deviationChanges[index] + crossLimit : 0) + 60 - 3;
+                + (cycle == 1 ? sign * (deviationChanges[index] + margin) : 0) + 60 - 3;
             auto at = tickTime(sampleTick) + SimTime(3, SIMTIME_NS) - SimTime(1425, SIMTIME_NS);
             test.act(action().at(at.dbl()).run<FlexRayPhy>("node[0].flexray.phyA", [index, cycle](FlexRayPhy& phy) {
                 FlexRayTestSupport::sendFrame(phy, index + 1, cycle, 0, true, true);
@@ -95,14 +99,14 @@ Define_ProtocolTestProgram()
         }
     }
 
-    test.act(action().at(0.01505).run<FlexRayController>(target, [observer, crossLimit](FlexRayController& controller) {
+    test.act(action().at(0.01505).run<FlexRayController>(target, [observer, sign, margin, evenDeviations](FlexRayController& controller) {
         for (auto signal : MidpointObserver::signals)
             controller.unsubscribe(signal, observer.get());
 
         std::vector<Measurement> expected;
         for (int cycle = 0; cycle < 2; cycle++)
             for (int index = 0; index < static_cast<int>(evenDeviations.size()); index++)
-                expected.emplace_back(cycle, 0, index + 1, evenDeviations[index] + (cycle == 1 ? deviationChanges[index] + crossLimit : 0));
+                expected.emplace_back(cycle, 0, index + 1, evenDeviations[index] + (cycle == 1 ? sign * (deviationChanges[index] + margin) : 0));
         std::sort(observer->measurements.begin(), observer->measurements.end());
         if (observer->measurements != expected) {
             for (const auto& [cycle, channel, id, actual] : observer->measurements)
@@ -111,21 +115,25 @@ Define_ProtocolTestProgram()
         }
 
         // Two low and two high values are discarded independently for each term.
-        // Offset endpoints are (-9,45) and (93,154); rate endpoints are (100,147).
-        if (observer->offsets != std::vector<CycleValue>{{0, 18}, {1, 123 + crossLimit}, {2, 0}} ||
+        // At the bounds, odd offset endpoints are (93,154) and (-73,-21).
+        const int evenOffset = sign > 0 ? 18 : 65;
+        const int oddOffset = sign > 0 ? 123 + margin : -47 - margin;
+        const bool crossLimit = margin > 0;
+        const int rate = sign * (margin < 0 ? 120 : 121);
+        if (observer->offsets != std::vector<CycleValue>{{0, evenOffset}, {1, oddOffset}, {2, 0}} ||
             observer->offsetStatuses != std::vector<CycleValue>{{0, 0}, {1, 0}, {2, 1}})
             throw cRuntimeError("Unexpected offset correction or status");
-        if (observer->rates != std::vector<CycleValue>{{1, 121}} ||
+        if (observer->rates != std::vector<CycleValue>{{1, rate}} ||
             observer->rateStatuses != std::vector<CycleValue>{{1, crossLimit ? 2 : 0}})
-            throw cRuntimeError("Expected +121 rate correction, valid at the bound and clipped above it");
+            throw cRuntimeError("Expected rate %d with clipping only beyond the bound", rate);
 
         int expectedState = crossLimit ? 2 : 1;
         if (observer->states != (crossLimit ? std::vector<CycleValue>{{-1, 1}, {1, 2}} : std::vector<CycleValue>{{-1, 1}}) ||
             FlexRayTestSupport::state(controller) != expectedState)
             throw cRuntimeError("Expected controller state %d after the odd correction", expectedState);
 
-        const int cycle2 = 400 + 400000 + 123 + crossLimit;
-        const int startTicks[] = {400, 200400, cycle2, cycle2 + 200121};
+        const int cycle2 = 400 + 400000 + oddOffset;
+        const int startTicks[] = {400, 200400, cycle2, cycle2 + 200000 + rate};
         auto tolerance = SimTime(2, SIMTIME_FS);
         if (observer->starts.size() != std::size(startTicks))
             throw cRuntimeError("Expected four cycle starts, observed %zu", observer->starts.size());
@@ -149,7 +157,8 @@ import rodas.tests.flexray.FlexRayPassiveTestNetwork;
 network FlexRaySyncRateMidpointNetwork extends FlexRayPassiveTestNetwork
 {
     parameters:
-        bool crossLimit;
+        bool negative;
+        int margin;
 }
 
 %inifile: omnetpp.ini
@@ -158,13 +167,14 @@ network = FlexRaySyncRateMidpointNetwork
 simtime-resolution = fs
 sim-time-limit = 15.1ms
 seed-set = 0
-*.crossLimit = ${cross = false, true}
+*.negative = ${negative = false, true}
+*.margin = ${margin = -1, 0, 1}
 *.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
 *.node[0].clock.oscillator.driftRate = 0ppm
 *.node[1].clock.oscillator.driftRate = 100ppm
 *.configuration.schedule = xml("<cluster gClockDeviationMax='0.0003'><node name='node[0]' channels='A'/><node name='node[1]' channels='A' pDelayCompensationA='5' pClusterDriftDamping='2' pRateCorrectionOut='121' pAllowHaltDueToClock='false'/></cluster>")
 
-%extraargs: -r 0..1
+%extraargs: -r 0..5
 
 %contains: stdout
 PROTOCOLTEST flexray_sync_rate_midpoint: PASS

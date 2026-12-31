@@ -4,6 +4,18 @@
 
 The model measures the loop delay from the returning res or resXL edge in minimum data time quanta, using prescaler one. The SSP is that measured delay plus `fdSspOffset` or `xlSspOffset` in minimum quanta. The default of −1 uses the normal data sample offset. As specified in ISO 11898-1:2024 Clauses 7.3.4 and 6.6.21.3.1, the transmitter detects an SSP mismatch at the next normal sample. It uses nominal timing for the error flag. An SSP that falls in the following arbitration phase is skipped.
 
+To disturb one local feedback sample, enable compensation and set
+`fdFeedbackFaultBit` to an encoded bit index counted from SOF at zero.
+On every switched FD attempt the monitored value is inverted only if the
+indexed data-phase bit has an eligible SSP. The transmitted bits are
+unchanged. The default −1 disables this injection.
+
+The [CRC feedback fixture](Iso11898FdCrcFeedback.test) moves the last
+CRC bit’s SSP across the first delimiter sample. At equality the SSP
+still compares feedback and the next primary sample is in the ACK slot.
+The model stops comparing after the delimiter sample. The standard also
+allows an optional continuation for local error detection.
+
 | Setup | Normal offset | SSP with compensation | Result in the [protocol test](Iso11898TransmitterDelayCompensation.test) |
 | --- | ---: | ---: | --- |
 | FD at 2 Mbit/s with 625 ns loop delay | 375 ns | 1,000 ns | Without compensation the transmitter aborts. With compensation it samples the delayed bit and completes. |

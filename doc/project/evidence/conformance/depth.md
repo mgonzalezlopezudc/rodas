@@ -40,7 +40,9 @@ AUTOSAR CanTp subset separate.
 [Survey](../../../../tests/reports/black-box/70/README.md) maps 169 applicable
 claims, including 23 with only part of the claim in scope. [Review 74](../../../../tests/reports/black-box/74/README.md) adds the
 extended Classical and FD contest and maps outstanding Core paths by role.
-Next, cover the base FDF sample and the cross-width identifier boundaries.
+[Five more contests](../../../../tests/reports/black-box/78/README.md) cover base FDF, cross-width SRR and IDE, the last extended identifier bit and extended RTR.
+[Secondary sample timing](../../../../tests/reports/black-box/79/README.md) covers an interior FD discrepancy, and [frame validity](../../../../tests/reports/black-box/82/README.md) covers both FD formats with BRS set at every legal DLC.
+[Passive transitions](../../../../tests/reports/black-box/84/README.md) cover both error counters and unequal receiver delays. [Local feedback](../../../../tests/reports/black-box/89/README.md) covers the CRC delimiter boundary. [Unequal propagation](../../../../tests/reports/black-box/90/README.md) reverses delivery order on two receiver grids. [Review 94](../../../../tests/reports/black-box/94/README.md) enables local sampling for simultaneous Classical base bids. [Review 98](../../../../tests/reports/black-box/98/README.md) checks tied bids and shutdown. [Review 99](../../../../tests/reports/black-box/99/README.md) covers extended identifiers, mixed formats and bounded positive phase corrections. Check negative corrections and drift through withdrawal.
 The [remote arbitration review](../../../../tests/reports/black-box/65/README.md) covers equal base identifiers. For [ISO 11898-1:2024](../standard/iso/11898-1-2024/requirements.csv),
 compare base and extended frame encodings and controller decisions during
 arbitration, error confinement and restart. Inject errors on one receiver
@@ -53,8 +55,8 @@ trace startup and synchronization through channel loss and recovery.
 [Review 71](../../../../tests/reports/black-box/71/README.md) adds three claims
 for signed channel differences, missing pairs and the resulting clock grid.
 [Review 75](../../../../tests/reports/black-box/75/README.md) tests eight IDs
-at +100 ppm across the positive rate limit. For Dynamics, check the negative
-limit and follow convergence after a change in oscillator rate. Electrical qualification remains separate.
+at +100 ppm across the positive rate limit. [Review 81](../../../../tests/reports/black-box/81/README.md) extends the check to both signs. [Review 80](../../../../tests/reports/black-box/80/README.md) follows a receiver through two oscillator changes against two nominal senders.
+[Review 85](../../../../tests/reports/black-box/85/README.md) probes three macrotick boundaries during alternating channel loss at each fixed drift. [Review 91](../../../../tests/reports/black-box/91/README.md) combines two oscillator steps with a six-cycle outage and unequal restored channel differences. [Review 95](../../../../tests/reports/black-box/95/README.md) crosses passive and halt thresholds during drift changes with three sync IDs. [Review 100](../../../../tests/reports/black-box/100/README.md) checks both startup range limits using wire arrivals at nominal clock frequency. Combine these cases with drift. Electrical qualification remains separate.
 
 ### TSN
 
@@ -63,15 +65,14 @@ The [amendment assessment](../../../../tests/reports/conformance/tsn-amendments.
 Assess [bridge and end-station roles](../standard/ieee/802.1dg-2025/requirements.csv)
 with simultaneous streams, incorrect tags and policing boundaries. For the
 separate [802.1CB profile](../standard/ieee/802.1cb-2017/requirements.csv),
-observe identification and duplicate elimination across sequence wrap,
-differential delay and a failed path. Exclude optional scheduled transmission
+[Review 87](../../../../tests/reports/black-box/87/README.md) covers late copies across a path interruption. [Review 92](../../../../tests/reports/black-box/92/README.md) checks wrap and Individual timer reloads at the merger input. [Review 96](../../../../tests/reports/black-box/96/README.md) checks timeout ordering and wrap through R-tag decoding after tag protocol identification. [Review 101](../../../../tests/reports/black-box/101/README.md) exercises two compound streams through an Ethernet MAC. Add nonadjacent duplicates and VLAN tags. Exclude optional scheduled transmission
 and frame preemption from this pass.
 
 ### PC5
 
 The [provisioning assessment](../../../../tests/reports/conformance/pc5-provisioning.md) separates local selection from acquisition of a pool through network signalling and changes in coverage.
 
-For the Core target, check the selected resource pool, sensing exclusions
+[Review 88](../../../../tests/reports/black-box/88/README.md) applies scripted changes to the common time map. [Review 93](../../../../tests/reports/black-box/93/README.md) gates resource selection on decoded coverage observations and matching bitmap slices. [Review 97](../../../../tests/reports/black-box/97/README.md) adds direct SIB12 and RRCReconfiguration inputs with area-scoped reuse. [Review 102](../../../../tests/reports/black-box/102/README.md) changes receive monitoring independently of the dedicated transmit map and exercises exceptional selection during scripted sensing gaps. For the Core target, check the selected resource pool, sensing exclusions
 and sidelink control information (SCI) fields against
 [TS 38.214 V16.11.0](../standard/3gpp/ts-38214-v16.11.0/requirements.csv)
 and [TS 38.212 V16.14.0](../standard/3gpp/ts-38212-v16.14.0/requirements.csv).

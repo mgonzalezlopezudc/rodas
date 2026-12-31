@@ -1,0 +1,287 @@
+%description:
+Receive complete Ethernet MAC frames and direct R-tagged traffic to vector
+recovery. Interleave replicas of two independently numbered Compound Streams.
+
+%file: EthernetStreamRecoveryProbe.cc
+#include <array>
+#include <cstdint>
+#include <iterator>
+#include <string>
+#include <vector>
+
+#include "inet/common/ProtocolTag_m.h"
+#include "inet/common/SequenceNumberTag_m.h"
+#include "inet/common/packet/Packet.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "inet/linklayer/common/InterfaceTag_m.h"
+#include "inet/linklayer/common/MacAddressTag_m.h"
+#include "inet/networklayer/common/NetworkInterface.h"
+#include "inet/protocolelement/redundancy/StreamTag_m.h"
+
+using namespace inet;
+
+namespace tsnethernetstreamrecoverytest {
+
+enum class Outcome { Forward, Duplicate, Plain, BadFcs };
+
+struct Arrival {
+    uint8_t destinationSuffix;
+    const char *member;
+    uint16_t sequence;
+    Outcome outcome;
+    std::array<uint8_t, 4> fcs;
+};
+
+// FCS octets were computed independently with Python zlib.crc32 and
+// written least-significant octet first. The bad FCS has one flipped bit.
+static const Arrival arrivals[] = {
+    {0x11, "a1", 0x1234, Outcome::Forward,   {0xCD, 0xC4, 0xB3, 0xC0}},
+    {0x21, "b1", 0x1234, Outcome::Forward,   {0x25, 0x31, 0xA9, 0x48}},
+    {0x12, "a2", 0x1234, Outcome::Duplicate, {0x8C, 0x13, 0xE4, 0x46}},
+    {0x12, "a2", 0x1235, Outcome::Forward,   {0xFD, 0x04, 0x94, 0xE3}},
+    {0x22, "b2", 0x1234, Outcome::Duplicate, {0x64, 0xE6, 0xFE, 0xCE}},
+    {0x11, "",   0x0000, Outcome::Plain,     {0xD4, 0xFE, 0xF9, 0x68}},
+    {0x22, "b2", 0x1235, Outcome::Forward,   {0x15, 0xF1, 0x8E, 0x6B}},
+    {0x11, "a1", 0x1235, Outcome::Duplicate, {0xBC, 0xD3, 0xC3, 0x65}},
+    {0x21, "b1", 0x1235, Outcome::Duplicate, {0x54, 0x26, 0xD9, 0xED}},
+    {0x11, "a1", 0x1236, Outcome::BadFcs,    {0x6F, 0xEC, 0x22, 0x51}},
+    {0x12, "a2", 0x1236, Outcome::Forward,   {0x2F, 0x3B, 0x75, 0xD7}},
+};
+
+class EthernetStreamRecoveryProbe : public cSimpleModule, public cListener
+{
+    const simsignal_t ingress = registerSignal("packetPushedIn");
+    const simsignal_t dropped = registerSignal("packetDropped");
+    const simsignal_t duplicates = registerSignal("recoveryDiscardedPackets");
+
+    std::vector<int> decoded;
+    std::vector<int> fcsDrops;
+    std::vector<int> forwarded;
+    std::vector<int> plain;
+    std::vector<simtime_t> duplicateTimes;
+    bool observationComplete = false;
+
+    static SimTime ms(int value) { return SimTime(value, SIMTIME_MS); }
+
+    static std::vector<uint8_t> payload(const Arrival& arrival)
+    {
+        std::vector<uint8_t> bytes(46, 0xA5);
+        bytes[0] = arrival.destinationSuffix >> 4;
+        bytes[1] = arrival.sequence >> 8;
+        bytes[2] = arrival.sequence & 0xFF;
+        return bytes;
+    }
+
+    static std::vector<uint8_t> frame(const Arrival& arrival)
+    {
+        std::vector<uint8_t> bytes = {0x02, 0, 0, 0, 0, arrival.destinationSuffix,
+                                      0x02, 0, 0, 0, 0, 0xAA};
+        if (arrival.outcome != Outcome::Plain) {
+            const uint8_t high = arrival.sequence >> 8;
+            const uint8_t low = arrival.sequence & 0xFF;
+            bytes.insert(bytes.end(), {0xF1, 0xC1, 0, 0, high, low});
+        }
+        bytes.insert(bytes.end(), {0x08, 0x00});
+        const auto data = payload(arrival);
+        bytes.insert(bytes.end(), data.begin(), data.end());
+        bytes.insert(bytes.end(), arrival.fcs.begin(), arrival.fcs.end());
+        return bytes;
+    }
+
+    static int markerAtArrival(const Packet *packet)
+    {
+        const int marker = packet->getKind();
+        if (marker < 0 || marker >= static_cast<int>(std::size(arrivals)) || simTime() != ms(marker + 2))
+            throw cRuntimeError("Unexpected frame %d at %s", marker, simTime().str().c_str());
+        return marker;
+    }
+
+    static void checkDecodedPayload(const Packet *packet, int marker)
+    {
+        const auto& arrival = arrivals[marker];
+        const auto protocol = packet->findTag<PacketProtocolTag>();
+        const auto addresses = packet->findTag<MacAddressInd>();
+        MacAddress destination(0x020000000000ULL | arrival.destinationSuffix);
+        if (protocol == nullptr || protocol->getProtocol() != &Protocol::ipv4 ||
+                addresses == nullptr || addresses->getDestAddress() != destination ||
+                addresses->getSrcAddress() != MacAddress(0x0200000000AAULL) ||
+                packet->peekDataAsBytes()->getBytes() != payload(arrival))
+            throw cRuntimeError("Incorrect Ethernet decode for frame %d", marker);
+    }
+
+    void initialize() override
+    {
+        auto recovery = getParentModule()->getSubmodule("recovery");
+        recovery->subscribe(ingress, this);
+        recovery->subscribe(duplicates, this);
+        getParentModule()->getSubmodule("fcs")->subscribe(dropped, this);
+        scheduleAt(SIMTIME_ZERO, new cMessage("inject frames", 0));
+        scheduleAt(ms(14), new cMessage("end observation", 1));
+    }
+
+    void inject()
+    {
+        // Only the ingress interface and the outermost protocol are supplied
+        // as metadata. Addresses, TPID, sequence and stream come from decoding.
+        auto interface = check_and_cast<NetworkInterface *>(getParentModule()->getSubmodule("ingressInterface"));
+        for (size_t i = 0; i < std::size(arrivals); ++i) {
+            auto packet = new Packet("Ethernet MAC frame", i);
+            packet->insertAtBack(makeShared<BytesChunk>(frame(arrivals[i])));
+            packet->addTag<InterfaceInd>()->setInterfaceId(interface->getInterfaceId());
+            packet->addTag<PacketProtocolTag>()->setProtocol(&Protocol::ethernetMac);
+            sendDelayed(packet, ms(i + 2), "out");
+        }
+    }
+
+    void handleMessage(cMessage *message) override
+    {
+        if (message->isSelfMessage()) {
+            if (message->getKind() == 0)
+                inject();
+            else
+                observationComplete = true;
+        }
+        else {
+            auto packet = check_and_cast<Packet *>(message);
+            const int marker = markerAtArrival(packet);
+            checkDecodedPayload(packet, marker);
+            const auto& arrival = arrivals[marker];
+            const auto stream = packet->findTag<StreamInd>();
+            const auto sequence = packet->findTag<SequenceNumberInd>();
+            if (message->arrivedOn("plainIn")) {
+                if (arrival.outcome != Outcome::Plain || stream != nullptr || sequence != nullptr)
+                    throw cRuntimeError("Unexpected untagged delivery for frame %d", marker);
+                plain.push_back(marker);
+            }
+            else {
+                const std::string compound = arrival.destinationSuffix < 0x20 ? "a" : "b";
+                if (arrival.outcome != Outcome::Forward || stream == nullptr ||
+                        stream->getStreamName() != compound || sequence == nullptr ||
+                        sequence->getSequenceNumber() != arrival.sequence)
+                    throw cRuntimeError("Unexpected recovery delivery for frame %d", marker);
+                forwarded.push_back(marker);
+            }
+        }
+        delete message;
+    }
+
+    void receiveSignal(cComponent *, simsignal_t signal, cObject *object, cObject *) override
+    {
+        auto packet = check_and_cast<const Packet *>(object);
+        const int marker = markerAtArrival(packet);
+        const auto& arrival = arrivals[marker];
+        if (signal == dropped) {
+            if (arrival.outcome != Outcome::BadFcs)
+                throw cRuntimeError("FCS rejected frame %d with valid checksum", marker);
+            fcsDrops.push_back(marker);
+        }
+        else {
+            checkDecodedPayload(packet, marker);
+            const auto sequence = packet->findTag<SequenceNumberInd>();
+            const auto stream = packet->findTag<StreamInd>();
+            if ((arrival.outcome != Outcome::Forward && arrival.outcome != Outcome::Duplicate) ||
+                    sequence == nullptr || sequence->getSequenceNumber() != arrival.sequence ||
+                    stream == nullptr || std::string(stream->getStreamName()) != arrival.member)
+                throw cRuntimeError("Incorrect recovery input for frame %d", marker);
+            decoded.push_back(marker);
+        }
+    }
+
+    void receiveSignal(cComponent *, simsignal_t, intval_t count, cObject *) override
+    {
+        if (simTime() == SIMTIME_ZERO && count == 0)
+            return;
+        duplicateTimes.push_back(simTime());
+        if (count != static_cast<intval_t>(duplicateTimes.size()))
+            throw cRuntimeError("Unexpected duplicate count %lld at %s",
+                    static_cast<long long>(count), simTime().str().c_str());
+    }
+
+    using cListener::finish;
+
+    void finish() override
+    {
+        if (!observationComplete ||
+                decoded != std::vector<int>{0, 1, 2, 3, 4, 6, 7, 8, 10} ||
+                fcsDrops != std::vector<int>{9} ||
+                forwarded != std::vector<int>{0, 1, 3, 6, 10} ||
+                plain != std::vector<int>{5} ||
+                duplicateTimes != std::vector<simtime_t>{ms(4), ms(6), ms(9), ms(10)})
+            throw cRuntimeError("Unexpected trace: %zu recovery inputs, %zu FCS drops, "
+                    "%zu recovered outputs, %zu plain deliveries, %zu duplicate events",
+                    decoded.size(), fcsDrops.size(), forwarded.size(), plain.size(), duplicateTimes.size());
+        EV_INFO << "PROTOCOLTEST ethernet-stream-recovery: PASS\n";
+    }
+};
+
+Define_Module(EthernetStreamRecoveryProbe);
+
+} // namespace tsnethernetstreamrecoverytest
+
+%file: EthernetStreamRecoveryNetwork.ned
+import inet.common.MessageDispatcher;
+import inet.linklayer.ethernet.modular.EthernetFcsChecker;
+import inet.linklayer.ethernet.modular.EthernetMacHeaderChecker;
+import inet.linklayer.ieee8021r.Ieee8021rTagEpdHeaderChecker;
+import inet.linklayer.loopback.LoopbackInterface;
+import inet.networklayer.common.InterfaceTable;
+import inet.protocolelement.redundancy.StreamDecoder;
+import inet.protocolelement.redundancy.VectorStreamMerger;
+
+simple EthernetStreamRecoveryProbe
+{
+    parameters:
+        @class(::tsnethernetstreamrecoverytest::EthernetStreamRecoveryProbe);
+    gates:
+        input recoveredIn;
+        input plainIn;
+        output out;
+}
+
+network EthernetStreamRecoveryNetwork
+{
+    parameters:
+        @networkNode;
+        *.interfaceTableModule = default("^.interfaceTable");
+    submodules:
+        probe: EthernetStreamRecoveryProbe;
+        interfaceTable: InterfaceTable;
+        ingressInterface: LoopbackInterface;
+        fcs: EthernetFcsChecker;
+        mac: EthernetMacHeaderChecker;
+        dispatcher: MessageDispatcher;
+        rtag: Ieee8021rTagEpdHeaderChecker;
+        decoder: StreamDecoder;
+        recovery: VectorStreamMerger;
+    connections allowunconnected:
+        probe.out --> fcs.in;
+        fcs.out --> mac.in;
+        mac.out --> dispatcher.in++;
+        dispatcher.out++ --> rtag.in;
+        dispatcher.out++ --> probe.plainIn;
+        rtag.out --> decoder.in;
+        decoder.out --> recovery.in;
+        recovery.out --> probe.recoveredIn;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = EthernetStreamRecoveryNetwork
+cmdenv-express-mode = false
+sim-time-limit = 15ms
+*.mac.promiscuous = true
+*.dispatcher.protocolMapping = {ipv4: "probe"}
+*.decoder.mapping = [ \
+    {stream: "a1", destination: "02-00-00-00-00-11"}, \
+    {stream: "a2", destination: "02-00-00-00-00-12"}, \
+    {stream: "b1", destination: "02-00-00-00-00-21"}, \
+    {stream: "b2", destination: "02-00-00-00-00-22"} \
+]
+*.recovery.mapping = {a1: "a", a2: "a", b1: "b", b2: "b"}
+*.recovery.historyLength = 2
+*.recovery.resetTimeout = 0ms
+*.recovery.individualRecovery = false
+*.recovery.backpressure = false
+
+%contains: stdout
+PROTOCOLTEST ethernet-stream-recovery: PASS

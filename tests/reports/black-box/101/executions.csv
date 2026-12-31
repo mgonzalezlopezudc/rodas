@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/module/TsnEthernetStreamRecovery.test,f09fecf60b71a929a9c671e91dc1a0e047e8d1c0528c6c912c617e07656910d4,0,inet native,MODE=release tests/run-test tests/module/TsnEthernetStreamRecovery.test
+debug,tests/module/TsnEthernetStreamRecovery.test,f09fecf60b71a929a9c671e91dc1a0e047e8d1c0528c6c912c617e07656910d4,0,inet native,MODE=debug tests/run-test tests/module/TsnEthernetStreamRecovery.test

@@ -1,0 +1,297 @@
+%description:
+A receiver's oscillator changes frequency while both sync channels are out
+and again after they return. Check held rate through missing cycle pairs,
+rate and offset from the restored channels, and recovery of the cycle grid.
+
+%includes:
+#include "FlexRayTestSupport.h"
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <optional>
+#include <string_view>
+
+%global:
+using namespace inet;
+using namespace inet::flexray;
+using namespace inet::protocoltest;
+
+namespace {
+
+constexpr int completedCycles = 23;
+constexpr int firstOutageCycle = 4;
+constexpr int firstReturnCycle = 10;
+constexpr int firstDualChannelCycle = 12;
+constexpr int unequalPairCycle = 13;
+constexpr int outageFrequencyStepMs = 23;
+constexpr int recoveryFrequencyStepMs = 62;
+
+constexpr std::array signals{
+    "controllerState", "cycleStarted", "syncMeasured", "offsetCorrection",
+    "offsetCorrectionStatus", "rateCorrection", "rateCorrectionStatus"
+};
+
+struct Cycle {
+    simtime_t start;
+    std::array<std::optional<int>, 2> deviations;
+    std::optional<int> offset, offsetStatus, rate, rateStatus;
+};
+
+struct Receiver : cListener {
+    std::vector<Cycle> cycles;
+    std::vector<std::pair<int, long>> states;
+
+    void receiveSignal(cComponent *, simsignal_t id, intval_t value, cObject *details) override
+    {
+        std::string_view name = cComponent::getSignalName(id);
+        const int cycle = static_cast<int>(cycles.size()) - 1;
+        if (name == "controllerState") {
+            states.emplace_back(cycle, value);
+            return;
+        }
+        if (name == "cycleStarted") {
+            if (value != cycle + 1)
+                throw cRuntimeError("Expected cycle %d, observed %ld", cycle + 1, static_cast<long>(value));
+            cycles.emplace_back();
+            cycles.back().start = simTime();
+            return;
+        }
+        if (cycle < 0)
+            throw cRuntimeError("Received %s before cycle 0", name.data());
+        auto& current = cycles.back();
+        std::optional<int> *entry;
+        if (name == "syncMeasured") {
+            const auto *measurement = check_and_cast<FlexRaySyncMeasurement *>(details);
+            if (measurement->cycle != cycle || measurement->frameId != 1 ||
+                    measurement->channel < 0 || measurement->channel > 1)
+                throw cRuntimeError("Unexpected cycle, slot ID or channel in sync measurement");
+            entry = &current.deviations[measurement->channel];
+        }
+        else if (name == "offsetCorrection")
+            entry = &current.offset;
+        else if (name == "offsetCorrectionStatus")
+            entry = &current.offsetStatus;
+        else if (name == "rateCorrection")
+            entry = &current.rate;
+        else
+            entry = &current.rateStatus;
+        if (entry->has_value())
+            throw cRuntimeError("Duplicate %s in cycle %d", name.data(), cycle);
+        *entry = value;
+    }
+};
+
+simtime_t nominalStart(int cycle)
+{
+    return SimTime(10 + 5000 * cycle, SIMTIME_US);
+}
+
+bool linkAvailable(int cycle, int channel)
+{
+    if (cycle >= firstReturnCycle && cycle < firstDualChannelCycle)
+        return channel == cycle - firstReturnCycle;
+    return cycle < firstOutageCycle || cycle >= firstDualChannelCycle;
+}
+
+simtime_t propagationDelay(int cycle, int channel)
+{
+    return SimTime(channel == 0 ? 135 : (cycle >= unequalPairCycle ? 635 : 260), SIMTIME_NS);
+}
+
+double elapsedLocalSeconds(simtime_t start, simtime_t end)
+{
+    // Start at +60 ppm. Add the configured frequency changes only to the
+    // portion of the interval following the corresponding scenario action.
+    auto following = [=](simtime_t step) {
+        return std::max(end - std::max(start, step), SIMTIME_ZERO).dbl();
+    };
+    return 1.000060 * (end - start).dbl()
+        - 120e-6 * following(SimTime(outageFrequencyStepMs, SIMTIME_MS))
+        + 160e-6 * following(SimTime(recoveryFrequencyStepMs, SIMTIME_MS));
+}
+
+} // namespace
+
+Define_ProtocolTestProgram()
+{
+    auto receiver = std::make_shared<Receiver>();
+    const char *target = "pair.node[1].flexray.controller";
+    const auto verifyAt = SimTime(115014, SIMTIME_US).dbl();
+    return ProtocolTest("flexray_sync_through_channel_outage")
+        .act(action().at(0).run<FlexRayController>(target, [receiver](FlexRayController& controller) {
+            for (const char *signal : signals)
+                controller.subscribe(signal, receiver.get());
+        }))
+        .act(FlexRayTestSupport::epoch("pair.node[0].flexray.controller", 0, nominalStart(0)))
+        .act(FlexRayTestSupport::epoch(target, 0, SimTime(10002, SIMTIME_NS), true))
+        .act(action().at(verifyAt).run<FlexRayTestHost>("pair.node[0].host", [](FlexRayTestHost& host) {
+            if (host.transmittedFrames.size() != 2 * completedCycles || host.cycleStarts.size() != completedCycles + 1)
+                throw cRuntimeError("Expected 23 dual-channel transmissions and 24 nominal cycle starts");
+            for (int cycle = 0; cycle <= completedCycles; ++cycle) {
+                if (host.cycleStarts[cycle] != std::make_pair(cycle, nominalStart(cycle)))
+                    throw cRuntimeError("Sender left the nominal grid in cycle %d", cycle);
+                if (cycle == completedCycles)
+                    break;
+                for (int channel = 0; channel < 2; ++channel) {
+                    const auto& frame = host.transmittedFrames[2 * cycle + channel];
+                    if (frame.cycle != cycle || frame.channel != channel || frame.frameId != 1 || !frame.sync ||
+                            frame.time != nominalStart(cycle) + SimTime(6, SIMTIME_US))
+                        throw cRuntimeError("Unexpected sync transmission in cycle %d, channel %d", cycle, channel);
+                }
+            }
+        }).run<FlexRayTestHost>("pair.node[1].host", [](FlexRayTestHost& host) {
+            for (int channel = 0; channel < 2; ++channel) {
+                std::vector<simtime_t> expectedArrivals;
+                for (int cycle = 0; cycle < completedCycles; ++cycle) {
+                    if (linkAvailable(cycle, channel))
+                        expectedArrivals.push_back(nominalStart(cycle) + SimTime(6, SIMTIME_US) + propagationDelay(cycle, channel));
+                }
+                if (host.receivedStarts[channel] != expectedArrivals)
+                    throw cRuntimeError("Unexpected receiver wire arrivals on channel %d", channel);
+            }
+            if (!host.rejections.empty())
+                throw cRuntimeError("Unexpected rejected frame during channel loss or restoration");
+        }).run<FlexRayController>(target, [receiver](FlexRayController& controller) {
+            for (const char *signal : signals)
+                controller.unsubscribe(signal, receiver.get());
+            if (receiver->states != std::vector<std::pair<int, long>>{{-1, 1}} ||
+                    receiver->cycles.size() != completedCycles + 1)
+                throw cRuntimeError("Expected 24 receiver starts and one NORMAL_ACTIVE entry with no exit");
+
+            const auto firstStart = SimTime(10, SIMTIME_US).dbl() / 1.000060;
+            if (std::abs(receiver->cycles.front().start.dbl() - firstStart) > 2e-15)
+                throw cRuntimeError("Receiver cycle 0 did not start at oscillator tick 400");
+            const auto& finalCycle = receiver->cycles.back();
+            if (finalCycle.deviations[0] || finalCycle.deviations[1] ||
+                    finalCycle.offset || finalCycle.offsetStatus || finalCycle.rate || finalCycle.rateStatus)
+                throw cRuntimeError("Unexpected correction input or result before the first frame in the final cycle");
+
+            constexpr double microtickSeconds = 25e-9;
+            int appliedRate = 0;
+            for (int c = 0; c < completedCycles; ++c) {
+                const auto& cycle = receiver->cycles[c];
+                for (int channel = 0; channel < 2; ++channel) {
+                    if (cycle.deviations[channel].has_value() != linkAvailable(c, channel))
+                        throw cRuntimeError("Unexpected sync measurement presence in cycle %d, channel %d", c, channel);
+                }
+
+                const auto& [a, b] = cycle.deviations;
+                const int offset = a && b ? std::min(*a, *b) : (a ? *a : b.value_or(0));
+                if (cycle.offset != offset || cycle.offsetStatus != (a || b ? FlexRayClockCorrection::VALID : FlexRayClockCorrection::MISSING_TERM))
+                    throw cRuntimeError("Unexpected offset correction or status in cycle %d", c);
+
+                const bool odd = c % 2 == 1;
+                const auto end = receiver->cycles[c + 1].start;
+                const auto localTicks = elapsedLocalSeconds(cycle.start, end) / microtickSeconds;
+                const int expectedTicks = 200000 + appliedRate + (odd ? offset : 0);
+                const auto outageFrequencyStep = SimTime(outageFrequencyStepMs, SIMTIME_MS);
+                const auto recoveryFrequencyStep = SimTime(recoveryFrequencyStepMs, SIMTIME_MS);
+                const bool frequencyChanges = (cycle.start < outageFrequencyStep && outageFrequencyStep < end) ||
+                    (cycle.start < recoveryFrequencyStep && recoveryFrequencyStep < end);
+                // Across a frequency change allow one microtick for the fractional
+                // tick at the transition. Else the physical times are rounded to fs.
+                const double tolerance = frequencyChanges ? 1.0 : 4e-15 / microtickSeconds;
+                if (std::abs(localTicks - expectedTicks) > tolerance)
+                    throw cRuntimeError("Cycle %d spans %.8f local microticks, expected %d", c, localTicks, expectedTicks);
+
+                EV_INFO << "Cycle " << c << " phase(ns)=" << (cycle.start - nominalStart(c)).dbl() * 1e9
+                        << " deviation A=" << (a ? std::to_string(*a) : "missing")
+                        << " B=" << (b ? std::to_string(*b) : "missing")
+                        << " offset=" << offset << " applied rate=" << appliedRate
+                        << " duration residual (microticks)=" << localTicks - expectedTicks << "\n";
+
+                if (!odd) {
+                    if (cycle.rate || cycle.rateStatus)
+                        throw cRuntimeError("Unexpected even-cycle rate result in cycle %d", c);
+                    continue;
+                }
+
+                const auto& even = receiver->cycles[c - 1];
+                std::vector<int> differences;
+                for (int channel = 0; channel < 2; ++channel) {
+                    if (cycle.deviations[channel] && even.deviations[channel])
+                        differences.push_back(*cycle.deviations[channel] - *even.deviations[channel]);
+                }
+                const auto status = differences.empty() ? FlexRayClockCorrection::MISSING_TERM : FlexRayClockCorrection::VALID;
+                auto damped = [](int rate) { return rate - std::clamp(rate, -2, 2); };
+                const int previousRate = appliedRate;
+                if (differences.size() == 1)
+                    appliedRate = damped(previousRate + differences.front());
+                else if (differences.size() == 2)
+                    appliedRate = damped(previousRate + (differences[0] + differences[1]) / 2);
+                if (cycle.rate != appliedRate || cycle.rateStatus != status)
+                    throw cRuntimeError("Unexpected rate correction or status in cycle %d, expected rate %d", c, appliedRate);
+                if (c == firstOutageCycle - 1 && appliedRate <= 0)
+                    throw cRuntimeError("Expected a positive rate before the outage");
+                if (c == firstDualChannelCycle - 1 && offset == 0)
+                    throw cRuntimeError("Expected an applied offset while the split-channel pair leaves the rate missing");
+                if (c == unequalPairCycle && (differences.size() != 2 || appliedRate == previousRate ||
+                        appliedRate == damped(previousRate + differences[0]) ||
+                        appliedRate == damped(previousRate + differences[1])))
+                    throw cRuntimeError("The first restored pair must distinguish averaging from holding the rate or using one channel");
+                EV_INFO << "Cycle " << c << " rate result=" << appliedRate
+                        << " status=" << (differences.empty() ? "missing" : "valid") << "\n";
+                if (c >= 19 && (appliedRate < 16 || appliedRate > 22))
+                    throw cRuntimeError("Rate %d did not track +100 ppm by cycle %d", appliedRate, c);
+            }
+
+            const auto startPhase = [receiver](int cycle) {
+                return receiver->cycles[cycle].start - nominalStart(cycle);
+            };
+            if (startPhase(firstReturnCycle) < SimTime(2500, SIMTIME_NS))
+                throw cRuntimeError("Expected the receiver to lag the sender by at least 2500 ns at first return");
+            for (int c = 19; c <= completedCycles; ++c) {
+                if (std::abs(startPhase(c).dbl()) > 300e-9)
+                    throw cRuntimeError("Receiver phase %s is outside 300 ns in cycle %d",
+                        startPhase(c).str().c_str(), c);
+            }
+        }));
+}
+
+%activity:
+EV << "flexray_sync_through_channel_outage compiled\n";
+
+%file: test.xml
+<scenario>
+    <at t="19ms">
+        <set-link-state module="pair.faultLinkA" enabled="false"/>
+        <set-link-state module="pair.faultLinkB" enabled="false"/>
+    </at>
+    <at t="23ms">
+        <set-oscillator module="pair.node[1].clock.oscillator" drift-rate="-60"/>
+    </at>
+    <at t="49ms">
+        <set-link-state module="pair.faultLinkA" enabled="true"/>
+    </at>
+    <at t="54ms">
+        <set-link-state module="pair.faultLinkA" enabled="false"/>
+        <set-link-state module="pair.faultLinkB" enabled="true"/>
+    </at>
+    <at t="59ms">
+        <set-link-state module="pair.faultLinkA" enabled="true"/>
+    </at>
+    <at t="62ms">
+        <set-oscillator module="pair.node[1].clock.oscillator" drift-rate="100"/>
+    </at>
+    <at t="64ms">
+        <set-channel-param src-module="pair.node[0]" src-gate="channelB$o" par="delay" value="635ns"/>
+    </at>
+</scenario>
+
+%inifile: omnetpp.ini
+[General]
+network = rodas.tests.flexray.FlexRayFaultLinkTestNetwork
+simtime-resolution = fs
+sim-time-limit = 115.015ms
+seed-set = 0
+*.useFaultLinkB = true
+*.delayA = 135ns
+*.delayB = 260ns
+*.pair.node[*].host.typename = "rodas.tests.flexray.FlexRayTestHost"
+*.pair.node[0].clock.oscillator.driftRate = 0ppm
+*.pair.node[1].clock.oscillator.driftRate = 60ppm
+*.scenarioManager.script = xmldoc("test.xml")
+*.pair.configuration.schedule = xml("<cluster gMacroPerCycle='5000' gdActionPointOffset='6' gdSymbolWindow='38' gMaxWithoutClockCorrectionPassive='5'><node name='node[0]' channels='AB' pKeySlotID='1'><transmit slotId='1' channel='A' headerCrc='0x11b' mode='continuous'/><transmit slotId='1' channel='B' headerCrc='0x11b' mode='continuous'/></node><node name='node[1]' channels='AB' pDelayCompensationA='5' pDelayCompensationB='10' pClusterDriftDamping='2' pRateCorrectionOut='121' pOffsetCorrectionStart='4990'/></cluster>")
+
+%contains: stdout
+PROTOCOLTEST flexray_sync_through_channel_outage: PASS

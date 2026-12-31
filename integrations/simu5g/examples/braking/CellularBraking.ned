@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 package rodas.cellularexamples.braking;
 
+import inet.common.scenario.ScenarioManager;
 import inet.common.geometry.common.Wgs84AnchoredGeographicCoordinateSystem;
 import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211ScalarRadioMedium;
 import rodas.examples.automotive.connected.BrakeVehicle;
@@ -17,6 +18,7 @@ import simu5g.simulations.nr.networks.MultiCell_Standalone;
 network CellularBraking extends MultiCell_Standalone
 {
     parameters:
+        bool hasPoolScenario = default(false);
         bool usePc5 = default(false);
         bool updateStream = default(false);
         bool useMec = default(false);
@@ -24,6 +26,7 @@ network CellularBraking extends MultiCell_Standalone
         stream: WarningUpdates if updateStream {
             @display("p=950,360");
         }
+        poolScenario: ScenarioManager if usePc5 && hasPoolScenario;
         pool: Mode2Pool if usePc5 {
             @display("p=950,300");
         }

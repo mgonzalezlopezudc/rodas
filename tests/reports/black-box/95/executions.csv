@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/protocol/flexray/FlexRayMultiSyncPassiveRecovery.test,18198a006930c760c47d54f5ed2d0923bda46a63bb2bf76e04c2b910fa583aaa,0,inet native flex,MODE=release tests/run-test tests/protocol/flexray/FlexRayMultiSyncPassiveRecovery.test
+debug,tests/protocol/flexray/FlexRayMultiSyncPassiveRecovery.test,18198a006930c760c47d54f5ed2d0923bda46a63bb2bf76e04c2b910fa583aaa,0,inet native flex,MODE=debug tests/run-test tests/protocol/flexray/FlexRayMultiSyncPassiveRecovery.test

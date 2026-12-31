@@ -1,0 +1,141 @@
+%description:
+Simultaneous extended and mixed-format bids on separate 50 m links.
+Compare every local drive and monitored level through the decision,
+including the effect of limiting a delayed falling edge to one quantum.
+
+%includes:
+#include <string>
+#include "ProtocolTest.h"
+
+%global:
+using namespace inet;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+    ProtocolTest test("iso11898_local_arbitration_formats");
+    const auto start = SimTime(1, SIMTIME_MS);
+    auto guard = [&](int count, EventPattern pattern) {
+        test.meanwhile(exactlyTimes(count, pattern.within(0.001080)));
+    };
+    auto at = [](simtime_t time) {
+        return [time](const MatchContext& c) { return c.event.time == time; };
+    };
+    // These prefixes need no stuff bits. SOF is wire index zero. Both
+    // bidders drive the same levels until the final (dominant) winner bit.
+    auto contest = [&](const char *name, const std::string& prefix, int correctionNs) {
+        const int last = int(prefix.size()) - 1;
+        const auto decision = start + SimTime(2000 * last + 1500 + correctionNs, SIMTIME_NS);
+        for (bool loses : {false, true}) {
+            const auto path = std::string(name) + (loses ? ".loser.can[0]" : ".winner.can[0]");
+            const auto mac = on((path + ".mac").c_str());
+            const auto samples = on((path + ".phy").c_str()).signal("canArbitrationSample");
+            guard(last + 1, samples);
+            for (int i = 0; i <= last; ++i) {
+                const int monitored = prefix[i] - '0';
+                const bool loss = loses && i == last;
+                const int driven = loss ? 1 : monitored;
+                const auto time = loss ? decision : start + SimTime(2000 * i + 1500, SIMTIME_NS);
+                guard(1, EventPattern(samples).filterValue(4 * i + 2 * driven + monitored).filterEvent(at(time)));
+            }
+            guard(1, EventPattern(mac).signal("canArbitrationAttempt"));
+            guard(1, EventPattern(mac).signal("canArbitrationAttempt").filterEvent(at(start)));
+            const auto verdict = EventPattern(mac).signal(loses ? "canArbitrationLost" : "canArbitrationWon");
+            guard(1, verdict);
+            guard(1, EventPattern(verdict).filterEvent(at(decision)));
+            guard(0, EventPattern(mac).signal(loses ? "canArbitrationWon" : "canArbitrationLost"));
+        }
+    };
+    // SOF, base 0x555, SRR, IDE, low 18 ID bits of 0x15555556.
+    const std::string extended = "0" "10101010101" "11" "010101010101010110";
+    contest("fixed", extended, 0);
+    contest("limited", extended, 125);
+    contest("fullJump", extended, 250);
+    // CEFF RTR and r1 versus FEFF RRS and FDF. No falling edge at FDF.
+    contest("extendedFdf", extended + "00", 0);
+    // CBFF remote RTR and IDE versus CEFF SRR and IDE.
+    contest("remoteIde", "0" "10101010101" "10", 250);
+    // FBFF RRS, IDE, FDF and res versus XL with dominant RRS.
+    contest("xlFormat", "0" "10101010101" "0010", 0);
+    return test;
+}
+
+%activity:
+EV << "iso11898_local_arbitration_formats compiled\n";
+
+%file: test.ned
+import rodas.node.can.CanNode;
+import rodas.physicallayer.wired.can.CanBus;
+import rodas.protocoltest.RodasProtocolTester;
+
+module CanLocalFormatContest
+{
+    submodules:
+        bus: CanBus;
+        winner: CanNode;
+        loser: CanNode;
+    connections:
+        winner.cang[0] <--> bus.port++;
+        loser.cang[0] <--> bus.port++;
+}
+
+network CanLocalArbitrationFormatsNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        fixed: CanLocalFormatContest;
+        limited: CanLocalFormatContest;
+        fullJump: CanLocalFormatContest;
+        extendedFdf: CanLocalFormatContest;
+        remoteIde: CanLocalFormatContest;
+        xlFormat: CanLocalFormatContest;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = CanLocalArbitrationFormatsNet
+simtime-resolution = ps
+sim-time-limit = 1.081ms
+seed-set = 0
+*.*.bus.enableControllerMonitoring = true
+*.*.bus.enableLocalArbitration = true
+*.fixed.bus.enableLocalResynchronization = false
+*.xlFormat.bus.enableLocalResynchronization = false
+*.*.bus.enableLocalResynchronization = true
+*.*.bus.enablePropagationDelay = true
+*.*.bus.arbitrationWindow = 0s
+*.*.bus.nominalBitrate = 500kbps
+*.*.bus.propagationSpeed = 2e8mps
+*.*.bus.nodePositions = "0,50"
+*.*.*.can[0].bitrate = 500kbps
+*.*.*.can[0].mac.controllerCapability = "canXl"
+*.*.*.can[0].phy.enableBitTimingCheck = true
+*.*.*.can[0].phy.timeQuanta = 16
+*.*.*.can[0].phy.propSeg = 5
+*.*.*.can[0].phy.phaseSeg1 = 6
+*.*.*.can[0].phy.phaseSeg2 = 4
+*.limited.loser.can[0].phy.sjw = 1
+*.*.*.can[0].phy.sjw = 2
+*.*.*.numApps = 1
+*.*.*.app[0].startTime = 1ms
+*.*.*.app[0].sendCount = 1
+*.*.*.app[0].autoReplyRtr = false
+*.*.*.app[0].dlc = 1
+*.*.*.app[0].payloadLength = 1B
+*.xlFormat.winner.app[0].frameFormat = "fbff"
+*.xlFormat.loser.app[0].frameFormat = "xl"
+*.xlFormat.*.app[0].canId = 0x555
+*.remoteIde.winner.app[0].frameFormat = "cbff"
+*.remoteIde.winner.app[0].rtr = true
+*.remoteIde.winner.app[0].canId = 0x555
+*.extendedFdf.loser.app[0].frameFormat = "feff"
+*.extendedFdf.loser.app[0].canId = 0x15555556
+*.*.*.app[0].frameFormat = "ceff"
+*.*.winner.app[0].canId = 0x15555556
+*.*.loser.app[0].canId = 0x15555557
+
+%contains: stdout
+PROTOCOLTEST iso11898_local_arbitration_formats: PASS
+
+%not-contains: stdout
+PROTOCOLTEST iso11898_local_arbitration_formats: FAIL

@@ -1,0 +1,212 @@
+%description:
+ISO 11898-1:2024 7.3.4 and 6.6.21.3.1. On three independent FBFF links,
+invert the transmitter's local feedback for the final CRC sequence bit.
+Move its secondary sample point across the first CRC delimiter sample.
+Compare the reaction at the next primary sample, the start of the active
+error flag and suppression beyond the delimiter sample. A fourth link
+keeps the coincident timing with the disturbance disabled.
+
+%includes:
+#include <cmath>
+#include <string>
+#include <string_view>
+#include "../../CanConfirmation.h"
+#include "../../CanObservedPhy.h"
+#include "../../CanPhaseObserver.h"
+
+%global:
+using namespace inet;
+using namespace inet::physicallayer;
+using namespace inet::protocoltest;
+
+constexpr std::string_view fbffPrefix = "000100100011001010000100100000100001011010011000101111011";
+constexpr int crcBitIndex = 56;
+static_assert(fbffPrefix.size() == crcBitIndex + 1 && fbffPrefix.back() == '1');
+
+class FdCrcFeedbackBus : public CanPhaseObserver
+{
+    void handleMessage(cMessage *msg) override
+    {
+        const auto *bid = dynamic_cast<const CanSignal *>(msg);
+        if (bid && bid->getSignalType() == CAN_SIG_ARB_BID) {
+            // SOF through CRC-17 from the FBFF vector in CanFrameVectors_1.test.
+            if (bid->getWireBitsArraySize() != fbffPrefix.size())
+                throw cRuntimeError("Expected 57 bits in the FBFF bid");
+            for (size_t i = 0; i < fbffPrefix.size(); ++i)
+                if (bid->getWireBits(i) != fbffPrefix[i] - '0')
+                    throw cRuntimeError("Unexpected FBFF bit at index %zu", i);
+        }
+        CanPhaseObserver::handleMessage(msg);
+    }
+};
+Define_Module(FdCrcFeedbackBus);
+
+Define_ProtocolTestProgram()
+{
+    ProtocolTest test("iso11898_fd_crc_feedback");
+    constexpr double deadline = 0.009;
+    const auto sof = SimTime(1, SIMTIME_MS);
+    auto at = [sof](int64_t offsetPs) {
+        return [when = sof + SimTime(offsetPs, SIMTIME_PS)](const MatchContext& c) {
+            return c.event.time == when;
+        };
+    };
+    auto expectOne = [&](EventPattern event, MatchPredicate predicate) {
+        test.meanwhile(exactlyTimes(1, event.within(deadline)))
+            .meanwhile(exactlyTimes(1, event.filterEvent(predicate)));
+    };
+
+    // BRS at index 16 is sampled 33.5 us from SOF. The next 125 ns
+    // completes BRS, then 39 data bits precede the final CRC bit,
+    // which starts at 53.125 us. The CRC delimiter starts at 53.625 us
+    // and is sampled at 54 us. The first ACK sample follows at 56 us.
+    constexpr int64_t crcBitStartPs = 53125000;
+    const struct {
+        const char *link;
+        int64_t sspOffsetPs;
+        int reactionBit;
+        int64_t primaryPs;
+    } failures[] = {
+        {"before", 843750, 57, 54000000},
+        {"coincident", 875000, 58, 56000000},
+    };
+    for (const auto& failure : failures) {
+        const auto phy = std::string(failure.link) + ".sender.can[0].phy";
+        const auto mac = std::string(failure.link) + ".sender.can[0].mac";
+        const auto bus = std::string(failure.link) + ".bus";
+        const auto rx = std::string(failure.link) + ".receiver.can[0].mac";
+        const auto flagPs = failure.primaryPs + 500000; // Nominal Phase_Seg2.
+        requireOneShotFailure(test, mac.c_str(), sof + SimTime(flagPs, SIMTIME_PS));
+        expectOne(on(phy.c_str()).signal("canSecondarySample"),
+            [when = at(crcBitStartPs + failure.sspOffsetPs)](const MatchContext& c) {
+                // Recessive CRC bit, dominant feedback.
+                return when(c) && c.event.value == 4 * crcBitIndex + 2;
+            });
+        expectOne(on(phy.c_str()).signal("canTxMismatchReaction"),
+            [when = at(failure.primaryPs), bit = failure.reactionBit](const MatchContext& c) {
+                return when(c) && c.event.value == bit;
+            });
+        expectOne(on(bus.c_str()).signal("dominantInterval"), [when = at(flagPs)](const MatchContext& c) {
+            return when(c) && std::fabs(c.event.value - 12e-6) < 1e-12;
+        });
+        expectOne(on(phy.c_str()).signal("observedDetectorActiveFlag"), [when = at(flagPs)](const MatchContext& c) {
+            return when(c) && c.event.value == 1;
+        });
+        expectOne(on(phy.c_str()).signal("observedDetectorErrorType"), [when = at(flagPs)](const MatchContext& c) {
+            return when(c) && c.event.value == can::CAN_ERR_BIT;
+        });
+        expectOne(on(mac.c_str()).signal("canTecChanged"), [when = at(flagPs)](const MatchContext& c) {
+            return when(c) && c.event.value == 8;
+        });
+        test.meanwhile(never(on(rx.c_str()).signal("packetReceivedFromLower").within(deadline)));
+    }
+
+    const struct {
+        const char *link;
+        int64_t sspOffsetPs;
+    } offsets[] = {
+        {"before", 843750},
+        {"coincident", 875000},
+        {"after", 906250},
+        {"clean", 875000},
+    };
+    for (const auto& offset : offsets) {
+        const auto phy = std::string(offset.link) + ".sender.can[0].phy";
+        expectOne(on(phy.c_str()).signal("canTxSampleOffset"),
+            [value = SimTime(offset.sspOffsetPs, SIMTIME_PS)](const MatchContext& c) {
+                return SimTime(c.event.value) == value;
+            });
+    }
+
+    for (const auto *link : {"after", "clean"}) {
+        const auto phy = std::string(link) + ".sender.can[0].phy";
+        const auto mac = std::string(link) + ".sender.can[0].mac";
+        const auto bus = std::string(link) + ".bus";
+        const auto rx = std::string(link) + ".receiver.can[0].mac";
+        requireConfirmation(test, mac.c_str());
+        test.meanwhile(never(on(phy.c_str()).signal("canSecondarySample").within(deadline)))
+            .meanwhile(never(on(phy.c_str()).signal("canTxMismatchReaction").within(deadline)))
+            .meanwhile(never(on(phy.c_str()).signal("observedDetectorErrorType").within(deadline)))
+            .meanwhile(never(on(bus.c_str()).signal("dominantInterval").within(deadline)))
+            .meanwhile(exactlyTimes(1, on(rx.c_str()).signal("packetReceivedFromLower").within(deadline)));
+    }
+    return test;
+}
+
+%activity:
+EV << "iso11898_fd_crc_feedback compiled\n";
+
+%file: test.ned
+
+import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
+
+simple FdCrcFeedbackBus extends CanPhaseObserver
+{
+    parameters:
+        @class(FdCrcFeedbackBus);
+}
+
+module FdCrcFeedbackLink
+{
+    submodules:
+        bus: FdCrcFeedbackBus;
+        sender: CanNode;
+        receiver: CanNode;
+    connections:
+        sender.cang[0] <--> bus.port++;
+        receiver.cang[0] <--> bus.port++;
+}
+
+network FdCrcFeedbackNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        before: FdCrcFeedbackLink;
+        coincident: FdCrcFeedbackLink;
+        after: FdCrcFeedbackLink;
+        clean: FdCrcFeedbackLink;
+}
+
+%inifile: omnetpp.ini
+
+[General]
+network = FdCrcFeedbackNet
+sim-time-limit = 10ms
+simtime-resolution = ps
+seed-set = 0
+
+*.*.bus.enableControllerMonitoring = true
+
+**.can[0].bitrate = 500kbps
+**.can[0].phy.fdDataBitrate = 2Mbps
+**.can[0].phy.timeQuanta = 16
+**.can[0].phy.phaseSeg2 = 4
+**.can[0].phy.fdDataSamplePoint = 0.75
+**.can[0].phy.sampleAlignedBrs = true
+
+*.before.sender.can[0].phy.transceiverLoopDelay = 468.75ns
+*.coincident.sender.can[0].phy.transceiverLoopDelay = 500ns
+*.after.sender.can[0].phy.transceiverLoopDelay = 531.25ns
+*.clean.sender.can[0].phy.transceiverLoopDelay = 500ns
+*.clean.sender.can[0].phy.fdFeedbackFaultBit = -1
+*.*.sender.can[0].phy.fdFeedbackFaultBit = 56
+*.*.sender.can[0].phy.fdSspOffset = 12
+*.*.sender.can[0].phy.typename = "CanObservedPhy"
+*.*.sender.can[0].phy.enableTransmitterDelayCompensation = true
+*.*.sender.can[0].mac.oneShotMode = true
+
+*.*.sender.numApps = 1
+*.*.sender.app[0].frameFormat = "fbff"
+*.*.sender.app[0].brs = true
+*.*.sender.app[0].canId = 0x123
+*.*.sender.app[0].payloadLength = 1B
+*.*.sender.app[0].fillByte = 0x20
+*.*.sender.app[0].sendCount = 1
+*.*.sender.app[0].startTime = 1ms
+*.*.sender.app[0].receiveEnabled = false
+*.*.receiver.numApps = 1
+*.*.receiver.app[0].sendCount = 0
+
+%contains: stdout
+PROTOCOLTEST iso11898_fd_crc_feedback: PASS

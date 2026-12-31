@@ -46,8 +46,18 @@ simple CanBus extends SimpleModule like ICanBus
         double propagationSpeed @unit(mps) = default(2e8mps); // signal propagation speed along the wired CAN bus
         string nodePositions = default(""); // optional comma-separated linear bus offsets in meters, one per port[] index
         // Use attached CanPhy controllers for arbitration, fault monitoring and flag drive.
-        // Arbitration is evaluated in bit order during bid resolution.
+        // By default arbitration is evaluated in bit order during bid resolution.
         bool enableControllerMonitoring = default(false);
+        // For simultaneous Classical, FD and XL bids at the bus rate, sample each
+        // propagated drive at the contender's own phase. Requires controller
+        // monitoring and a zero arbitration window. Pair delays must be less
+        // than one bit. Loss occurs at the sample regardless of the setting
+        // below. enablePropagationDelay separately checks the receiver budget.
+        bool enableLocalArbitration = default(false);
+        // For equal clocks a propagated falling edge can lengthen Phase_Seg1
+        // of a recessive contender by up to SJW. Requires local arbitration,
+        // Classical or FD bids, and enableBitTimingCheck on each bidding PHY.
+        bool enableLocalResynchronization = default(false);
         bool reportArbitrationLossAtBitTime = default(false); // delay CAN_SIG_ARB_LOST notifications until the exact losing bit time
         @signal[canReceiverSample](type=long); // Analytical samples emitted in calculation order, 2 * port index + level
         @signal[canReceiverSampleTime](type=simtime_t); // Analytical offset from SOF, immediately after canReceiverSample
