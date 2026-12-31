@@ -1,5 +1,8 @@
 # Independent test reviews
 
+The [Review 45 follow-up](black-box/45/6d6ffe09/README.md) refreshes
+292 executions after the CAN and CPM changes in `6d6ffe09`.
+
 [Reviews 45–59](black-box/59/README.md) link current executions to 219 of
 228 assessments. Start with the [run ledger](black-box/45/README.md),
 [feature inventory](black-box/46/README.md), [source decisions](black-box/47/README.md)

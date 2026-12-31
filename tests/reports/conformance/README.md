@@ -1,5 +1,8 @@
 # RODAS standards assessment
 
+The [Review 45 follow-up](../black-box/45/6d6ffe09/README.md) refreshes
+292 executions after the CAN and CPM changes in `6d6ffe09`.
+
 **[Reviews 45–59](../black-box/59/README.md) link 219 of 228 assessments to fresh executions.**
 [Descending gap controls](../black-box/49/README.md) bring the number of verified conditions to 15.
 The [profile summary](../../../doc/project/evidence/conformance/status.md) records Survey for

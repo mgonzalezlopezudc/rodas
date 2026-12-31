@@ -6,6 +6,7 @@
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Review 45 follow-up after 6d6ffe09](reports/black-box/45/6d6ffe09/README.md) | 292 affected invocations passed. | CAN sampling and CPM processing changed after the original review. |
 | [Standards reviews 45–59, 31 December 2026](reports/black-box/59/README.md) | [525 passing invocations](reports/black-box/45/executions.csv) across 288 files. | [Descending responses](reports/black-box/49/README.md), [receiver clocks](reports/black-box/50/README.md), [repeated WAIT sequences](reports/black-box/51/README.md), [location expiry](reports/black-box/56/README.md) and [sampling phase](reports/black-box/58/README.md). |
 | [Standards reviews 32–44, 31 December 2026](reports/black-box/34/README.md) | Five new tests passed in both builds. | [Sender permission](reports/black-box/32/README.md), [concurrent reassembly](reports/black-box/33/README.md), [redundant paths](reports/black-box/36/README.md), [duplex timing](reports/black-box/37/README.md) and [WAIT budgets](reports/black-box/38/README.md). |
 | [SOME/IP-TP boundary and captures, 31 December 2026](reports/black-box/31/README.md) | Four unit fixtures and the capture checker passed in extended debug and release. | Seven serialized pieces across three response lengths. The capture checks event headers and delivery counts separately. |
