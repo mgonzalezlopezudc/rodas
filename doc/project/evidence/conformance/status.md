@@ -1,14 +1,14 @@
 # RODAS conformance by profile
 
-The [matrix](../../../../tests/reports/conformance/README.md) contains **228 assessments**. Each appears once, including entries that cite several [editions](../standard/index.md). Counts describe the selected register. Different projects use different units, so these totals cannot measure relative compliance.
+The [matrix](../../../../tests/reports/conformance/README.md) contains **248 assessments**. Each appears once, including entries that cite several [editions](../standard/index.md). Counts describe the selected register. Different projects use different units, so these totals cannot measure relative compliance.
 
 | Dimension | Register counts |
 | --- | --- |
-| Applicability | optional 9 · selected 193 · undetermined 26 |
-| Sources | pinned 171 · unassigned 3 · unpinned 54 |
-| Evidence | claim 219 · none 9 |
-| Execution | recorded 219 · unlinked 9 |
-| Verdict | missing 4 · partial 147 · unassessed 35 · verified 42 |
+| Applicability | optional 10 · selected 213 · undetermined 25 |
+| Sources | pinned 192 · unassigned 2 · unpinned 54 |
+| Evidence | claim 228 · none 20 |
+| Execution | recorded 228 · unlinked 20 |
+| Verdict | missing 18 · partial 152 · unassessed 35 · verified 43 |
 
 A recorded execution means at least one linked claim has a fixture in matrix history. Inspect the matrix for build, input changes and result. A claim can be a regression check. An unresolved row can reflect limited source access or uncertain applicability.
 
@@ -41,10 +41,10 @@ The group follows the local register. Run links count rows with at least one mat
 
 | Group | Rows | Selected | Run links | Local status |
 | --- | ---: | ---: | ---: | --- |
-| ACF | 1 | 0 | 1 | unresolved 1 |
+| ACF | 2 | 2 | 2 | partial 1 · verified 1 |
 | AUTOSAR CanTp subset | 6 | 6 | 6 | partial 4 · verified 2 |
 | Automotive Ethernet | 4 | 4 | 3 | missing 2 · partial 2 |
-| Automotive TSN | 12 | 7 | 11 | optional 5 · partial 7 |
+| Automotive TSN | 14 | 9 | 11 | missing 2 · optional 5 · partial 7 |
 | BTP | 2 | 2 | 2 | partial 2 |
 | CAM | 4 | 4 | 4 | partial 4 |
 | CAN | 5 | 5 | 5 | partial 5 |
@@ -70,21 +70,21 @@ The group follows the local register. Run links count rows with at least one mat
 | J1939 diagnostics | 1 | 0 | 1 | unresolved 1 |
 | J1939 network management | 1 | 0 | 1 | unresolved 1 |
 | LIN | 2 | 2 | 2 | partial 2 |
-| MAPEM | 1 | 1 | 1 | partial 1 |
+| MAPEM | 2 | 2 | 2 | missing 1 · partial 1 |
 | NGV | 2 | 0 | 2 | unresolved 2 |
 | NR Uu | 1 | 0 | 1 | unresolved 1 |
 | OCB | 5 | 5 | 5 | partial 5 |
-| PC5 | 12 | 11 | 11 | partial 9 · unresolved 1 · verified 2 |
+| PC5 | 19 | 18 | 12 | missing 6 · partial 10 · unresolved 1 · verified 2 |
 | SOME/IP | 2 | 2 | 2 | partial 2 |
 | SOME/IP-SD | 6 | 6 | 6 | partial 6 |
 | SOME/IP-TP | 36 | 35 | 36 | optional 1 · partial 7 · verified 28 |
-| SPATEM | 2 | 1 | 2 | partial 1 · unresolved 1 |
-| SREM/SSEM | 1 | 1 | 1 | partial 1 |
+| SPATEM | 3 | 2 | 3 | missing 1 · partial 1 · unresolved 1 |
+| SREM/SSEM | 3 | 3 | 3 | missing 2 · partial 1 |
 | SecOC | 1 | 1 | 1 | partial 1 |
 | Shared CAN MAC/PCS | 7 | 7 | 7 | partial 6 · verified 1 |
 | TSN | 2 | 2 | 2 | partial 2 |
-| TSN reliability | 2 | 2 | 2 | partial 2 |
-| TSN synchronization | 2 | 2 | 2 | partial 2 |
+| TSN reliability | 4 | 4 | 3 | missing 1 · partial 3 |
+| TSN synchronization | 6 | 5 | 4 | missing 1 · optional 1 · partial 4 |
 | UDS | 1 | 1 | 1 | partial 1 |
 | UdpNm | 1 | 1 | 1 | partial 1 |
 | VAM | 1 | 1 | 1 | partial 1 |
@@ -106,7 +106,7 @@ Publisher pages identify editions. Full originals are still needed for these cla
 
 **ISO 15765-2:2024 · 9.8 and Figure 11** has a bounded verified result (mixed-039 mixed-020) without a pinned original. Two selected transfers compare exact upper-layer bytes and require one delivery after final CF reception. Concurrent reception and upper primitive behavior are separate concerns.
 
-References without an assigned standard edition include IEEE 1722, Simu5G 1.9.0, TR 37.885. See the [selection notes](depth.md#references-that-need-a-decision).
+References without an assigned standard edition include Simu5G 1.9.0, TR 37.885. See the [selection notes](depth.md#references-that-need-a-decision).
 
 ## Reproduce
 

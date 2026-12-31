@@ -1,0 +1,3 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/unit/ItsGroupC_1.test,fbe8688d399023b72f660c8979c6563d54aed9d2c3f7595c06ac88422f44a3fa,0,inet native its vectors,MODE=release tests/run-test tests/unit/ItsGroupC_1.test
+debug,tests/unit/ItsGroupC_1.test,fbe8688d399023b72f660c8979c6563d54aed9d2c3f7595c06ac88422f44a3fa,0,inet native its vectors,MODE=debug tests/run-test tests/unit/ItsGroupC_1.test

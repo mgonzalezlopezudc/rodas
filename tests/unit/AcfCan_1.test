@@ -28,9 +28,28 @@ auto same = [](const Record& a, const Record& b) {
     return a.id == b.id && a.extended == b.extended && a.fd == b.fd && a.brs == b.brs &&
            a.esi == b.esi && a.bus == b.bus && a.ingressNs == b.ingressNs && a.data == b.data;
 };
-auto decoded = decode(multi);
-require(decoded.stream == batch.stream && decoded.sequence == 255 && decoded.presentationNs == 0xfedcba98 &&
-        decoded.records.size() == 2 && same(decoded.records[0], base) && same(decoded.records[1], fd), "peer fields");
+auto checkMixed = [&](const Bytes& wire) {
+    auto decoded = decode(wire);
+    require(decoded.stream == batch.stream && decoded.sequence == 255 && decoded.presentationNs == 0xfedcba98 &&
+            decoded.records.size() == 2 && same(decoded.records[0], base) && same(decoded.records[1], fd), "peer fields");
+};
+checkMixed(multi);
+// IEEE 1722-2025 Figures 60 and 65. Change only reserved bits, one at a time
+// and then together, in the TSCF header and both ACF_CAN records.
+Bytes combined = multi;
+for (auto [offset, mask] : std::vector<std::pair<int,int>>{
+        {1,0x06},{3,0xfe},{16,0xff},{17,0xff},{18,0xff},{19,0xff},{22,0xff},{23,0xff},
+        {27,0xe0},{36,0xe0},{47,0xe0},{56,0xe0}}) {
+    combined[offset] |= mask;
+    for (int bit = 1; bit <= 0x80; bit <<= 1) {
+        if (mask & bit) {
+            auto wire = multi;
+            wire[offset] |= bit;
+            checkMixed(wire);
+        }
+    }
+}
+checkMixed(combined);
 single.resize(46);
 auto padded = decode(single);
 require(padded.records.size() == 1 && same(padded.records.front(), base), "Ethernet padding");
@@ -41,8 +60,8 @@ auto rejects = [&](const Bytes& data) {
 };
 for (size_t n = 0; n < multi.size(); ++n)
     require(rejects(Bytes(multi.begin(), multi.begin() + n)), "truncated batch");
-for (auto change : std::vector<std::pair<int,int>>{{0,6},{1,0x91},{3,1},{16,1},{21,44},{24,4},
-        {25,4},{26,0x70},{27,32},{38,8},{44,4},{45,0},{45,8},{46,0x0f},{46,0x2d},{46,0x6f},{56,0xe1}}) {
+for (auto change : std::vector<std::pair<int,int>>{{0,6},{1,0x91},{1,0x89},{1,0x80},{3,1},{21,44},{24,4},
+        {25,4},{26,0x70},{38,8},{44,4},{45,0},{45,8},{46,0x0f},{46,0x2d},{46,0x6f}}) {
     auto bad = multi;
     bad[change.first] = change.second;
     require(rejects(bad), "bad header, identifier, length or flags");

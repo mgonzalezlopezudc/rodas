@@ -216,7 +216,7 @@ def execution_history(claims, native, mode, out, inet_tree):
         add("review 26", r["mode"], r["fixture"], r["sha256"], r["exit"])
     checks = []
     # A follow-up replays only the affected groups and keeps the original runs addressable.
-    for review in [*map(str, range(27, 46)), "45/6d6ffe09", *map(str, range(60, 72)), "70/4c1ea13b", *map(str, range(74, 77))]:
+    for review in [*map(str, range(27, 46)), "45/6d6ffe09", *map(str, range(60, 72)), "70/4c1ea13b", *map(str, range(73, 78)), "83"]:
         changes = dependency_changes(archive / review, inet_tree, checks)
         for r in records(archive / review / "executions.csv"):
             groups = r["groups"].split()
@@ -274,6 +274,22 @@ def assessments(vehicle, profiles, obligations, claims):
     return rows
 
 
+def check_applicability(assessed):
+    """Account for each pinned edition without a register assessment."""
+    remaining = {path.parent.relative_to(STANDARD).as_posix()
+                 for path in STANDARD.glob("*/*/sources.csv")} - assessed
+    for row in records(STANDARD / "applicability.csv"):
+        edition = row["edition"]
+        if edition not in remaining:
+            raise ValueError(f"Unexpected or duplicate applicability.csv entry: {edition}")
+        if (row["applicability"] not in {"supporting", "excluded", "pending"}
+                or not row["profile"].strip() or not row["reason"].strip()):
+            raise ValueError(f"Invalid applicability.csv entry: {edition}")
+        remaining.remove(edition)
+    if remaining:
+        raise ValueError(f"Missing applicability.csv entries: {sorted(remaining)}")
+
+
 def edition_requirements(rows, refresh):
     """Project the existing assessment keys into each explicitly cited edition."""
     bindings = {}
@@ -294,6 +310,7 @@ def edition_requirements(rows, refresh):
         for edition in bindings[row["edition"]]:
             path = STANDARD / edition / "requirements.csv"
             groups[path].append({field: row[field] for field in fields})
+    check_applicability({edition for editions in bindings.values() for edition in editions})
     obsolete = set(STANDARD.glob("*/*/requirements.csv")) - groups.keys()
     if obsolete:
         raise ValueError(f"Review obsolete edition files: {sorted(obsolete)}")
@@ -418,8 +435,7 @@ def main():
         if key[0] in indexed and re.fullmatch(r"[0-9.]+(?: and [0-9.]+)*", key[1]):
             for label in key[1].split(" and "):
                 clause = key[0], label
-                # The IEEE index misses the CRC heading on printed page 4227.
-                if clause not in clauses and clause != ("ieee80211-2024", "27.3.11.7.3"):
+                if clause not in clauses:
                     raise ValueError(f"Missing indexed clause {clause}")
                 links[clause].append(row["profile"])
         evidence.append((key, row["role"], row["claims"]))

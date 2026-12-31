@@ -16,6 +16,33 @@ corresponding matrix entries by profile, reference, locator, role and obligation
 A catalog can contain additional statements. A source fingerprint on its own
 establishes only which document was indexed.
 
+## Editions without requirement rows
+
+When the [index](index.md) shows a source pin and a dash under Requirement
+rows, look up the edition path in the [applicability register](applicability.csv).
+Each entry describes the edition's role in the named scope.
+
+| Applicability | How to use the edition |
+| --- | --- |
+| supporting | Use it to interpret a requirement, supply a schema or compare results. The assessment stays with the governing edition. |
+| excluded | The named assessment selects another edition or excludes the indicated behavior. Revisit the decision if that scope changes. |
+| pending | Resolve the question in the reason column before deciding whether to assess the edition. |
+
+For example, the [FlexRay frame checks](../../../../tests/reports/conformance/vehicle.md#flexray)
+use vectors from the conformance test specification. That makes it a
+supporting source. Once the [ACF gateway](selection.md#acf-gateway)
+assessment selected IEEE 1722-2025, the edition moved from this register
+to the requirement tables. The [selection notes](selection.md) explain
+how the profiles use the archived editions and where evidence stops.
+
+The register uses the `path` column of [inventory.csv](inventory.csv) as its
+edition key. Maintain it by hand alongside [bindings.csv](bindings.csv).
+Remove an entry when the first assessment binds to its edition. Add one
+when pinning an edition without assessments or removing its last binding.
+The matrix checks for missing, duplicate and obsolete entries before
+writing edition tables. The [missing sources](missing-sources.csv) register
+covers the reverse case, where an assessment lacks a pinned original.
+
 ## Trace a requirement
 
 Edit the authoritative registers for [vehicle networks](../../../../tests/reports/conformance/vehicle.csv),
@@ -38,21 +65,65 @@ The IEEE `dependencies.csv` files identify the base edition of an amendment
 or corrigendum. Decide separately whether it applies to the selected profile.
 
 Run from the checkout root. The first command checks the matrix and edition
-tables offline. The next two require the local archive. The last exports
-section and object locations to a new directory under `out/`.
+tables offline. The next two require the local archive. The third exports
+section and object locations to a new directory under `out/`. The final command verifies the profile summary.
 
 ```sh
 python3 _scripts/conformance-matrix.py
 python3 _scripts/conformance-matrix.py --archive ../rodas-standards
 ../standards-tools/bin/standards-inventory . --archive ../rodas-standards --locations out/standard-locations
+../standards-tools/bin/standards-conformance .
 ```
 
 After reviewing register or binding changes, refresh the tables with
 `python3 _scripts/conformance-matrix.py --write-editions`. Refresh the
-index with `../standards-tools/bin/standards-inventory . --write`.
+index with `../standards-tools/bin/standards-inventory . --write`, then update the profile summary with `../standards-tools/bin/standards-conformance . --write`.
 Keep the originals and processed documents in the project archive.
 
+## Follow citations across standards
+
+Use `refs` to follow a citation and `referenced-by` to trace it back.
+For example, ETSI EN 303 797 clause 4.3.5 cites three tables in IEEE
+802.11bd-2022. The second command traces Table 32-8 back to that clause.
+
+```sh
+indexes=../rodas-standards/processed
+process-standards refs clause 4.3.5 --document etsi-en-303797-v2.1.1 --output "$indexes/etsi"
+process-standards referenced-by table 32-8 --document ieee80211bd-2022 --output "$indexes/ieee"
+```
+
+Keep the IEEE and ETSI indexes beside each other. These queries check
+both indexes for the reviewed citations in clauses 4.2 and 4.3.5.
+The standalone ETSI index still counts those four citations as unresolved.
+
+Add `--json` to inspect `candidate_target_ids` for an undated reference.
+For example, ETSI TS 103 836-4-2 cites Part 4-1 without a version. Its
+clause 2.2 calls for the latest version including amendments. Verify which
+release applies before choosing between the indexed V2.1.1 and V2.2.1.
+For a FlexRay panel such as Figure 17b, the target opens Figure 17 and
+`raw_text` retains the panel letter.
+
 ## Choose between repeated IEEE labels
+
+Use `refs` to see which occurrence a reviewed citation identifies. To
+find the clauses citing the third Table 24-1 in IEEE 802.11-2020, select
+the heading on PDF page 3344 with `referenced-by`.
+
+```sh
+index=../rodas-standards/processed/ieee
+process-standards refs clause 24.10.2 --document ieee80211-2020 --output "$index"
+process-standards referenced-by table 24-1 --document ieee80211-2020 --occurrence 3 --output "$index"
+```
+
+The `reviewed-heading` status identifies a heading and any continuation
+pages. The processor adds these links at lookup time. The standalone
+index and lint totals retain the original unresolved records.
+
+When the prose and embedded PDF link disagree, `refs --json` shows both
+readings in `heading_candidates`. For example, IEEE 802.11-2024 clause
+28.3.9.10 on PDF page 4481 describes aborting reception. Its link points
+to PHY-TRIGGER.request on page 654, while PHY-ABORT.request appears on
+page 655. Neither heading receives an incoming link for this citation.
 
 Always supply the document ID. A label can appear twice even on the same
 page. For example, IEEE 802.11-2024 prints clause 8.3.5.17.3 twice on PDF
@@ -95,6 +166,20 @@ to inspect the original diagnostics alongside each `heading_review`.
 The 126 candidates comprise 116 distinct headings, seven continuations,
 two prose fragments and one diagram label. The review applies only while
 the PDF digest and the complete set of extracted candidates match.
+
+## Choose a GTK definition
+
+IEEE 802.11-2020 defines the group temporal key (GTK) in both clause 3.1
+(PDF page 163) and clause 3.2 (page 184). Use `--occurrence 1` for the
+first definition or `--occurrence 2` for the second. Omitting the selector
+lists both locations.
+
+```sh
+process-standards define 'group temporal key (GTK)' --document ieee80211-2020 --occurrence 2 --output ../rodas-standards/processed/ieee
+```
+
+The result includes the complete definition and its source locator.
+Cite the clause and page with the term so readers can identify the entry.
 
 ## Find a passage without a clause match
 

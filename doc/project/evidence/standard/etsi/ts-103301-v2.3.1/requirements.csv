@@ -3,3 +3,7 @@ MAPEM,etsi-ts-103301-v2.3.1,6.4.2,originator,Rebroadcast and termination
 SPATEM,etsi-ts-103301-v2.3.1,Table A.6,originator,TimeMark one-hour boundary
 SREM/SSEM,etsi-ts-103301-v2.3.1,ASN.1,endpoint,Request and grant vectors
 SPATEM,etsi-ts-103301-v2.3.1,DSRC TimeMark,receiver,Movement time across an hour
+MAPEM,etsi-ts-103301-v2.3.1,"4.5.3 and Tables A.2, A.6–A.8",receiver,Decode MAPEM Group C extensions in MapData and LaneAttributes
+SPATEM,etsi-ts-103301-v2.3.1,"4.5.3 and Tables A.1, A.6–A.8",receiver,Decode SPATEM Group C extensions in IntersectionState and MovementEvent
+SREM/SSEM,etsi-ts-103301-v2.3.1,"4.5.3 and Tables A.4, A.6–A.8",receiver,Decode SREM Group C extensions in RequestorDescription
+SREM/SSEM,etsi-ts-103301-v2.3.1,"4.5.3 and Tables A.4, A.6–A.8",receiver,Decode SSEM Group C extensions in SignalStatusPackage

@@ -1,0 +1,5 @@
+profile,edition,locator,role,obligation
+Automotive TSN,ieee8021cbdb-2021,6.8 and 9.1.6 and 9.4.1,end-station out-facing ingress,Assign a stream handle by masking MAC addresses and the leading MSDU octets
+Automotive TSN,ieee8021cbdb-2021,6.8 and 9.1.6 and 9.4.1,SR-A bridge ingress,Assign a stream handle by masking MAC addresses and the leading MSDU octets
+TSN reliability,ieee8021cbdb-2021,7.4.3.4,sequence and Individual vector recovery,Apply the amended signed sequence window and recovery timeout
+TSN reliability,ieee8021cbdb-2021,7.4.3.5,sequence and Individual match recovery,Discard numbered matches to the last accepted sequence and reload the Individual recovery timer

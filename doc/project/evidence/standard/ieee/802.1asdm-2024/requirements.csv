@@ -1,0 +1,4 @@
+profile,edition,locator,role,obligation
+TSN synchronization,ieee8021asdm-2024,10.7.3.1,gPTP timeReceiver port,Apply the per-port Sync receipt timeout with default 3 and range 2–255
+TSN synchronization,ieee8021asdm-2024,11.2.19.3.4,peer-delay requester,Compute link propagation delay from the amended timestamp and rate-ratio definitions
+TSN synchronization,ieee8021asdm-2024,18.3 and 18.4 and 18.5,hot-standby timeReceiver system,Select the time source from synchronization status of two statically configured PTP instances

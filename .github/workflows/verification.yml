@@ -474,7 +474,7 @@ jobs:
                          examples/automotive/trailer/check_peer30.py \
                          examples/automotive/tsn30/check_bridge30.py \
                          examples/automotive/edge/check_waveform30.py \
-                         tests/misc/automotive/{check_tsn_boundaries,check_tsn27,check_stream_identity,check_ethernet28,check_tsn29}.py; do
+                         tests/misc/automotive/{check_tsn_boundaries,check_tsn27,check_stream_identity,check_ethernet28,check_tsn29,check_vector_recovery}.py; do
               python3 -u "$check" 2>&1 | tee -a "$RUNNER_TEMP/extensions.log"
             done
             mkdir "$RUNNER_TEMP/asn"

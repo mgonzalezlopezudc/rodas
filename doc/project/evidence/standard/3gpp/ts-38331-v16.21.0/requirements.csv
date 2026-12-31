@@ -1,2 +1,8 @@
 profile,edition,locator,role,obligation
 PC5,TS 38.331 V16.21.0,SL-ResourcePool,RRC,Resource pool configuration
+PC5,TS 38.331 V16.21.0,5.2.2.4.13,receiving UE RRC,Assemble SIB12 segments before applying the common sidelink configuration
+PC5,TS 38.331 V16.21.0,5.3.5.14,connected UE RRC,Apply dedicated NR sidelink pool configuration received in RRCReconfiguration
+PC5,TS 38.331 V16.21.0,5.8.7,receiving UE,Monitor the sidelink receive pool supplied for the applicable frequency and RRC condition
+PC5,TS 38.331 V16.21.0,5.2.2.2.1,UE RRC,Check stored SIB12 validity after cell selection or reselection and return from loss of coverage
+PC5,TS 38.331 V16.21.0,5.8.9.1.1,UE RRC,Apply the previous sidelink configuration while acquiring configuration for the new state
+PC5,TS 38.331 V16.21.0,5.8.8,transmitting UE,Use random selection from a configured exceptional pool when the applicable fallback condition is met

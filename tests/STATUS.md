@@ -1,6 +1,10 @@
 # RODAS test status and quality
 
+[Review 83](reports/black-box/83/README.md) checks vector recovery at the forward window boundary and after a timeout. [Review 77](reports/black-box/77/README.md) identifies six unsupported Group C payloads across four ETSI message types.
+
 **[RODAS PLCA participants recover after invalid carrier and stop at opportunity 255](reports/black-box/76/README.md).** The edge example selects the new participant. The [CAN review](reports/black-box/74/README.md) checks extended-format arbitration and retry, and the [FlexRay review](reports/black-box/75/README.md) checks the positive rate limit under drift.
+
+[Review 73](reports/black-box/73/README.md) verifies that the ACF decoder ignores 69 reserved bits in a mixed Classical CAN and CAN FD batch. The fixture passed in release and debug.
 
 **[SOME/IP-TP reached Edge](reports/black-box/69/README.md) and [Classical CAN and CAN FD reached Survey](reports/black-box/70/README.md).** Thirteen more SOME/IP-TP assessments have bounded verification.
 [FlexRay clock checks](reports/black-box/71/README.md) distinguish the order of rate calculations and follow recovery. [PLCA diagnostics](reports/black-box/72/README.md) reproduced transmission after unvalidated carrier and counting beyond opportunity ID 255 in extended INET.
@@ -97,16 +101,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**160 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
+**162 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
-| Supported | 46 | 376 |
-| Regression | 213 | 978 |
-| Mixed | 100 | — |
+| Supported | 47 | 379 |
+| Regression | 213 | 982 |
+| Mixed | 101 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **366** | **1361** |
+| **Total** | **368** | **1368** |
 
 ## Open claims
 
@@ -196,7 +200,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`showcases/wireless/itsg5/replay`](#showcaseswirelessitsg5replay) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`showcases/wireless/itsg5/salzburg`](#showcaseswirelessitsg5salzburg) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests`](#tests) | 1 | 0 | 1 | 0 | 0 | 0 |
-| [`tests/misc/automotive`](#testsmiscautomotive) | 10 | 0 | 10 | 0 | 0 | 0 |
+| [`tests/misc/automotive`](#testsmiscautomotive) | 11 | 1 | 10 | 0 | 0 | 0 |
 | [`tests/misc/cellular`](#testsmisccellular) | 10 | 1 | 8 | 1 | 0 | 0 |
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/someip`](#testsmiscsomeip) | 4 | 3 | 0 | 1 | 0 | 0 |
@@ -211,7 +215,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 7 | 0 | 7 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 35 | 5 | 12 | 18 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 36 | 5 | 12 | 19 | 0 | 0 |
 
 ### `examples/automotive`
 
@@ -493,6 +497,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [check_tsn27.py](misc/automotive/check_tsn27.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | 64 end-station filters and SDU boundary |
 | [check_tsn29.py](misc/automotive/check_tsn29.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Bidirectional VLAN admission for untagged, priority tagged, and VLAN 10 frames |
 | [check_tsn_boundaries.py](misc/automotive/check_tsn_boundaries.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Measure primary receipt expiry after three updates with two timeout counts and check recovery |
+| [check_vector_recovery.py](misc/automotive/check_vector_recovery.py) | gpt-6.2-sol | Supported | 2 | 0 | 0 | Pass the inclusive +2 forward boundary and discard both copies at +3 and +4 with a two-position shared recovery history and no intervening reset |
 | [test_emergency_replay.py](misc/automotive/test_emergency_replay.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | At three seek times the replay controls show the most recent speed, visibility and queue depth and count non-null acceptances through the selected time. |
 
 ### `tests/misc/cellular`
@@ -813,7 +818,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| [AcfCan_1.test](unit/AcfCan_1.test) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Match two Open1722 TSCF v0 encodings and recover the mixed CAN and CAN FD fields |
+| [AcfCan_1.test](unit/AcfCan_1.test) | gpt-6.2-sol | Mixed | 1 | 3 | 0 | Ignore reserved fields on receipt of a TSCF version 0 batch with Classical CAN and CAN FD ACF_CAN records |
 | [BrakeCommand_1.test](unit/BrakeCommand_1.test) | Baseline | Regression | 0 | 4 | 0 | The enable snapshot has the fixed eight-byte encoding and survives zero padding |
 | [CanBitTiming_1.test](unit/CanBitTiming_1.test) | gpt-6.2-sol | Mixed | 8 | 13 | 0 | DLC and payload length conversion |
 | [CanFrameVectors_1.test](unit/CanFrameVectors_1.test) | Baseline | Mixed | 7 | 1 | 0 | Classical data and extended remote encoding and acceptance |
@@ -829,6 +834,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [GeoNetworkingArea_1.test](unit/GeoNetworkingArea_1.test) | Baseline | Mixed | 3 | 1 | 0 | Include the rectangular corner and exclude its outer neighbor |
 | [GeoNetworkingIntrospection_1.test](unit/GeoNetworkingIntrospection_1.test) | Baseline | Mixed | 1 | 4 | 0 | Decode GBC subtypes, sequence and oriented area fields |
 | [Ieee80211Ofdm10MHzBandwidth_1.test](unit/Ieee80211Ofdm10MHzBandwidth_1.test) | Baseline | Regression | 0 | 2 | 0 | Expose eight OFDM mode objects |
+| [ItsGroupC_1.test](unit/ItsGroupC_1.test) | gpt-6.1-terra | Regression | 0 | 4 | 0 | Accept the MAPEM control and reject the sampled Group C MapData and LaneAttributes variants |
 | [IvimRoadworkNext_1.test](unit/IvimRoadworkNext_1.test) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Extended IVIM vector |
 | [IvimRoadwork_1.test](unit/IvimRoadwork_1.test) | gpt-6.2-sol | Regression | 0 | 2 | 0 | IVIM update and cancellation UPER vectors |
 | [SignalPriority_1.test](unit/SignalPriority_1.test) | gpt-6.2-sol | Mixed | 1 | 2 | 0 | Encode one request and one grant with selected field decoding |

@@ -54,7 +54,10 @@ Bytes encode(const Batch& batch)
 
 Batch decode(const Bytes& bytes)
 {
-    if (bytes.size() < HEADER_BYTES || bytes.size() > MAX_BYTES || bytes[0] != 5 || bytes[1] != 0x81 || bytes[3])
+    // IEEE 1722-2025 §3.3 and Figure 60: ignore reserved bits on reception.
+    // Keep the profile checks on SV, version, MR, TV and TU.
+    if (bytes.size() < HEADER_BYTES || bytes.size() > MAX_BYTES || bytes[0] != 5 ||
+            (bytes[1] & 0xf9) != 0x81 || (bytes[3] & 0x01))
         throw std::invalid_argument("Unsupported TSCF header");
     // Only read fields inside a validated fixed header or bounded record.
     auto read = [&](size_t offset, int width) {
@@ -65,9 +68,9 @@ Batch decode(const Bytes& bytes)
     };
     size_t end = HEADER_BYTES + read(20, 2);
     // INET can deliver minimum-size Ethernet padding after the AVTPDU.
-    if (end <= HEADER_BYTES || end > bytes.size() || read(16, 4) || read(22, 2) ||
+    if (end <= HEADER_BYTES || end > bytes.size() ||
             (end != bytes.size() && bytes.size() != 46))
-        throw std::invalid_argument("Invalid TSCF length or reserved bits");
+        throw std::invalid_argument("Invalid TSCF length");
 
     Batch batch;
     batch.stream = read(4, 8);
@@ -86,9 +89,10 @@ Batch decode(const Bytes& bytes)
         record.brs = flags & 4;
         record.fd = flags & 2;
         record.esi = flags & 1;
-        record.bus = bytes[pos + 3];
+        // Figure 65 reserves the upper three bits of each identifier field.
+        record.bus = bytes[pos + 3] & 0x1f;
         record.ingressNs = read(pos + 4, 8);
-        record.id = read(pos + 12, 4);
+        record.id = read(pos + 12, 4) & 0x1fffffffU;
         record.data.assign(bytes.begin() + pos + 16, bytes.begin() + pos + length - pad);
         validate(record);
         batch.records.push_back(std::move(record));

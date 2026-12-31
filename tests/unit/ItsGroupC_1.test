@@ -1,0 +1,65 @@
+%description:
+ETSI TS 103 301 V2.3.1 Group C infrastructure codec boundaries
+
+%includes:
+#include "../protocol/itsg5/InfrastructureGroupCVectors.h"
+#include "rodas/applications/its/ItsInfrastructureMessages.h"
+#include "rodas/applications/its/SignalPriority.h"
+#include "rodas/applications/its/SpatemMessage.h"
+
+%activity:
+using namespace inet::its;
+using namespace inet::protocoltest::groupc;
+
+auto fromHex = [](const std::string& value) {
+    std::vector<uint8_t> bytes;
+    for (size_t i = 0; i < value.size(); i += 2)
+        bytes.push_back(std::stoul(value.substr(i, 2), nullptr, 16));
+    return bytes;
+};
+auto require = [](bool condition, const char *description) {
+    if (!condition)
+        throw cRuntimeError("Failed %s", description);
+};
+auto requireRejection = [&](auto decode, const char *hex, const char *description) {
+    try {
+        decode(fromHex(hex));
+    }
+    catch (const cRuntimeError&) {
+        return;
+    }
+    throw cRuntimeError("Accepted unsupported %s", description);
+};
+
+const auto mapBytes = fromHex(mapemControl);
+const auto map = Mapem::decode(mapBytes);
+require(map.stationId == 16523 && map.intersection.getRegion() == 23 && map.intersection.id == 42 &&
+        map.lanes.size() == 2 && map.encode() == mapBytes, "MAPEM control");
+requireRejection(Mapem::decode, mapemMapData, "MAPEM MapData-addGrpC");
+requireRejection(Mapem::decode, mapemLaneAttributes, "MAPEM LaneAttributes-addGrpC");
+
+const auto spatBytes = fromHex(spatemControl);
+const auto spat = Spatem::decode(spatBytes);
+require(spat.stationId == 16523 && spat.intersection.getRegion() == 23 && spat.intersection.id == 42 &&
+        spat.movements.size() == 1 && spat.encode() == spatBytes, "SPATEM control");
+requireRejection(Spatem::decode, spatemIntersectionState, "SPATEM IntersectionState-addGrpC");
+requireRejection(Spatem::decode, spatemMovementEvent, "SPATEM MovementEvent-addGrpC");
+
+auto decodeSrem = [](const auto& bytes) { return priority::decode(bytes, 2007); };
+const auto requestBytes = fromHex(sremControl);
+const auto request = decodeSrem(requestBytes);
+require(request.sender == 101 && request.intersection == 42 && request.entries.size() == 1 &&
+        priority::encode(request, 2007) == requestBytes, "SREM control");
+requireRejection(decodeSrem, sremRequestorDescription, "SREM RequestorDescription-addGrpC");
+
+auto decodeSsem = [](const auto& bytes) { return priority::decode(bytes, 2008); };
+const auto statusBytes = fromHex(ssemControl);
+const auto status = decodeSsem(statusBytes);
+require(status.sender == 50 && status.intersection == 42 && status.entries.size() == 1 &&
+        priority::encode(status, 2008) == statusBytes, "SSEM control");
+requireRejection(decodeSsem, ssemSignalStatusPackage, "SSEM SignalStatusPackage-addGrpC");
+
+EV << "Verified ETSI infrastructure Group C codec boundaries\n";
+
+%contains: stdout
+Verified ETSI infrastructure Group C codec boundaries

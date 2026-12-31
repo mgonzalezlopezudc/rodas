@@ -58,6 +58,8 @@ limit and follow convergence after a change in oscillator rate. Electrical quali
 
 ### TSN
 
+The [amendment assessment](../../../../tests/reports/conformance/tsn-amendments.md) separates opt-in vector recovery from the default merger and identifies remaining timing and mask coverage gaps.
+
 Assess [bridge and end-station roles](../standard/ieee/802.1dg-2025/requirements.csv)
 with simultaneous streams, incorrect tags and policing boundaries. For the
 separate [802.1CB profile](../standard/ieee/802.1cb-2017/requirements.csv),
@@ -66,6 +68,8 @@ differential delay and a failed path. Exclude optional scheduled transmission
 and frame preemption from this pass.
 
 ### PC5
+
+The [provisioning assessment](../../../../tests/reports/conformance/pc5-provisioning.md) separates local selection from acquisition of a pool through network signalling and changes in coverage.
 
 For the Core target, check the selected resource pool, sensing exclusions
 and sidelink control information (SCI) fields against
@@ -76,9 +80,10 @@ service establishment are outside this scope.
 
 ## References that need a decision
 
-[Bindings](../standard/bindings.csv) retain two undated references.
-Select revisions for IEEE 1722 and TR 37.885 before checking ACF framing
-and PC5 propagation. The two J1939 summary rows use the same dated targets
+The [ACF assessment](../standard/selection.md#acf-gateway) selects IEEE
+1722-2025 for TSCF version 0 and ACF_CAN. The [bindings](../standard/bindings.csv)
+still leave TR 37.885 undated. Select a revision before checking PC5
+propagation. The two J1939 summary rows use the same dated targets
 as their detailed transport and network management assessments. The
 licensed sources remain outstanding.
 Simu5G 1.9.0 identifies a simulator. Specify the modeled radio procedures

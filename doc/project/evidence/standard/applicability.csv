@@ -1,0 +1,44 @@
+edition,profile,applicability,reason
+autosar/someip-sd-r21-11,SOME/IP-SD,excluded,The service discovery register selects FO R24-11.
+autosar/someip-sd-r22-11,SOME/IP-SD,excluded,The service discovery register selects FO R24-11. R22-11 governs the separate SOME/IP transport work.
+bosch/can-spec-2.0,CAN,excluded,The current controller assessment uses ISO 11898-1:2024 as its baseline.
+etsi/asn1-cam-pdu-descriptions-v2.3.1,CAM,supporting,Message structure for TS 103 900 V2.3.1.
+etsi/asn1-cpm-originatingstationcontainers-v2.1.1,CPM,supporting,Originating station data for TS 103 324 V2.1.1.
+etsi/asn1-cpm-pdu-descriptions-v2.1.1,CPM,supporting,Message structure for TS 103 324 V2.1.1.
+etsi/asn1-cpm-perceivedobjectcontainer-v2.1.1,CPM,supporting,Perceived object fields for TS 103 324 V2.1.1.
+etsi/asn1-cpm-perceptionregioncontainer-v2.1.1,CPM,supporting,Perception region fields for TS 103 324 V2.1.1.
+etsi/asn1-cpm-sensorinformationcontainer-v2.1.1,CPM,supporting,Sensor information fields for TS 103 324 V2.1.1.
+etsi/asn1-denm-pdu-description-v2.3.1,DENM,supporting,Message structure for TS 103 831 V2.3.1.
+etsi/asn1-etsi-its-cdd-v2.1.1,CPM,supporting,All five TS 103 324 V2.1.1 Annex A modules import this CDD module with ASN.1 OID version 3.1. The CPM vector generator also uses it.
+etsi/asn1-etsi-its-cdd-v2.4.1,CAM/MAPEM/SPATEM/SREM/SSEM,supporting,The CAM dictionary also matches the infrastructure CDD snapshot used for the Review 77 vectors.
+etsi/asn1-etsi-its-cdd-v60799344,VAM,supporting,The TS 103 300-3 V2.4.1 Annex A module imports CDD OID version 4.1. The VAM generator pins this exact commit and the independent vectors use the same schema pair.
+etsi/asn1-etsi-its-dsrc-addgrpc-v2.3.1,MAPEM/SPATEM/SREM/SSEM,supporting,TS 103 301 V2.3.1 Table A.8 supplies Group C type definitions compiled by the vector generators. Review 77 exercises six payloads across four message types.
+etsi/asn1-etsi-its-dsrc-region-v2.3.1,MAPEM/SPATEM/SREM/SSEM,supporting,TS 103 301 V2.3.1 Table A.7 maps Group C to the eligible DSRC fields. Review 77 uses these mappings to encode six regional extensions.
+etsi/asn1-etsi-its-dsrc-v2.3.1,MAPEM/SPATEM/SREM/SSEM,supporting,The TimeMark definition informs the SPATEM equality case in wireless.md. The RegionalExtension fields carry the six Group C payloads in Review 77.
+etsi/asn1-srem-pdu-descriptions-v2.3.1,SREM/SSEM,supporting,Signal request structure for TS 103 301 V2.3.1.
+etsi/asn1-ssem-pdu-descriptions-v2.3.1,SREM/SSEM,supporting,Signal status structure for TS 103 301 V2.3.1.
+etsi/asn1-vam-pdu-descriptions-vdraft-0.0.4-2.2.1,VAM,supporting,TS 103 300-3 V2.4.1 Table A.1 confirms the digest and ASN.1 OID of the file with the historical draft comment. The codec and independent vectors use this schema.
+etsi/ts-102894-2-v2.1.1,CPM,supporting,TS 103 324 V2.1.1 clause 2.1 reference [3] explicitly selects this CDD edition. Its Table B.1 identifies the exact module used by the CPM vectors.
+etsi/ts-103836-4-1-v2.1.1,GeoNetworking,supporting,The comparison in wireless.md traces the area dimension ambiguity across editions. V2.2.1 governs the assessment.
+etsi/ts-103899-v2.1.1,GeoNetworking,supporting,The area definitions inform the GeoBroadcast interpretation in wireless.md.
+flexray/protocol-conformance-3.0.1,FlexRay,supporting,The independent frame vectors in vehicle.md use PCTS headers and channel CRCs.
+ieee/1588-2019,TSN,supporting,IEEE 802.1AS-2020 §§8.5.2.2 and 10.6.3.3.1 reference the PTP clock identity and Path Trace in IEEE 1588-2019 §§7.5.2.2 and 16.2. The timing fixtures select gPTP.
+ieee/802-2014,TSN,supporting,The LAN architecture in §§5.2–5.3 and the definitions adopted in IEEE 802.1DG Clause 3 and Annex C.2 establish the scope of bridge and end-station roles.
+ieee/802.11-2016,OCB,excluded,The OCB register selects IEEE 802.11-2020.
+ieee/802.11bd-2022,NGV,supporting,The amendment clarifies the ACK duration cross-reference in the 2024 consolidation as recorded in wireless.md.
+ieee/802.11be-2024,NGV,excluded,The EHT amendment leaves the selected ACK duration and NGV-SIG CRC requirements in IEEE 802.11-2024 unchanged.
+ieee/802.1ac-2016,TSN,supporting,Sections 11.1 and 13.1 define the Ethernet ISS unit-data primitives and mapping. IEEE 802.1DG Annex D.11.1 uses the indication parameters for bridge ingress stream identification.
+ieee/802.1ae-2018,TSN,excluded,IEEE 802.1DG §§5.4.2(d) and 5.5.3(d) make MACsec optional. The assessed bridge and end-station configurations use unsecured Ethernet ports.
+ieee/802.1asdn-2024,TSN,excluded,Section 5.4.2(k)(4) invokes the Clause 17 data model when remote YANG management is supported. The timing profile selects no remote YANG management.
+ieee/802.1asdr-2024,TSN,supporting,Sections 10.3 and 10.7.3.1 update clock role and selection terminology while preserving the selected Sync receipt timeout behavior.
+ieee/802.1ba-2021,TSN,supporting,IEEE 802.1DG §7.3 uses §6.6 for the frame accounting assumptions in credit-based shaper latency calculations. The automotive scope selects no separate AVB System profile.
+ieee/802.1cb-2017-cor1-2026,TSN,supporting,"Sections 6.2, 6.7 and 9.1.1.1 inform unmatched handles and tagged IP identification. The dated IEEE 802.1CB-2017 assessment governs, and the corrigendum leaves Clauses 7–8 intact."
+ieee/802.1dc-2024,TSN,supporting,The SR-B discussion in pcs-28.md checks the 802.1DG reference to maximum SDU filtering.
+ieee/802.1q-2022,TSN,supporting,The bridge registration analysis in tsn-29.md uses clause 8.8.4.
+linux/can,CAN,supporting,SocketCAN frame layout for comparison with captured CAN frames.
+linux/can-isotp,ISO-TP,supporting,Socket options for the Linux peer comparison described in isotp.md.
+linux/iso15765-2,ISO-TP,supporting,Linux transport behavior provides a comparison while the ISO edition remains unpinned.
+linux/socketcan-can,CAN,supporting,SocketCAN interface documentation for the raw CAN peer.
+nxp/tja1081-rev5,FlexRay,excluded,The digital PHY scope in the FlexRay model notes excludes transceiver pin measurements.
+nxp/tja1085-rev2,FlexRay,excluded,The digital PHY scope in the FlexRay model notes excludes coupler electrical qualification.
+wireshark/packet-socketcan,CAN,supporting,Decoder for comparison with the LINKTYPE_CAN_SOCKETCAN capture format.

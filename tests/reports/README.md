@@ -1,6 +1,10 @@
 # Independent test reviews
 
+[Review 83](black-box/83/README.md) checks vector recovery at the forward window boundary and after a timeout. [Review 77](black-box/77/README.md) identifies six unsupported Group C payloads across four ETSI message types.
+
 **[RODAS PLCA participants recover after invalid carrier and stop at opportunity 255](black-box/76/README.md).** The edge example selects the new participant. The [CAN review](black-box/74/README.md) checks extended-format arbitration and retry, and the [FlexRay review](black-box/75/README.md) checks the positive rate limit under drift.
+
+[Review 73](black-box/73/README.md) verifies that the ACF decoder ignores 69 reserved bits in a mixed Classical CAN and CAN FD batch. The fixture passed in release and debug.
 
 **[SOME/IP-TP reached Edge](black-box/69/README.md) and [Classical CAN and CAN FD reached Survey](black-box/70/README.md).** Thirteen more SOME/IP-TP assessments have bounded verification.
 [FlexRay clock checks](black-box/71/README.md) distinguish the order of rate calculations and follow recovery. [PLCA diagnostics](black-box/72/README.md) reproduced transmission after unvalidated carrier and counting beyond opportunity ID 255 in extended INET.
