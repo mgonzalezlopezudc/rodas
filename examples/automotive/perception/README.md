@@ -122,8 +122,8 @@ Use Pycrate 0.8.1 and a directory containing `ETSI-ITS-CDD-v2.1.1.asn`
 and all five `CPM-*-v2.1.1.asn` modules. Run from the repository root.
 
 ```sh
-python3 examples/automotive/perception/check_cpm.py ../inet-standards
-python3 examples/automotive/perception/check_cpm.py ../inet-standards --mode debug
+python3 examples/automotive/perception/check_cpm.py ../rodas-standards/source/etsi
+python3 examples/automotive/perception/check_cpm.py ../rodas-standards/source/etsi --mode debug
 ```
 
 | Configuration | Reports | First warning (s) |

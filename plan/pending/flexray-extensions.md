@@ -699,7 +699,7 @@ Protocol reviewer documents under `tests/protocol/flexray/` (same commit as beha
 
 Follow `doc/project/guide/run-the-gates.md`: verify `FlexRay` enabled, disabled, and minimal-dependencies (`FlexRay`-only without `FlexRayExamples`) in both debug and release modes; check architecture, naming, source seals, and affected fingerprints (`C1`/`C2a` may deliberately alter passive-mode fingerprints — obtain approval under `TR-BASELINE-DELIBERATE` before regenerating; all other commits disabled/uninstantiated must preserve existing behavior).
 
-Update `doc/project/design/flexray-{model-architecture,anatomy}.md`, `doc/project/evidence/protocol/flexray/{features,checks,verification}.md`, and `doc/project/evidence/model/flexray/{notes,results}.md` only where facts change. Update `doc/project/evidence/protocol/flexray/standards.md` only if maintainer approves retargeting its `inet-standards` links to `standards/`.
+Update `doc/project/design/flexray-{model-architecture,anatomy}.md`, `doc/project/evidence/protocol/flexray/{features,checks,verification}.md`, and `doc/project/evidence/model/flexray/{notes,results}.md` only where facts change. Use the [FlexRay source profile](../../doc/project/evidence/protocol/flexray/standards.md) to locate the pinned editions.
 
 # 13. Subsequent roadmap (not executable commits)
 

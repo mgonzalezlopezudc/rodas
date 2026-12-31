@@ -17,7 +17,7 @@ With the stock INET 4.8.0 environment active, repeat the release exchange from t
 ```sh
 MODE=release python3 tests/protocol/itsg5/vanetza/run_interop.py \
     --peer "$peer" --build "$build" --exchange "$exchange" \
-    --standards ../inet-standards --jobs 4
+    --standards ../rodas-standards/source/etsi --jobs 4
 ```
 
 | Fixture | SHA-256 of recorded input and fresh peer output |

@@ -1,0 +1,5 @@
+profile,edition,locator,role,obligation
+CPM,etsi-ts-103324-v2.1.1,6.1.2,originator,Inclusion thresholds
+CPM,etsi-ts-103324-v2.1.1,Annex A,codec,Two object encodings
+CPM,ETSI TS 103 324 V2.1.1,ASN.1 PDU,encoder,Independent complete UPER payload comparison
+CPM,ETSI TS 103 324 V2.1.1,ASN.1 PDU,decoder,Decode and re-encode an independent UPER input and reject a one-byte truncation

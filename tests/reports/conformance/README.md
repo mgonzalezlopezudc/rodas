@@ -50,11 +50,12 @@ Open `out/conformance/matrix/index.html` in a browser to filter by protocol, sta
 * `out/conformance/matrix/clauses.csv` retains all 18,366 locations and adds profile names, literal claim references and source hashes. The literal matcher recognizes explicit dotted numbers under selected edition prefixes. It does not expand ranges or transfer a citation to related clauses.
 * `out/conformance/matrix/evidence.csv` joins profile and requirement rows to file paths, observations, references and verdicts. The same claim may occur more than once. The snapshot links all 335 supported and seven unresolved claims, plus selected regression evidence. It leaves the remaining regression claims in the register. A literal citation helps locate a test and does not establish that the test covers an entire requirement.
 
-To check provenance, supply the matching standards-tools output and folders containing the supplemental PDFs named in the manifest. The local run used the shared automotive archive and the [pinned Release 16 sources](../../../integrations/simu5g/sidelink/model.md). Include [TS 24.587 V16.5.0](https://www.etsi.org/deliver/etsi_ts/124500_124599/124587/16.05.00_60/ts_124587v160500p.pdf) as `ts_124587v160500p.pdf` in a supplied PDF directory. The optional PDF check requires Poppler's `pdftohtml`.
+For a source check, use the [edition inventory](../../../doc/project/evidence/standard/README.md)
+to find the originals and processed indexes in the RODAS archive. The
+supplemental bookmark check requires Poppler's `pdftohtml`.
 
 ```bash
-python3 _scripts/conformance-matrix.py --corpus ../inet-standards/processed \
-    --pdf-dir ../inet-standards --pdf-dir out/conformance/standards
+python3 _scripts/conformance-matrix.py --archive ../rodas-standards
 ```
 
 The five standards-tools collections reported fresh indexes. The generator checked the node-file hashes, source identities and page references, the SOME/IP section text hash and requirement set, and the supplemental PDF hashes and numbered bookmarks. The offline and source-verified exports matched byte for byte. The follow-up also verified that a duplicate role, a missing receiver row for 00726 and a blank evidence field each fail the check. In separate checks, removing requirement `00931` and replacing a recorded index hash each caused verification to fail as expected.

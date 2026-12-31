@@ -21,7 +21,7 @@ RODAS environment and run from the project root.
 
 ```bash
 make -j4 MODE=release
-python3 examples/automotive/perception/check_multi.py ../inet-standards --jobs 4
+python3 examples/automotive/perception/check_multi.py ../rodas-standards/source/etsi --jobs 4
 ```
 
 The [checker](check_multi.py) prints a fresh directory under `out/`. Open

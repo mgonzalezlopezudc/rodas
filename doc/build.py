@@ -74,7 +74,7 @@ def stage(src):
 
     for name in ("README.md", "COMPATIBILITY.md"):
         text = (ROOT / name).read_text()
-        text = re.sub(r"\]\((?=(?:examples|tests|showcases|src|doc|plan|_scripts)/)", "](" + REPO, text)
+        text = re.sub(r"\]\((?=(?:examples|tests|showcases|src|doc|plan|_scripts|integrations)/)", "](" + REPO, text)
         (src / name).write_text(text)
 
     for path in src.rglob("*.rst"):

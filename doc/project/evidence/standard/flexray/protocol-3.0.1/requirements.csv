@@ -1,0 +1,14 @@
+profile,edition,locator,role,obligation
+FlexRay TT-D,FlexRay Protocol 3.0.1 (2010),4.2 and 4.4 and 4.5.2 to 4.5.3; PCTS 2.7.5,frame encoder and decoder,Encode the selected headers and channel-dependent frame CRCs in the prescribed order
+FlexRay TT-D,FlexRay Protocol 3.0.1 (2010),6.3.4.2.1 to 6.3.4.2.2,content validator,Reject malformed or ineligible contents while preserving slot occupancy rules
+FlexRay TT-D,FlexRay Protocol 3.0.1 (2010),5.3.2.1 to 5.3.2.2,static-slot transmitter,Transmit the assigned snapshot or the defined null frame at the selected cycle and channel
+FlexRay TT-D,FlexRay Protocol 3.0.1 (2010),5.1.4.2 and 5.3.3,dynamic-slot participant,Track minislots per channel and enforce transmission cutoff and latest start
+FlexRay TT-D,FlexRay Protocol 3.0.1 (2010),7.1.3.1 to 7.1.3.4,wakeup participant,Listen on the selected channel and apply the relevant collision and noise outcomes
+FlexRay TT-D,FlexRay Protocol 3.0.1 (2010),7.2.4.6 to 7.2.4.12,coldstart leader and follower,"Qualify idle, resolve collisions and gate retries and following startup"
+FlexRay TT-D,FlexRay Protocol 3.0.1 (2010),7.2.4.14 and 8.5.3,integrating controller,Qualify startup pairs and activate only after sufficient distinct and timely references
+FlexRay TT-D,FlexRay Protocol 3.0.1 (2010),8.6.1 to 8.6.4 and 8.7,clock correction,Combine qualified synchronization terms and distribute correction over the cycle
+FlexRay TT-D,FlexRay Protocol 3.0.1 (2010),2.3.7.1.4.2 to 2.3.7.1.4.3 and 8.6.3,active and passive controller,"Enter passive, recover or halt using the configured qualified-cycle criteria"
+FlexRay,flexray-protocol-3.0.1,7.2.4.14,integrator,Startup pairs and timing on both channels
+FlexRay,flexray-protocol-3.0.1,4.5.1 and 4.5.2,exporter,Offline header CRC
+FlexRay,flexray-protocol-3.0.1,Appendix B,controller,Passive recovery parameter
+FlexRay,flexray-protocol-3.0.1,Figures 3-21 and 5-22,transmitter,Dynamic trailing sequence cutoff

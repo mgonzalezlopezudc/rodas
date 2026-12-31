@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+STANDARD = ROOT / "doc/project/evidence/standard"
 REPORT = ROOT / "tests/reports/conformance"
 SOMEIP = "autosar-someip-r22-11"
 TP = (SOMEIP, "4.2.1.4")
@@ -50,7 +51,11 @@ def inventory():
 def verify_indexes(corpus, clauses, obligations):
     for record in records(REPORT / "sources.csv"):
         document = record["source"]
-        path = corpus / record["group"] / "structure" / document / "nodes.jsonl"
+        # The original review used a single-document directory for ISO 11898-1.
+        group = record["group"]
+        if group == "iso-11898-1-2024" and (corpus / "iso").is_dir():
+            group = "iso"
+        path = corpus / group / "structure" / document / "nodes.jsonl"
         index = path.read_bytes()
         if hashlib.sha256(index).hexdigest() != record["index_sha256"]:
             raise ValueError(f"Different clause index for {document}")
@@ -64,6 +69,37 @@ def verify_indexes(corpus, clauses, obligations):
                 raise ValueError(f"Different source or page for {key}")
             if key == TP:
                 verify_tp(corpus, span, obligations)
+
+
+def verify_archive(archive, clauses, obligations):
+    """Match the review pins to both the originals and the organization indexes."""
+    pins = {}
+    supplement_dirs = set()
+    for file in STANDARD.glob("*/*/sources.csv"):
+        for pin in records(file):
+            digest = pin["source_sha256"]
+            if digest in pins:
+                raise ValueError(f"Ambiguous source pin in {file}")
+            pins[digest] = pin
+    for name in ("sources.csv", "supplement.csv"):
+        for row in records(REPORT / name):
+            digest = row["source_sha256"]
+            if digest not in pins:
+                raise ValueError(f"No edition pin for {row['source']}")
+            pin = pins[digest]
+            original = archive / pin["source"]
+            if (original.name != row.get("filename", original.name)
+                    or hashlib.sha256(original.read_bytes()).hexdigest() != digest):
+                raise ValueError(f"Missing or changed source: {original}")
+            if name == "supplement.csv":
+                supplement_dirs.add(original.parent)
+            index = archive / pin["manifest"]
+            docs = json.loads(index.read_text(encoding="utf-8"))["documents"]
+            if not any(d["document_id"] == pin["document_id"] and d["source_sha256"] == digest
+                       and Path(d["source_path"]).name == original.name for d in docs):
+                raise ValueError(f"Missing or changed source in {index}: {original.name}")
+    verify_indexes(archive / "processed", clauses, obligations)
+    verify_bookmarks(supplement_dirs, clauses)
 
 
 def verify_bookmarks(directories, clauses):
@@ -237,6 +273,37 @@ def assessments(vehicle, profiles, obligations, claims):
     return rows
 
 
+def edition_requirements(rows, refresh):
+    """Project the existing assessment keys into each explicitly cited edition."""
+    bindings = {}
+    for entry in records(STANDARD / "bindings.csv"):
+        key = entry["reference"]
+        editions = entry["editions"].split()
+        if key in bindings or len(set(editions)) != len(editions) or any(
+            not re.fullmatch(r"[a-z0-9][a-z0-9.-]*/[a-z0-9][a-z0-9.-]*", e) for e in editions
+        ):
+            raise ValueError(f"Invalid edition binding for {key}")
+        bindings[key] = editions
+    unmatched = set(bindings) ^ {row["edition"] for row in rows}
+    if unmatched:
+        raise ValueError(f"Update bindings.csv for {sorted(unmatched)}")
+    fields = ["profile", "edition", "locator", "role", "obligation"]
+    groups = defaultdict(list)
+    for row in rows:
+        for edition in bindings[row["edition"]]:
+            path = STANDARD / edition / "requirements.csv"
+            groups[path].append({field: row[field] for field in fields})
+    obsolete = set(STANDARD.glob("*/*/requirements.csv")) - groups.keys()
+    if obsolete:
+        raise ValueError(f"Review obsolete edition files: {sorted(obsolete)}")
+    for path, group in groups.items():
+        if refresh:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            write(path, fields, (row.values() for row in group))
+        elif not path.exists() or list(records(path)) != group:
+            raise ValueError(f"Stale {path}. Regenerate with --write-editions.")
+
+
 def link_runs(out, rows, claims, history):
     fields = ["profile", "edition", "locator", "role", "obligation", "claim", "source",
               "mode", "fixture", "sha256", "result", "snapshot", "dependencies"]
@@ -306,6 +373,8 @@ def dashboard(out, rows, claims, history):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write-editions", action="store_true", help="refresh edition requirement tables")
+    parser.add_argument("--archive", type=Path, help="verify the project archive, including originals and indexes")
     parser.add_argument("--corpus", type=Path, help="verify against a standards-tools processed directory")
     parser.add_argument("--pdf-dir", action="append", type=Path, help="verify supplemental PDFs in these folders")
     parser.add_argument("--out", type=Path, default=ROOT / "out/conformance/matrix")
@@ -329,6 +398,10 @@ def main():
     vehicle = list(records(REPORT / "vehicle.csv"))
     rows = assessments(vehicle, profiles, obligations, claims)
     clauses = inventory()
+    if args.archive:
+        if args.corpus or args.pdf_dir:
+            parser.error("--archive replaces --corpus and --pdf-dir")
+        verify_archive(args.archive, clauses, obligations)
     if args.corpus:
         verify_indexes(args.corpus, clauses, obligations)
     if args.pdf_dir:
@@ -380,6 +453,7 @@ def main():
            for key, (page, digest) in clauses.items()))
     if issues:
         raise SystemExit("\n".join(sorted(issues)))
+    edition_requirements(rows, args.write_editions)
     print(f"{len(clauses)} indexed clauses in {len({key[0] for key in clauses})} documents, "
           f"{len(citations)} clauses with literal citations, {len(profiles)} profile rows, {len(obligations)} SOME/IP rows, {len(resolved)} evidence rows")
 

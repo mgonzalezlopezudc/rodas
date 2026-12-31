@@ -386,7 +386,7 @@ claimed for ISO 13400-2, 14229-1/-2/-3/-5 or 15765-2.
 ## Independent wire examples
 
 These optional generators do not depend on the RODAS codecs. Start
-in the RODAS root with the indexed ASN.1 files in `../inet-standards`.
+in the RODAS root with the indexed ASN.1 files in `../rodas-standards/source/etsi`.
 The generator adapts syntax for Pycrate and drops `WITH COMPONENT(S)`
 restrictions for these fixed examples. It cannot certify arbitrary inputs.
 The two families use separate compilations because CPM needs CDD V2.1.1
@@ -395,8 +395,8 @@ and the signal messages need CDD V2.4.1.
 ```bash
 python3 -m venv out/peers
 out/peers/bin/pip install pycrate==0.8.1 autosar-e2e==1.0.0 udsoncan==1.26.1 doipclient==1.3.0
-out/peers/bin/python examples/automotive/wire_vectors.py cpm ../inet-standards
-out/peers/bin/python examples/automotive/wire_vectors.py signals ../inet-standards
+out/peers/bin/python examples/automotive/wire_vectors.py cpm ../rodas-standards/source/etsi
+out/peers/bin/python examples/automotive/wire_vectors.py signals ../rodas-standards/source/etsi
 unshare -Urn sh -c 'ip link add vcan0 type vcan && ip link set vcan0 up && out/peers/bin/python examples/automotive/diagnostics/peers.py'
 ```
 
@@ -404,7 +404,7 @@ With the capture from phase 1, run the following to print the payload
 length, byte-for-byte re-encoding result and container IDs for each CPM.
 
 ```bash
-out/peers/bin/python examples/automotive/wire_vectors.py cpm ../inet-standards --capture out/cpm/roadside.pcap
+out/peers/bin/python examples/automotive/wire_vectors.py cpm ../rodas-standards/source/etsi --capture out/cpm/roadside.pcap
 ```
 
 The network namespace command needs Linux user and network namespaces, virtual CAN and

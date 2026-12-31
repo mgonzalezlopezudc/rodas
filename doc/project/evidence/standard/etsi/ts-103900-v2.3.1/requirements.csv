@@ -1,0 +1,4 @@
+profile,edition,locator,role,obligation
+CAM,ETSI TS 103 900 V2.3.1,6.1.4.2,vehicle,Sampling timestamp
+CAM,ETSI TS 103 900 V2.3.1,ASN.1 PDU,encoder,Independent complete UPER payload comparison
+CAM,ETSI TS 103 900 V2.3.1,ASN.1 PDU,decoder,Decode and re-encode an independent UPER input and reject a one-byte truncation

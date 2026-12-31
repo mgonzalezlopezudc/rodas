@@ -32,8 +32,17 @@ For other lookups, inspect `process-standards status --source "$source_file" --o
 
 Use `search` for a requirement ID or `define` for an ASN.1 symbol, always naming the document and index. Check amendment applicability and imported module versions separately. Verify tables, equations and exceptions against the original.
 
+For [repeated IEEE labels](../../../doc/project/evidence/standard/README.md#choose-between-repeated-ieee-labels), run `get` with the document ID and choose `--occurrence N` by source order. A `reviewed-heading` identifies the heading and any continuations. Check the passage in the PDF and retain its exact locator, especially when two headings share a page. Only canonical clause IDs can pass `check-clauses`.
+
+When a structural search misses a passage, use the page index under
+`processed/pages.sqlite`. For example, run
+`../standards-tools/bin/standards-pages "$archive" --search 27.3.11.7.3 --document ieee80211-2024`.
+This includes front matter and unresolved headings. Check the original page
+to distinguish a definition from a cross-reference. Run the same command
+with just the archive path to validate both the structural and page indexes.
+
 ## Connect the requirement to evidence
 
 Record the edition, clause or requirement ID, page, actor, trigger, obligation and permitted alternatives. Keep a scenario choice distinct from a required value. In a coverage audit use `simulation-conformance-review` to check which violations could still pass.
 
-For project documentation, follow the [FlexRay catalog](../../../doc/project/evidence/standard/flexrayprotocol/catalog.md) and [protocol checks](../../../doc/project/evidence/protocol/flexray/checks.md) from clause to stimulus, observation and failure condition. Consult [model scope](../../../doc/project/evidence/model/) when allowed. Keep classifications in the [claim register](../../../tests/quality/claims.csv) and follow the [review workflow](../../../tests/quality/README.md#review-a-change) for any test or claim edit.
+Use the [edition index](../../../doc/project/evidence/standard/index.md) to find source fingerprints and assessment rows. Follow the [FlexRay catalog](../../../doc/project/evidence/standard/flexray/protocol-3.0.1/catalog.md) and [protocol checks](../../../doc/project/evidence/protocol/flexray/checks.md) from clause to stimulus, observation and failure condition. Consult [model scope](../../../doc/project/evidence/model/) when allowed. Keep classifications in the [claim register](../../../tests/quality/claims.csv) and follow the [review workflow](../../../tests/quality/README.md#review-a-change) for any test or claim edit.

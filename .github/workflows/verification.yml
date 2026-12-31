@@ -20,6 +20,9 @@ env:
   EXTENDED: ${{ github.event_name == 'schedule' || inputs.extended || false }}
 
 jobs:
+  standards:
+    uses: mgonzalezlopezudc/standards-tools/.github/workflows/validate-project.yml@bc7df386279140d975f961ad8df1c8a27d6c7645
+
   changes:
     if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-26.04

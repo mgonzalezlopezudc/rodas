@@ -20,14 +20,16 @@ Read the scope of each verdict, then match it to a dated execution in
 `review procedure <https://github.com/mgonzalezlopezudc/rodas/blob/main/tests/quality/README.md>`_ explains how a
 reviewer records a changed test or claim.
 
+Find the source edition and its assessed behaviors in the
+`standards inventory <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/standard/index.md>`_.
 Use the `CAN map <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/model/can/conformance.md>`_
 for clause-level evidence. For FlexRay, follow the
 `feature list <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/protocol/flexray/features.md>`_,
 `standards profile <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/protocol/flexray/standards.md>`_,
 `checks <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/protocol/flexray/checks.md>`_ and
 `verification record <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/protocol/flexray/verification.md>`_
-in order. The `protocol catalog <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/standard/flexrayprotocol/catalog.md>`_
-and `electrical layer catalog <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/standard/flexrayepl/catalog.md>`_
+in order. The `protocol catalog <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/standard/flexray/protocol-3.0.1/catalog.md>`_
+and `electrical layer catalog <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/standard/flexray/epl-3.0.1/catalog.md>`_
 identify the reference material. The
 `model notes <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/model/flexray/notes.md>`_ and
 `measured results <https://github.com/mgonzalezlopezudc/rodas/blob/main/doc/project/evidence/model/flexray/results.md>`_

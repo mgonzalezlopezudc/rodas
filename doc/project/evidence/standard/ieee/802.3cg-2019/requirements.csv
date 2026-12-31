@@ -1,0 +1,4 @@
+profile,edition,locator,role,obligation
+Automotive Ethernet,IEEE 802.3cg-2019,148.4.4.6 and 148.4.5.7,PLCA coordinator and indexed participants,Emit the beacon and apply the control and data state machines for each configured transmit opportunity
+Automotive Ethernet,IEEE 802.3cg-2019,148.4.6,PLCA PHY management,Report PLCA status for the applicable enabled and disabled states
+Automotive Ethernet,IEEE 802.3cg-2019,147 and 148,10BASE-T1S PHY,"Qualify PCS/PMA waveform, mixing-segment electrical operation and PLCA interaction"

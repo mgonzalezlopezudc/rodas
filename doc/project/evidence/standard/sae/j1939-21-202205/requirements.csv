@@ -1,0 +1,5 @@
+profile,edition,locator,role,obligation
+J1939 Classical,SAE J1939/21_202205,Public scope; TP provisions unavailable,Classical endpoint,"Encode and recognize Classical 29-bit priority, PGN, source and destination fields"
+J1939 Classical,SAE J1939/21_202205,Transport clauses unavailable,BAM sender and listener,"Announce length and packet count, sequence TP.DT and reassemble the payload"
+J1939 Classical,SAE J1939/21_202205,Transport clauses unavailable,directed sender and receiver,"Exchange RTS, CTS, TP.DT and EOM with grants, sequence and flow control"
+J1939 Classical,SAE J1939/21_202205,Transport clauses unavailable,directed sender and receiver,Transmit and handle connection abort where the adopted edition requires it

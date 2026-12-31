@@ -1,0 +1,43 @@
+profile,edition,locator,role,obligation
+ISO-TP,ISO 15765-2:2024,9.6.2.2 Table 13,Classical sender,Encode the compact Single Frame within the configured link length
+ISO-TP,ISO 15765-2:2024,9.6.2.2 Table 13,Classical receiver,Accept valid compact Single Frame lengths for the selected short-frame profile and discard invalid lengths
+ISO-TP,ISO 15765-2:2024,9.6.2.2 Table 14,FD sender,Use escape PCI for an SF carried in more than eight CAN data bytes
+ISO-TP,ISO 15765-2:2024,9.6.2.2 Table 14,FD receiver,Check the escaped SF declaration against the legal length interval of the received CAN data field
+ISO-TP,ISO 15765-2:2024,9.6.3 Table 16,segmented sender,Choose the 12-bit or escaped 32-bit First Frame length and include the first payload slice
+ISO-TP,ISO 15765-2:2024,9.6.3.2 and Table 19,segmented receiver,Respond to First Frame overflow and terminate the rejected transfer
+ISO-TP,ISO 15765-2:2024,9.6.4.1 and 9.6.4.2,segmented sender,Use ordered payload slices and a shorter possible terminal Consecutive Frame
+ISO-TP,ISO 15765-2:2024,9.6.4.3 Tables 17 and 18,segmented endpoints,Start the Consecutive Frame counter at one and wrap 15 to zero
+ISO-TP,ISO 15765-2:2024,9.6.4.4,segmented receiver,Terminate reassembly when the next Consecutive Frame has a wrong sequence number
+ISO-TP,ISO 15765-2:2024,9.5.2 to 9.5.3 and 9.6.4.1 to 9.6.4.2,segmented receiver,Check Consecutive Frame link lengths and remaining data against the ongoing transfer
+ISO-TP,ISO 15765-2:2024,9.6.5.1 and Figure 11,flow-control sender,Issue a grant in response to an eligible First Frame and renew it at the indicated block boundary
+ISO-TP,ISO 15765-2:2024,9.6.5.2 and Table 19,segmented sender,Respect WAIT and CTS and stop transmission on overflow or invalid flow status
+ISO-TP,ISO 15765-2:2024,9.6.5.3 Table 20,segmented sender,Honor block size zero and pause after a nonzero block until the next grant
+ISO-TP,ISO 15765-2:2024,9.6.5.4,segmented sender,Honor STmin between prior CF completion and next CF request
+ISO-TP,ISO 15765-2:2024,9.8 and Figure 11,segmented receiver,Deliver the completed SDU once after receiving the last CF
+ISO-TP,ISO 15765-2:2024,9.8.1 Table 22,segmented sender,Apply N_As and start N_Bs on local confirmation of the FF or block-ending CF
+ISO-TP,ISO 15765-2:2024,9.8.1 Table 22,segmented receiver,Apply N_Ar and N_Cr to Flow Control confirmation and Consecutive Frame reception
+ISO-TP,ISO 15765-2:2024,10.3.2 to 10.3.5,endpoints,Select and validate the on-wire addressing format and peer route
+ISO-TP,ISO 15765-2:2024,10.3.4,flow-control sender,Use the peer target in the return direction of extended addressing
+ISO-TP,ISO 15765-2:2024,11.3.2,endpoints,Use the selected short-frame policy and the permitted padding for legal CAN data lengths
+ISO-TP,ISO 15765-2:2024,8.3.2 and 10.2 to 10.3,functional addressing endpoint,Apply the applicable service and addressing restrictions for functional versus physical routes
+ISO-TP,ISO 15765-2:2024,Scope,CAN XL extension,Keep the experimental XL transport outside the Classical and FD declaration
+ISO-TP,ISO 15765-2:2024,7.2 and 8.2 to 8.4,service user and provider,"Expose the relevant abstract send, receive and result primitives"
+ISO-TP,ISO 15765-2:2024,9.5.2 and 9.6.3.2,segmented receiver,Qualify First Frame lengths and escape fields before changing an active receive context
+ISO-TP,ISO 15765-2:2024,9.7 and 9.8.4,flow-control sender and receiver,Apply the relevant WAIT-frame limit and outcome for each role
+ISO-TP,ISO 15765-2:2024,9.8.3 and 9.9,concurrent endpoints,Handle unexpected frames and interleaving independently of unrelated transfers
+ISO-TP,ISO 15765-2:2024,11.3.3,data-link receiver,Apply the required DLC error reaction for each transport PDU type
+ISO-TP,ISO 15765-2:2024,9.6.2,sender,FD Single Frame length escape
+ISO-TP,ISO 15765-2:2024,9.6.2.2,receiver,Reject an SF declaring more bytes than available
+ISO-TP,ISO 15765-2:2024,9.6.4.3,receiver,Sequence progression and wrap
+ISO-TP,ISO 15765-2:2024,10.3.4,endpoint,Extended address position
+ISO-TP,ISO 15765-2:2024,11.3.2,sender,Permitted filler values
+ISO-TP,ISO 15765-2:2024,9.6.2,sender,Classical Single Frame
+ISO-TP,ISO 15765-2:2024,9.6.3,sender,Short and escaped First Frame lengths
+ISO-TP,ISO 15765-2:2024,9.6.3.2,receiver,Buffer overflow
+ISO-TP,ISO 15765-2:2024,9.6.4.1 and 9.6.4.2,sender,Consecutive Frame slices
+ISO-TP,ISO 15765-2:2024,9.6.5.1,receiver,First Frame triggers grant
+ISO-TP,ISO 15765-2:2024,Table 19,sender,Flow Control wait
+ISO-TP,ISO 15765-2:2024,9.6.5.3,sender,Block size and renewed grant
+ISO-TP,ISO 15765-2:2024,9.6.5.4,sender,Minimum separation
+ISO-TP,ISO 15765-2:2024,9.8,receiver,Segmented delivery
+ISO-TP,ISO 15765-2:2024,9.8.1,endpoint,Confirmation and transfer timers

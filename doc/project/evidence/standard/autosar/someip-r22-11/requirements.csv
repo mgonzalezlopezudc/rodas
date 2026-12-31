@@ -1,0 +1,39 @@
+profile,edition,locator,role,obligation
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00055,codec,Plain or TP frame · Use assigned Table 4.4 octet
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00367,sender,Segmentation · Set bit 5 without changing other type bits
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00720,originator,TP enabled · Assign distinct session to original message
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00721,sender,Multiple segments · Keep original session
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00722,sender,Every segment · Set TP flag
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00723,sender,Segment header · Place four-byte TP header immediately after base header
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00931,codec,TP header · Use network byte order
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00724,sender,Offset field · Encode upper 28 bits of byte position
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00725,sender,Payload position · Use offset from original payload start
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00726,sender,Reserved flags · Write zero
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00726,receiver,Reserved flags nonzero · Ignore them
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00727,sender,Finality · Set more flag except on final piece
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00728,sender,Length field · Include TP header in segment length
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00729,sender,Nonfinal piece · Align payload to 16 bytes
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00730,sender,Maximum aligned UDP piece · Bound data to 1392 bytes
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00731,sender,Header identity · Retain original IDs versions and code
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00732,originator,Segmentation enabled · Only segment configured messages
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00733,sender,Multiple pieces · Send in ascending order
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00734,sender,More flag set · Keep nonfinal sizes equal
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00735,sender,Within allowed limits · Attempt maximum size
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00736,sender,Transmit sequence · Avoid overlap and duplication
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00738,receiver,Incoming piece · Match configured message ID versions and base type
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00740,receiver,Concurrent clients · Keep separate reassembly contexts
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00741,receiver,Subsequent original · Distinguish by session
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00742,receiver,Session differs · Start new assembly with optional discard of old
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00743,receiver,Buffer limit · Respect configured capacity
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00744,receiver,Delivery · Require complete data within size limit
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00745,receiver,Completion · Take code from last piece used
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00746,receiver,Completed message · Remove TP flag
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00747,receiver,Ordered arrivals · Accept ascending and descending
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00749,receiver,Gap detected · Cancel affected assembly
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00750,receiver,Same buffer · Interleaving different originals unsupported
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00751,receiver,Different message IDs · Use separate buffers
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00752,receiver,Overlap or repeat · Last write wins
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00753,receiver,Conflicting duplicate · Optional configurable cancellation
+SOME/IP-TP,AUTOSAR FO R22-11,PRS_SOMEIP_00754,receiver,Malformed segment · Handle obvious errors safely
+SOME/IP,autosar-someip-r22-11,4.2.1.4,TP endpoint,Message type flag and reassembly
+SOME/IP,autosar-someip-r22-11,4.1.2,provider,Response preserves request ID PRS_SOMEIP_00704

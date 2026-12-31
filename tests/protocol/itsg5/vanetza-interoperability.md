@@ -57,7 +57,7 @@ for a release build. Set `peer`, `build`, and
 ```sh
 python3 tests/protocol/itsg5/vanetza/run_interop.py \
   --peer "$peer" --build "$build" --exchange "$exchange" \
-  --standards ../inet-standards --jobs 4
+  --standards ../rodas-standards/source/etsi --jobs 4
 ```
 
 Pass `--boost-include` when Boost headers are installed outside the

@@ -22,11 +22,11 @@ macrotick. One 5 ms cycle has four parts.
 Both action points, where a scheduled transmission can start, have offsets
 of four macroticks. In odd cycles the offset correction starts at macrotick
 4990. Cycle 0 follows cycle 63. See the [standards profile](../../protocol/flexray/standards.md)
-and [PCTS10 chapter 3, pp. 798–800](../../../../../../inet-standards/flexray-protocol-conformance-3.0.1.pdf#page=798).
+and [PCTS10 chapter 3, pp. 798–800](../../../../../../rodas-standards/source/flexray/flexray-protocol-conformance-3.0.1.pdf#page=798).
 
 ## How far apart can the clocks be?
 
-The three electronic control units (ECUs) use frequency offsets of −100, +100 and 0 ppm. Adjacent passive taps are 125 ns apart on A and 250 ns apart on B. The active star adds 100 ns forwarding to two 75 ns branch paths. The greatest path difference is 375 ns. With 2 microticks of damping and maximum clock deviation 0.0003, the Appendix B estimate is approximately 2.73 µs. The target is a 3 µs maximum phase spread over 16 consecutive cycle starts beginning 16 cycles after active operation or the fixture epoch. [PS10 §§B.4.2.3, B.4.26–B.4.28](../../../../../../inet-standards/flexray-protocol-3.0.1.pdf#page=289)
+The three electronic control units (ECUs) use frequency offsets of −100, +100 and 0 ppm. Adjacent passive taps are 125 ns apart on A and 250 ns apart on B. The active star adds 100 ns forwarding to two 75 ns branch paths. The greatest path difference is 375 ns. With 2 microticks of damping and maximum clock deviation 0.0003, the Appendix B estimate is approximately 2.73 µs. The target is a 3 µs maximum phase spread over 16 consecutive cycle starts beginning 16 cycles after active operation or the fixture epoch. [PS10 §§B.4.2.3, B.4.26–B.4.28](../../../../../../rodas-standards/source/flexray/flexray-protocol-3.0.1.pdf#page=289)
 
 End-of-slot validation accepts a frame whose decoding completes exactly at the boundary. Idle or frame observations at that timestamp run before the MAC boundary. A dynamic trailing sequence (DTS) milestone at the cutoff meets the deadline. A start at the last instant of the star setup window is admitted. A finite transmission ending at the beginning of another contributes no overlap. These model conventions require explicit equality tests because event insertion order can differ between topologies.
 

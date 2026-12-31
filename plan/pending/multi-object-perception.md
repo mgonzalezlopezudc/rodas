@@ -73,11 +73,11 @@ repository root, with the environment loaded and both modes built, run
 
 ```bash
 manifest="$PWD/_scripts/extension-asn.sha256"
-(cd ../inet-standards && sha256sum -c "$manifest")
+(cd ../rodas-standards/source/etsi && sha256sum -c "$manifest")
 python3 examples/automotive/perception/check.py
 for mode in release debug; do
     MODE="$mode" tests/run-test tests/unit/CpmCodec_1.test
-    python3 examples/automotive/perception/check_cpm.py ../inet-standards --mode "$mode"
+    python3 examples/automotive/perception/check_cpm.py ../rodas-standards/source/etsi --mode "$mode"
 done
 ```
 

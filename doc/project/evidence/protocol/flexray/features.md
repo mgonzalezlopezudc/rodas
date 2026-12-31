@@ -3,8 +3,8 @@
 Start with the behavior in the middle column. For example, to find what
 happens when a value changes while its frame is being assembled, follow
 `FLEXRAY-F-STATIC` to `PS10-BUFFER`. The identifiers in the last column
-refer to the [protocol](../../standard/flexrayprotocol/catalog.md) and
-[electrical layer](../../standard/flexrayepl/catalog.md) catalogs. Use
+refer to the [protocol](../../standard/flexray/protocol-3.0.1/catalog.md) and
+[electrical layer](../../standard/flexray/epl-3.0.1/catalog.md) catalogs. Use
 the feature identifier to find the corresponding [observation](checks.md).
 
 | Feature | Behavior | Statements |

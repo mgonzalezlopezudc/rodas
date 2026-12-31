@@ -66,7 +66,7 @@ keeps the build environment and error handling local to this run.
     do
         python3 "examples/automotive/$experiment/check.py"
     done
-    python3 examples/automotive/perception/check_cpm.py ../inet-standards
+    python3 examples/automotive/perception/check_cpm.py ../rodas-standards/source/etsi
     python3 tests/quality/report.py
     make check MODE=release
 )

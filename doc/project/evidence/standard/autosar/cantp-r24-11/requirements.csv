@@ -1,0 +1,8 @@
+profile,edition,locator,role,obligation
+AUTOSAR CanTp subset,AUTOSAR CP R24-11,7.3.6 SWS_CanTp_00283,flow-control sender,Place the outgoing extended Flow Control target address in the first CAN data byte
+AUTOSAR CanTp subset,AUTOSAR CP R24-11,7.3.8 SWS_CanTp_00059 and SWS_CanTp_00351,transmitter,Use the configured filler where padding applies and round longer FD data to a legal length
+AUTOSAR CanTp subset,AUTOSAR CP R24-11,SWS_CanTp_00075 SWS_CanTp_00090 SWS_CanTp_00310,diagnostic transport sender,Serialize data submissions through lower confirmations and report one terminal outcome
+AUTOSAR CanTp subset,AUTOSAR CP R24-11,SWS_CanTp_00095 and 00283,mixed receiver,Filter by N_AE and include the same address extension in the return grant
+AUTOSAR CanTp subset,AUTOSAR CP R24-11,SWS_CanTp_00345 and 00346,padded receiver,Reject short Single Frames and abort reception for a short last Consecutive Frame
+AUTOSAR CanTp subset,AUTOSAR CP R24-11,SWS_CanTp_00350,segmented receiver,Derive RX_DL from the first accepted frame
+CanTp,autosar-cantp-r24-11,7.3.6,FC sender,Target in return direction SWS_CanTp_00283

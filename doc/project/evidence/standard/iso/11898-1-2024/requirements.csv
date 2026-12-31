@@ -1,0 +1,32 @@
+profile,edition,locator,role,obligation
+Classical CAN,ISO 11898-1:2024,6.6.4.4 and 6.6.10 and 6.6.13.2,frame encoder and validator,Encode and validate the selected CBFF data and CEFF remote vectors through CRC-15
+Classical CAN,ISO 11898-1:2024,Table 5 and 6.6.10.3,MAC data transmitter,Preserve Classical data DLC 8–15 with eight bytes in CBFF and CEFF through the selected MAC paths
+Classical CAN,ISO 11898-1:2024,6.6.10.2 to 6.6.10.3,remote frame requester and responder,Match the Classical remote request and reply identifier and DLC
+Classical CAN,ISO 11898-1:2024,6.6.10.6 and 6.6.14 to 6.6.15.2,transmitter and receiver,Sample ACK and distinguish receiver and transmitter frame-validity boundaries
+Classical CAN,ISO 11898-1:2024,6.6.13.2 and 6.6.21.2,receiver,Detect dynamic stuffing and CRC errors in the encoded frame
+CAN FD,ISO 11898-1:2024,6.6.11 and 6.6.13.3.1,frame encoder and validator,"Apply the appropriate CRC, stuff-bit count and fixed stuffing for the tested FD fields"
+CAN FD,ISO 11898-1:2024,6.6.11.3 and Tables 4 and 5,MAC transmitter and receiver,Map legal FD DLCs to actual data size and signal modeled passive state through ESI
+CAN FD,ISO 11898-1:2024,6.6.11.3 and 7.3.2,sampled receiver,Switch FD bit-rate phase at BRS and return at the CRC delimiter sample point
+CAN FD,ISO 11898-1:2024,6.6.11.5 to 6.6.11.6,transmitter,Apply the extended CRC delimiter and ACK window rules
+CAN FD,ISO 11898-1:2024,6.6.13.3.1 and 6.6.21.2,receiver,Classify corrupted fixed stuff and CRC bits
+CAN FD,ISO 11898-1:2024,7.3.4,transmitter,Use a secondary sample point when applicable and report the sampled discrepancy on the correct boundary
+CAN FD,ISO 11898-1:2024,Annex A,FD Light responder,Offer the distinct responder behavior if the FD Light profile is selected
+CAN XL,ISO 11898-1:2024,6.6.12.2 to 6.6.12.5 and 6.6.13.3.2,frame encoder and validator,"Encode and validate XL control fields, PCRC, FCRC and FCP at the tested limits"
+CAN XL,ISO 11898-1:2024,6.6.12.3 to 6.6.12.4,MAC transmitter and receiver,"Carry the SDT, VCID, AF and selected XL payload lengths across the normal interface"
+CAN XL,ISO 11898-1:2024,6.6.12.3 and 6.6.17.2,receiver,Apply the configured protocol exception to a recessive resXL and integrate again after idle
+CAN XL,ISO 11898-1:2024,6.6.12.6 and 6.6.15.3,transmitter and receiver,Acknowledge after DAS and distinguish local validation from transmitter monitoring
+CAN XL,ISO 11898-1:2024,6.6.21.2 and 6.6.21.4,receiver,Distinguish preface and frame CRC faults and withhold ACK as required
+CAN XL,ISO 11898-1:2024,5.16 and 7.4 to 7.5,PCS and attachment interface,Apply selected physical media operating modes and optional PWM coding at the attachment interface
+Shared CAN MAC/PCS,ISO 11898-1:2024,6.5.4 and 6.6.14,receiver,Keep acknowledgment independent of the application acceptance filter
+Shared CAN MAC/PCS,ISO 11898-1:2024,6.6.17.4 to 6.6.17.5,contending transmitter,Withdraw on loss of bitwise arbitration and honor priority across formats
+Shared CAN MAC/PCS,ISO 11898-1:2024,6.6.7.2 to 6.6.7.5,previous transmitter and integrating node,"Honor intermission, passive suspend and applicable integration sequences"
+Shared CAN MAC/PCS,ISO 11898-1:2024,6.6.19 and 6.6.20,restricted or monitoring receiver,Honor configured restricted operation or bus monitoring behavior
+Shared CAN MAC/PCS,ISO 11898-1:2024,7.3 and 7.4,PCS sampler,Maintain local nominal and data-phase timing under synchronization and monitoring rules
+Shared CAN MAC/PCS,ISO 11898-1:2024,8.1.4.2 to 8.1.4.4,error confinement and recovery,"Track TEC/REC, enforce error-passive and bus-off states and qualify restart"
+Shared CAN MAC/PCS,ISO 11898-1:2024,6.4.5.5 and 6.5.7,LLC and time provider,Exercise the selected service primitives and any configured precision timestamp or time-provider mode
+CAN XL,ISO 11898-1:2024,"6.6.12.3, 6.6.12.5, 6.6.12.6 and 6.6.13.3.2",receiver,Sample the XL bit stream through both rate transitions
+CAN XL,ISO 11898-1:2024,6.6.12.3 and 6.6.21.2 d),receiver,Report a form error when both ADS high bits are dominant
+CAN,iso-11898-1-2024,6.6.14,receiver,Acceptance filtering and ACK
+CAN,iso-11898-1-2024,6.6.17.4,contender,Withdraw at the contested recessive bit
+CAN,iso-11898-1-2024,6.6.10.6,transmitter,Identical co-winners and missing ACK
+CAN,iso-11898-1-2024,Tables 4-5,codec,DLC mapping

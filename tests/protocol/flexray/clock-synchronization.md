@@ -1,6 +1,6 @@
 # FlexRay running clock synchronization
 
-C4 gives epoch-aligned controllers a running TT-D clock correction. On the parent, the configured oscillators separate by approximately 1 µs per 5 ms cycle at a relative frequency difference of 200 ppm. The receiver now timestamps the second bit of the first BSS, removes the decoding and modeled path delays, and compares the resulting reference with its local action point. [PS10 §§3.2.6 and 8.5–8.7](../../../../inet-standards/flexray-protocol-3.0.1.pdf#page=209)
+C4 gives epoch-aligned controllers a running TT-D clock correction. On the parent, the configured oscillators separate by approximately 1 µs per 5 ms cycle at a relative frequency difference of 200 ppm. The receiver now timestamps the second bit of the first BSS, removes the decoding and modeled path delays, and compares the resulting reference with its local action point. [PS10 §§3.2.6 and 8.5–8.7](../../../../rodas-standards/source/flexray/flexray-protocol-3.0.1.pdf#page=209)
 
 ```mermaid
 sequenceDiagram

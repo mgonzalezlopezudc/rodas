@@ -1,0 +1,14 @@
+profile,edition,locator,role,obligation
+Automotive TSN,IEEE 802.1DG-2025,5.2 and Annex A,supplier and integrator,Identify supplied bridge or end-station profile and complete the protocol conformance statement
+Automotive TSN,IEEE 802.1DG-2025,5.3,bridge and end-station Ethernet port,Support a point-to-point full-duplex IEEE 802.3 link segment
+Automotive TSN,IEEE 802.1DG-2025,5.4.1 and 5.6,bridge,"Implement C-VLAN handling, learning/filtering, topology enforcement, priority regeneration and resource minima"
+Automotive TSN,IEEE 802.1DG-2025,5.4.1 and 5.7,bridge ingress,"Implement stream gating, maximum SDU filtering and metering along with the applicable frame admission rules"
+Automotive TSN,IEEE 802.1DG-2025,5.5.1 and 5.7,end-station ingress,"Support frame acceptance, out-facing stream identification, at least 64 stream functions, SDU filtering and flow metering"
+Automotive TSN,IEEE 802.1DG-2025,5.4.1 and 5.6 and 5.8,bridge egress,"Support eight classes, strict priority, CBS and ATS with the required selection and queue behavior"
+Automotive TSN,IEEE 802.1DG-2025,5.5.2,end-station egress,"Support eight classes, ATS talker on one class and CBS on the two highest classes"
+Automotive TSN,IEEE 802.1DG-2025,5.4.2 and 5.5.3 and 5.9,bridge and end-station clock,Provide the applicable synchronization mechanism if selected
+Automotive TSN,IEEE 802.1DG-2025,5.9 and 802.1Q-2022 8.6.8.4,scheduled bridge egress,Apply scheduled transmission gates under the SR-D option
+Automotive TSN,IEEE 802.1DG-2025,5.9 and 802.1DC-2024 7.2.4,scheduled end-station egress,Apply end-station scheduling under the SR-D option
+Automotive TSN,IEEE 802.1DG-2025,5.9 and 802.1Q-2022 8.6.5.4,ingress stream gate,Qualify the selected optional scheduled stream gate and gate control list capability
+Automotive TSN,IEEE 802.1DG-2025,5.10,express and preemptable MAC roles,Qualify the selected optional express and preemptable MAC capabilities
+TSN,ieee8021dg-2025,profile,bridge,Ingress policing
