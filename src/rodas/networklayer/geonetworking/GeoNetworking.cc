@@ -398,19 +398,32 @@ bool GeoNetworking::updateNeighbor(const GeoNetworkingLongPositionVector& source
     entry.neighborExpiry = simTime() + neighborLifetime;
     if (entry.position.address.isUnspecified() || isNewerTimestamp(source.timestamp, entry.position.timestamp)) {
         entry.position = source;
-        entry.locationExpiry = simTime() + locationLifetime;
+        refreshLocationExpiry(entry);
         return true;
     }
     return false;
 }
 
+void GeoNetworking::refreshLocationExpiry(LocationEntry& entry)
+{
+    entry.locationExpiry = simTime() + locationLifetime;
+    // Renewing the earliest entry can leave an early bound. The next scan corrects it.
+    nextLocationExpiry = std::min(nextLocationExpiry, entry.locationExpiry);
+}
+
 void GeoNetworking::removeExpiredLocations()
 {
+    const auto now = simTime();
+    if (now < nextLocationExpiry)
+        return;
+    nextLocationExpiry = SimTime::getMaxTime();
     for (auto it = locationEntries.begin(); it != locationEntries.end();) {
-        if (it->second.locationExpiry <= simTime())
+        if (it->second.locationExpiry <= now)
             it = locationEntries.erase(it);
-        else
+        else {
+            nextLocationExpiry = std::min(nextLocationExpiry, it->second.locationExpiry);
             ++it;
+        }
     }
 }
 

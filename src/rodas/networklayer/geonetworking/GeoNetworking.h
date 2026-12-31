@@ -142,6 +142,7 @@ class INET_API GeoNetworking : public SimpleModule, public cListener
     simtime_t beaconJitter; ///< Maximum random jitter added to beacon scheduling.
     simtime_t neighborLifetime; ///< Direct one-hop neighbor validity duration after a beacon or SHB.
     simtime_t locationLifetime; ///< Location-table entry validity duration.
+    simtime_t nextLocationExpiry = SimTime::getMaxTime(); ///< Lower bound on the earliest location expiry.
     std::map<MacAddress, LocationEntry> locationEntries; ///< Location table keyed by peer MAC address.
     std::deque<BufferedBroadcast> forwardingBuffer; ///< FIFO buffer of GeoBroadcast packets held for forwarding or expiry.
     B bufferedLength = B(0); ///< Total bytes currently stored in @c forwardingBuffer.
@@ -257,9 +258,10 @@ class INET_API GeoNetworking : public SimpleModule, public cListener
      */
     void storeCongestionReport(const Packet& packet, const GeoNetworkingLongPositionVector& source, uint32_t data);
 
-    /**
-     * Removes expired entries from the location table.
-     */
+    /// Renew the location lifetime and track when the table may need pruning.
+    void refreshLocationExpiry(LocationEntry& entry);
+
+    /// Remove entries whose location lifetime has elapsed.
     void removeExpiredLocations();
 
     /**

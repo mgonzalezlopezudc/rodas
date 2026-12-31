@@ -7,6 +7,7 @@
 
 #include <map>
 #include <memory>
+#include <vector>
 
 #include "inet/common/ModuleRefByPar.h"
 #include "inet/common/geometry/shape/Cuboid.h"
@@ -40,8 +41,14 @@ class INET_API SumoPhysicalEnvironment : public PhysicalEnvironment
             body(bodySize), cabin(cabinSize), bodyOffset(bodyOffset), cabinOffset(cabinOffset) {}
     };
     std::map<std::string, std::unique_ptr<VehicleGeometry>> geometries; ///< Optional shapes by SUMO type ID.
+    struct VehiclePart
+    {
+        Coord center;
+        double radiusSquared;
+        std::unique_ptr<PhysicalObject> object;
+    };
     mutable simtime_t vehicleTime = -1; ///< Snapshot timestamp for which `vehicleObjects` was last rebuilt.
-    mutable std::vector<std::unique_ptr<PhysicalObject>> vehicleObjects; ///< Cached dynamic obstacle objects for active vehicles.
+    mutable std::vector<VehiclePart> vehicleObjects; ///< Obstacle objects and bounding spheres for active vehicles.
 
     /**
      * Initializes the base physical environment and binds to SumoScenarioManager without a static object cache.

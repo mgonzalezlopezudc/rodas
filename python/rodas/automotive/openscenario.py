@@ -175,9 +175,13 @@ def event_action(node, actor):
 
 def lane_at(net, edge_id, position, front_offset):
     """Project a world position to a lane centerline on the bound first edge."""
-    edge = next((item for item in net.findall("edge") if item.get("id") == edge_id), None)
+    edge = next((item for item in net.iterfind('edge') if item.get('id') == edge_id), None)
     if edge is None:
         position.fail(f'unknown SUMO edge {edge_id}')
+    return _project_to_lane(edge, position, front_offset)
+
+
+def _project_to_lane(edge, position, front_offset):
     x, y = number(position, 'x') + front_offset, number(position, 'y')
     h = number(position, 'h')
     if abs(h) > 1e-9:
@@ -250,7 +254,10 @@ def load(pathname, network, routes):
     if not actors or set(routes) != set(actors) or any(not route for route in routes.values()):
         entities.fail('provide one nonempty SUMO route per actor')
     net = ET.parse(network).getroot()
-    edges = {edge.get('id') for edge in net.findall('edge')}
+    edges = {}
+    for edge in net.iterfind('edge'):
+        # Lane projection uses the first matching edge in document order.
+        edges.setdefault(edge.get('id'), edge)
     connections = {(item.get('from'), item.get('to')) for item in net.findall('connection')}
     for actor, route in routes.items():
         if any(edge not in edges for edge in route) or any(pair not in connections for pair in zip(route, route[1:])):
@@ -274,8 +281,9 @@ def load(pathname, network, routes):
                 world = require(pos.one('WorldPosition'), attrs=['x', 'y', 'h'])
                 if position is not None:
                     action.fail('duplicate position')
-                position = lane_at(net, routes[actor][0], world,
-                                   actors[actor]['centerX'] + actors[actor]['length'] / 2)
+                edge = edges[routes[actor][0]]
+                front_offset = actors[actor]['centerX'] + actors[actor]['length'] / 2
+                position = _project_to_lane(edge, world, front_offset)
             else:
                 if speed is not None:
                     action.fail('duplicate initial speed')

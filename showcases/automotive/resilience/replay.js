@@ -134,27 +134,31 @@ async function initialize() {
     c.clearRect(0, 0, w, h);
     return c;
   }
+  // Rows are in time order. Include all events tied at the requested time.
+  function lastAtOrBefore(rows, t) {
+    let lo = 0,
+      hi = rows.length;
+    while (lo < hi) {
+      const mid = lo + Math.floor((hi - lo) / 2);
+      if (rows[mid][0] <= t) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo - 1;
+  }
   function at(samples, t) {
-    let i = Math.max(
-      0,
-      samples.findLastIndex((s) => s[0] <= t),
-    );
-    return samples[i][0] <= t ? samples[i] : null;
+    return samples[lastAtOrBefore(samples, t)] ?? null;
   }
   // Each timestamp can contain several retained tracks. Hold the complete
   // most recent frame, rather than only its final row.
   function estimatesAt(samples, t) {
-    const last = samples.findLastIndex((e) => e[0] <= t);
+    const last = lastAtOrBefore(samples, t);
     if (last < 0) return [];
     let first = last;
     while (first > 0 && samples[first - 1][0] === samples[last][0]) first--;
     return samples.slice(first, last + 1);
   }
   function actorsAt(samples, t) {
-    let i = Math.max(
-      0,
-      samples.findLastIndex((s) => s[0] <= t),
-    );
+    const i = Math.max(0, lastAtOrBefore(samples, t));
     const [now, actors, lights] = samples[i],
       [next, following] = samples[i + 1] || [now + 1, {}],
       result = {};
@@ -171,16 +175,27 @@ async function initialize() {
     }
     return { actors: result, lights };
   }
-  function state(c, t) {
+  // Keep the original event order, including simultaneous transitions.
+  const eventIndexes = cases.map((run) => {
+    const states = [],
+      packets = [];
     let braking = false,
       risk = false;
-    for (const e of c.events) {
-      if (e[0] > t) break;
+    for (const e of run.events) {
+      if (e[1] === "itsg5" || e[1] === "nrv2x") packets.push(e);
       if (e[1] === "brake") braking = true;
-      if (e[1] === "release") braking = false;
-      if (e[1] === "risk") risk = e[2] !== 0;
+      else if (e[1] === "release") braking = false;
+      else if (e[1] === "risk") risk = e[2] !== 0;
+      else continue;
+      states.push([
+        e[0],
+        braking ? "Braking" : risk ? "Risk detected" : "Monitoring",
+      ]);
     }
-    return braking ? "Braking" : risk ? "Risk detected" : "Monitoring";
+    return { states, packets };
+  });
+  function state(index, t) {
+    return at(index.states, t)?.[1] ?? "Monitoring";
   }
   function draw() {
     $("time").value = time;
@@ -189,7 +204,7 @@ async function initialize() {
       const run = cases[n],
         { actors, lights } = actorsAt(run.samples, time),
         estimates = estimatesAt(run.estimates, time),
-        status = state(run, time);
+        status = state(eventIndexes[n], time);
       drawJunction(
         context($("scene" + i)),
         actors,
@@ -230,9 +245,7 @@ async function initialize() {
           ? "Visible"
           : "Not visible"
         : "Not recorded";
-      const packet = run.events.findLast(
-        (e) => e[0] <= time && ["itsg5", "nrv2x"].includes(e[1]),
-      );
+      const packet = at(eventIndexes[n].packets, time);
       const packetLabel = $("packet" + i);
       packetLabel.hidden = !packet || time - packet[0] > 0.35;
       if (!packetLabel.hidden)
@@ -241,7 +254,7 @@ async function initialize() {
       $("tag" + i).textContent =
         run.name + (run.seed != null ? " · seed " + run.seed : "");
     });
-    const index = visibleEvents.findLastIndex((e) => e[0] <= time);
+    const index = lastAtOrBefore(visibleEvents, time);
     if (index !== currentEventIndex) {
       $("events").children[currentEventIndex]?.classList.remove("current");
       currentEventIndex = index;

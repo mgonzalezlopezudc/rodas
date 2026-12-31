@@ -7,7 +7,9 @@
 #ifndef __INET_CANPHY_H
 #define __INET_CANPHY_H
 
+#include <optional>
 #include <set>
+#include <tuple>
 
 #include "inet/common/SimpleModule.h"
 #include "rodas/linklayer/can/common/CanFrameBitstream.h"
@@ -43,6 +45,11 @@ class INET_API CanPhy : public SimpleModule
 
   protected:
     LoopCheck loopCheck;
+
+    // Data phase bounds, nominal and data rates, transceiver delay and sample offset.
+    using XlLoopTiming = std::tuple<int, int, bps, bps, simtime_t, simtime_t>;
+    std::optional<XlLoopTiming> verifiedXlTiming; ///< Timing for which each sample reads its own transmitted bit.
+
     /**
      * Stochastic bit-error fault model.
      */

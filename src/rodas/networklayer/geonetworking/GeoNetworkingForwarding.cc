@@ -126,7 +126,7 @@ void GeoNetworking::recordReceivedData(const MacAddress& sender, B length)
 {
     auto& entry = locationEntries[sender];
     if (entry.position.address.isUnspecified())
-        entry.locationExpiry = simTime() + locationLifetime;
+        refreshLocationExpiry(entry);
     if (entry.lastReception >= SIMTIME_ZERO) {
         // ETSI TS 103 836-4-1 V2.2.1, Annex B.2 with the Annex B default weight.
         const auto elapsed = std::max(SimTime::fromRaw(1), simTime() - entry.lastReception);
@@ -184,7 +184,7 @@ void GeoNetworking::receiveGeoBroadcast(Packet *packet, const Ptr<const GeoNetwo
         sequences.pop_front();
     if (entry.position.address.isUnspecified() || isNewerTimestamp(source.timestamp, entry.position.timestamp)) {
         entry.position = source;
-        entry.locationExpiry = simTime() + locationLifetime;
+        refreshLocationExpiry(entry);
     }
     recordReceivedData(source.address, length);
     if (sender != source.address)

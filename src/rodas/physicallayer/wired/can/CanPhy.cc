@@ -203,12 +203,6 @@ simtime_t CanPhy::getTxBitErrorOffset(const CanFrameBitstream& wire, bool xl)
     const double dataSamplePoint = xl ? nominalSamplePoint : fdDataSamplePoint;
     const auto normalOffset = SimTime(dataSamplePoint / dataRate.get());
     const int end = static_cast<int>(wire.bits.size());
-    std::vector<simtime_t> bitStarts;
-    bitStarts.reserve(end + 1);
-    for (int i = 0; i <= end; ++i)
-        bitStarts.push_back(CanBitTiming::computeBitOffsetTime(wire, i, nominalBitrate, dataRate,
-            sampleAlignedBrs, nominalSamplePoint, fdDataSamplePoint));
-
     simtime_t sampleOffset = normalOffset;
     if (enableTransmitterDelayCompensation) {
         // The local loop is a pure delay. The dominant res or resXL edge
@@ -229,6 +223,19 @@ simtime_t CanPhy::getTxBitErrorOffset(const CanFrameBitstream& wire, bool xl)
     if (hasListeners(sampleOffsetSignal))
         emit(sampleOffsetSignal, sampleOffset);
 
+    // Without an FD rate switch the bit boundaries depend only on the two rates
+    // and phase bounds. A sample known to read its own bit matches any payload.
+    const XlLoopTiming timing{wire.dataPhaseStart, end, nominalBitrate, dataRate, transceiverLoopDelay, sampleOffset};
+    bool samplesOwnBits = xl && !wire.fdRateSwitch;
+    if (samplesOwnBits && verifiedXlTiming == timing)
+        return SimTime(-1);
+
+    std::vector<simtime_t> bitStarts;
+    bitStarts.reserve(end + 1);
+    for (int i = 0; i <= end; ++i)
+        bitStarts.push_back(CanBitTiming::computeBitOffsetTime(wire, i, nominalBitrate, dataRate,
+            sampleAlignedBrs, nominalSamplePoint, fdDataSamplePoint));
+
     // The CRC delimiter sample still belongs to the FD data phase.
     const auto dataEnd = bitStarts.back() + (xl ? SIMTIME_ZERO : normalOffset);
     for (int i = wire.dataPhaseStart; i < end; ++i) {
@@ -237,6 +244,9 @@ simtime_t CanPhy::getTxBitErrorOffset(const CanFrameBitstream& wire, bool xl)
             break;
         const auto inputTime = sample - transceiverLoopDelay;
         const auto after = std::upper_bound(bitStarts.begin(), bitStarts.end(), inputTime);
+        // Equal levels in adjacent bits would not prove this for a later frame.
+        if (after != bitStarts.begin() + i + 1)
+            samplesOwnBits = false;
         const auto received = after == bitStarts.begin() || after == bitStarts.end() ? 1 :
             wire.bits[after - bitStarts.begin() - 1];
         if (received == wire.bits[i])
@@ -262,6 +272,8 @@ simtime_t CanPhy::getTxBitErrorOffset(const CanFrameBitstream& wire, bool xl)
         return CanBitTiming::computeBitOffsetTime(wire, end + 2, nominalBitrate, dataRate,
             sampleAlignedBrs, nominalSamplePoint, fdDataSamplePoint);
     }
+    if (samplesOwnBits)
+        verifiedXlTiming = timing;
     return SimTime(-1);
 }
 

@@ -260,7 +260,7 @@ OMNeT++ seed set 0 and SUMO seed 42.
      - DENM Rx
      - Hazard Reactions
      - MAPEM / SPATEM Rx
-   * - ``HighwayProfile1`` (TraCI)
+   * - ``HighwayProfile1`` (libsumo)
      - 1,174
      - 4,484
      - 542
@@ -302,7 +302,7 @@ OMNeT++ seed set 0 and SUMO seed 42.
      - 6
      - 6
      - 71 / 694
-   * - ``HighwayEmbedded`` (libsumo)
+   * - ``HighwayTraCI`` (TraCI)
      - 1,174
      - 4,484
      - 542
@@ -316,10 +316,16 @@ cars use the compatible ``NON_NGV_10`` format. They receive zero when
 the cars send native next-generation vehicular (NGV) frames. The newer
 radios can still receive the older roadside warning.
 
-``HighwayEmbedded`` runs SUMO in the same process, while
-``HighwayProfile1`` connects through TraCI. Their totals match in this
-comparison. To establish event-by-event timing parity, compare the
-timestamps as well as the totals.
+The highway configurations use libsumo by default to avoid round trips
+between processes for every vehicle observation. ``HighwayTraCI`` runs
+SUMO in a separate process with the same radio settings and packet
+captures as ``HighwayProfile1``. Their totals match in this comparison.
+To check timing, compare the timestamps in both pairs of captures.
+The ``HighwayEmbedded`` preset used for replay disables both captures.
+
+To select a separate SUMO executable for any highway configuration,
+pass ``'--*.sumoManager.backend="traci"'`` and set
+``*.sumoManager.sumoExecutable`` to its path.
 
 Should the sender generate fewer reports?
 -----------------------------------------
@@ -394,7 +400,7 @@ loop for numerical results. The road inputs are already built.
 
    # Headless release batch run of all experimental configurations
    for cfg in HighwayProfile1 HighwayProfile2 HighwayMixed HighwayMixedNgvControl \
-              HighwayNoHazardResponse HighwayNoObstacles HighwayEmbedded \
+              HighwayNoHazardResponse HighwayNoObstacles HighwayTraCI \
               HighwayCongestionDccOff HighwayCongestionDccOn HighwayCongestionCamFeedback; do
        rodas --release -u Cmdenv -c "$cfg" -r 0
    done

@@ -19,6 +19,13 @@ using namespace inet::can;
 
 namespace {
 
+bool sameReceiverTiming(const CanReceiverTiming& a, const CanReceiverTiming& b)
+{
+    return a.nominalBitrate == b.nominalBitrate && a.dataBitrate == b.dataBitrate &&
+        a.timeQuanta == b.timeQuanta && a.phaseSeg2 == b.phaseSeg2 &&
+        a.sjw == b.sjw && a.fdDataSamplePoint == b.fdDataSamplePoint;
+}
+
 std::vector<uint8_t> extractPayloadBytes(Packet *pkt, const CanFrameHeader& hdr)
 {
     std::vector<uint8_t> payloadBytes;
@@ -1044,6 +1051,10 @@ void CanBus::resolveArbitration()
             !bits.empty() && wireValidation.errorType == CAN_ERR_NONE && !injectedErrorAffectsSampling;
 
         CanFrameBitstream samplingBitstream;
+        // The wire and transmitter timing are common to all receivers of this frame.
+        CanReceiverTiming previousTiming{};
+        CanSampledReception received;
+        bool canReuseSamples = false;
         std::vector<int> timingFailPorts;
         CanErrorType timingErrType = CAN_ERR_BIT;
         simtime_t timingErrDelay = SimTime(1.0 / txNom.get());
@@ -1090,10 +1101,15 @@ void CanBus::resolveArbitration()
                             emit(correctionSignal, static_cast<long>(correction));
                     };
                 }
-                const auto received = CanBitTiming::sampleFrame(*hdr, samplingBitstream, txNom, txData,
-                    activeFrame->getNominalSamplePoint(), activeFrame->getFdDataSamplePoint(),
-                    {rxCfg.nominalBitrate, fmt == CAN_XL ? rxCfg.xlDataBitrate : rxCfg.fdDataBitrate,
-                        rxCfg.timeQuanta, rxCfg.phaseSeg2, rxCfg.sjw, rxCfg.fdDataSamplePoint}, observer);
+                const CanReceiverTiming timing{rxCfg.nominalBitrate, fmt == CAN_XL ? rxCfg.xlDataBitrate : rxCfg.fdDataBitrate,
+                        rxCfg.timeQuanta, rxCfg.phaseSeg2, rxCfg.sjw, rxCfg.fdDataSamplePoint};
+                // Observers expect a separate stream of samples for each port.
+                if (observer || !canReuseSamples || !sameReceiverTiming(timing, previousTiming)) {
+                    received = CanBitTiming::sampleFrame(*hdr, samplingBitstream, txNom, txData,
+                        activeFrame->getNominalSamplePoint(), activeFrame->getFdDataSamplePoint(), timing, observer);
+                    previousTiming = timing;
+                    canReuseSamples = !observer;
+                }
                 if (received.validation.recessiveResXl &&
                     (portProtocolExceptionHandling[i] || portRestrictedOperation[i] || !portErrorSignalling[i])) {
                     startPortIntegration(i);

@@ -4,8 +4,11 @@
 
 #include "rodas/environment/sumo/SumoPhysicalEnvironment.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdlib>
+
+#include "inet/common/geometry/object/LineSegment.h"
 
 namespace inet {
 namespace physicalenvironment {
@@ -61,8 +64,12 @@ void SumoPhysicalEnvironment::updateVehicles() const
         Quaternion orientation(EulerAngles(deg(90 - state.heading), rad(0), rad(0)));
         auto addPart = [&](const char *name, const Cuboid& shape, const Coord& offset, const char *material) {
             Coord center = state.position + orientation.rotate(offset);
-            vehicleObjects.push_back(std::make_unique<PhysicalObject>((id + name).c_str(), -1, center, orientation,
-                    &shape, MaterialRegistry::getInstance().getMaterial(material), 1, cFigure::BLACK, cFigure::GREY, 1, nullptr, nullptr));
+            // Half the diagonal encloses the cuboid at every heading. Allow a
+            // micrometre of roundoff at tangencies in SUMO world coordinates.
+            const double radius = shape.computeBoundingBoxSize().length() / 2 + 1e-6;
+            auto object = std::make_unique<PhysicalObject>((id + name).c_str(), -1, center, orientation,
+                    &shape, MaterialRegistry::getInstance().getMaterial(material), 1, cFigure::BLACK, cFigure::GREY, 1, nullptr, nullptr);
+            vehicleObjects.push_back({center, radius * radius, std::move(object)});
         };
         // SUMO reports the centre of the front bumper, facing along local +X.
         auto geometry = geometries.find(state.typeId);
@@ -93,15 +100,27 @@ const PhysicalObject *SumoPhysicalEnvironment::getObject(int index) const
     if (index < fixedCount)
         return PhysicalEnvironment::getObject(index);
     updateVehicles();
-    return vehicleObjects.at(index - fixedCount).get();
+    return vehicleObjects.at(index - fixedCount).object.get();
 }
 
 void SumoPhysicalEnvironment::visitObjects(const IVisitor *visitor, const LineSegment& lineSegment) const
 {
     PhysicalEnvironment::visitObjects(visitor, lineSegment);
     updateVehicles();
-    for (const auto& object : vehicleObjects)
-        visitor->visit(object.get());
+    const auto& start = lineSegment.getPoint1();
+    const Coord direction = lineSegment.getPoint2() - start;
+    const double lengthSquared = direction.squareLength();
+    const double inverseLengthSquared = std::isnormal(lengthSquared) ? 1 / lengthSquared : 0;
+    for (const auto& part : vehicleObjects) {
+        // Leave degenerate segments and all possible hits to the exact visitor.
+        if (inverseLengthSquared > 0) {
+            const Coord toCenter = part.center - start;
+            const double fraction = std::clamp((toCenter * direction) * inverseLengthSquared, 0.0, 1.0);
+            if ((toCenter - direction * fraction).squareLength() > part.radiusSquared)
+                continue;
+        }
+        visitor->visit(part.object.get());
+    }
 }
 
 } // namespace physicalenvironment
