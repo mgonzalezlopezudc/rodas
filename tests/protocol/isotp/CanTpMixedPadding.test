@@ -1,0 +1,127 @@
+%description:
+Mixed CanTp receiver with two address extensions and two Flow Control fillers
+
+%extraargs: -r 0..3
+
+%includes:
+#include "ProtocolTest.h"
+#include "inet/common/ProtocolTag_m.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "rodas/linklayer/can/common/CanProtocol.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
+#include "rodas/transportlayer/contract/isotp/IsoTpTag_m.h"
+#include "rodas/transportlayer/isotp/common/IsoTpHeader_m.h"
+
+%global:
+using namespace inet;
+using namespace inet::isotp;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+
+    const int run = getEnvir()->getConfigEx()->getActiveRunNumber();
+    const uint8_t address = run < 2 ? 0x55 : 0xaa;
+    const uint8_t other = address ^ 0xff;
+    const uint8_t fill = run % 2 ? 0xff : 0;
+    const auto incoming = on("receiver.isotp").signal("packetReceivedFromLower");
+    const auto outgoing = on("receiver.isotp").signal("packetSentToLower");
+    const auto delivered = on("receiver.isotp").signal("packetSentToUpper");
+    const auto error = on("receiver.isotp").signal("isotpError");
+    ProtocolTest test("cantp_mixed_padding");
+    test.meanwhile(exactlyTimes(10, EventPattern(incoming).within(0.04)))
+        .meanwhile(exactlyTimes(2, EventPattern(outgoing).within(0.04)))
+        .meanwhile(exactlyTimes(2, EventPattern(delivered).within(0.04)))
+        .meanwhile(exactlyTimes(2, EventPattern(error).within(0.04)));
+
+    using Bytes = std::vector<uint8_t>;
+    int step = 0;
+    auto send = [&](Bytes bytes) {
+        test.act(action().at(++step * 0.003).run<cSimpleModule>("peer.app[0]", [bytes](cSimpleModule& app) {
+            cContextSwitcher context(&app);
+            auto packet = new Packet("scripted-frame", makeShared<BytesChunk>(bytes));
+            auto req = packet->addTag<can::CanReq>();
+            req->setFrameFormat(can::CAN_CBFF);
+            req->setCanId(0x7e0);
+            req->setDlc(bytes.size());
+            packet->addTag<DispatchProtocolReq>()->setProtocol(&can::protocol);
+            app.send(packet, "socketOut");
+        })).once(EventPattern(incoming).assertEvent([bytes](const MatchContext& c) {
+            return c.event.packet->peekDataAsBytes()->getBytes() == bytes;
+        }).within(0.0015));
+    };
+
+    auto expect = [&](auto signal, Bytes bytes) {
+        test.once(EventPattern(signal).assertEvent([bytes](const MatchContext& c) {
+            return c.event.packet->peekDataAsBytes()->getBytes() == bytes;
+        }).within(0.001));
+    };
+    Bytes grant{address, 0x30, 0, 0, fill, fill, fill, fill};
+    send({other, 2, 1, 2, 0, 0, 0, 0});
+    send({address, 2, 1, 2, 0, 0, 0});
+    test.once(EventPattern(error).assertValue(ISOTP_CANTP_PADDING).within(0.0002));
+    send({address, 2, 1, 2, 0, 0, 0, 0});
+    expect(delivered, {1, 2});
+
+    send({other, 0x10, 9, 3, 4, 5, 6, 7});
+    send({address, 0x10, 9, 3, 4, 5, 6, 7});
+    expect(outgoing, grant);
+    send({other, 0x21, 8, 9, 10, 11, 0, 0});
+    send({address, 0x21, 8, 9, 10, 11, 0});
+    test.once(EventPattern(error).assertValue(ISOTP_CANTP_PADDING).within(0.0002));
+    // A replacement with the same sequence number must not finish the old SDU.
+    send({address, 0x21, 8, 9, 10, 11, 0, 0});
+
+    send({address, 0x10, 9, 12, 13, 14, 15, 16});
+    expect(outgoing, grant);
+    send({address, 0x21, 17, 18, 19, 20, 0, 0});
+    expect(delivered, {12, 13, 14, 15, 16, 17, 18, 19, 20});
+    return test;
+}
+
+%activity:
+EV << "cantp_mixed_padding compiled\n";
+
+%file: test.ned
+import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
+import rodas.physicallayer.wired.can.CanBus;
+
+network CanTpMixedPaddingNet
+{
+    submodules:
+        tester: RodasProtocolTester;
+        bus: CanBus;
+        peer: CanNode;
+        receiver: CanNode;
+    connections:
+        peer.cang[0] <--> bus.port++;
+        receiver.cang[0] <--> bus.port++;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = CanTpMixedPaddingNet
+sim-time-limit = 41ms
+*.receiver.isotp.addressExtension = ${extension=0x55,0xaa}
+*.receiver.isotp.paddingByte = ${fill=0,255}
+*.receiver.isotp.paddingEnabled = true
+*.receiver.isotp.canTpRxPadding = true
+*.receiver.isotp.frameFormat = "cbff"
+seed-set = 0
+*.bus.nominalBitrate = 500kbps
+*.*.can[0].bitrate = 500kbps
+*.peer.numApps = 1
+*.peer.app[0].receiveEnabled = true
+*.receiver.isotp.typename = "IsoTp"
+*.receiver.isotp.txCanId = 0x7e8
+*.receiver.isotp.rxCanId = 0x7e0
+*.receiver.numApps = 1
+*.receiver.app[0].useIsoTp = true
+*.receiver.app[0].receiveEnabled = true
+
+%contains: stdout
+PROTOCOLTEST cantp_mixed_padding: PASS
+
+%not-contains: stdout
+PROTOCOLTEST cantp_mixed_padding: FAIL

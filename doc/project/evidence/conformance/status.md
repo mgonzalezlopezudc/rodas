@@ -8,7 +8,7 @@ The [matrix](../../../../tests/reports/conformance/README.md) contains **228 ass
 | Sources | pinned 167 · unassigned 3 · unpinned 58 |
 | Evidence | claim 219 · none 9 |
 | Execution | recorded 219 · unlinked 9 |
-| Verdict | missing 4 · partial 174 · unassessed 35 · verified 15 |
+| Verdict | missing 4 · partial 169 · unassessed 35 · verified 20 |
 
 A recorded execution means at least one linked claim has a fixture in matrix history. Inspect the matrix for build, input changes and result. A claim can be a regression check. An unresolved row can reflect limited source access or uncertain applicability.
 
@@ -42,7 +42,7 @@ The group follows the local register. Run links count rows with at least one mat
 | Group | Rows | Selected | Run links | Local status |
 | --- | ---: | ---: | ---: | --- |
 | ACF | 1 | 0 | 1 | unresolved 1 |
-| AUTOSAR CanTp subset | 6 | 6 | 6 | partial 5 · verified 1 |
+| AUTOSAR CanTp subset | 6 | 6 | 6 | partial 4 · verified 2 |
 | Automotive Ethernet | 4 | 4 | 3 | missing 2 · partial 2 |
 | Automotive TSN | 12 | 7 | 11 | optional 5 · partial 7 |
 | BTP | 2 | 2 | 2 | partial 2 |
@@ -52,7 +52,7 @@ The group follows the local register. Run links count rows with at least one mat
 | CAN XL | 8 | 7 | 7 | optional 1 · partial 6 · verified 1 |
 | CPM | 4 | 4 | 4 | partial 4 |
 | CanNm | 2 | 2 | 2 | partial 2 |
-| CanTp | 1 | 1 | 1 | partial 1 |
+| CanTp | 1 | 1 | 1 | verified 1 |
 | Classical CAN | 5 | 5 | 5 | partial 3 · verified 2 |
 | DENM | 3 | 3 | 3 | partial 3 |
 | DoIP | 1 | 1 | 1 | partial 1 |
@@ -77,7 +77,7 @@ The group follows the local register. Run links count rows with at least one mat
 | PC5 | 12 | 11 | 11 | partial 9 · unresolved 1 · verified 2 |
 | SOME/IP | 2 | 2 | 2 | partial 2 |
 | SOME/IP-SD | 6 | 6 | 6 | partial 6 |
-| SOME/IP-TP | 36 | 35 | 36 | optional 1 · partial 32 · verified 3 |
+| SOME/IP-TP | 36 | 35 | 36 | optional 1 · partial 29 · verified 6 |
 | SPATEM | 2 | 1 | 2 | partial 1 · unresolved 1 |
 | SREM/SSEM | 1 | 1 | 1 | partial 1 |
 | SecOC | 1 | 1 | 1 | partial 1 |

@@ -1,0 +1,47 @@
+feature,profile,role,reference,locator,status,supported_added,next_check
+F029,AUTOSAR CanTp subset,transmitter,AUTOSAR CP R24-11,7.3.8 SWS_CanTp_00059 and SWS_CanTp_00351,partial,cantp60-filler,Sweep FD final data lengths on either side of each legal length transition and inspect every spare byte.
+F030,AUTOSAR CanTp subset,diagnostic transport sender,AUTOSAR CP R24-11,SWS_CanTp_00075 SWS_CanTp_00090 SWS_CanTp_00310,partial,,"Compare app submission, lower confirmation and exactly one terminal indication for delayed and missing FF confirmation."
+F055,Shared CAN MAC/PCS,LLC and time provider,ISO 11898-1:2024,6.4.5.5 and 6.5.7,partial,,"Choose a time provider and correlate request, confirmation and timestamp with a captured frame boundary."
+F078,Automotive TSN,supplier and integrator,IEEE 802.1DG-2025,5.2 and Annex A,partial,,Select the supplied bridge and endpoint options and tie each positive declaration to a port observation.
+F079,Automotive TSN,bridge and end-station Ethernet port,IEEE 802.1DG-2025,5.3,partial,,Compare simultaneous opposite transmissions with a one-way control and verify negotiated port capabilities separately.
+F080,Automotive TSN,bridge,IEEE 802.1DG-2025,5.4.1 and 5.6,partial,,Learn a source in one VLAN and probe the same destination in two VLANs before and after aging.
+F081,Automotive TSN,bridge ingress,IEEE 802.1DG-2025,5.4.1 and 5.7,partial,,Vary SDU length by one byte around the limit with the gate independently open and closed. Check drop counters.
+F082,Automotive TSN,end-station ingress,IEEE 802.1DG-2025,5.5.1 and 5.7,partial,,Vary VLAN and destination independently and identify which stream reaches the receiving application.
+F083,Automotive TSN,bridge egress,IEEE 802.1DG-2025,5.4.1 and 5.6 and 5.8,partial,,Backlog all eight bridge classes and derive service order and shaping credit from the actual port configuration.
+F084,Automotive TSN,end-station egress,IEEE 802.1DG-2025,5.5.2,partial,,Separate the endpoint talker from the bridge. Measure the selected ATS class alongside both CBS classes.
+F090,TSN synchronization,time-aware ports,IEEE 802.1AS-2020,10.7.3.1 and 11.5.2.3,partial,,Bracket receipt timeout by one simulator tick and repeat after changing the active Sync interval.
+F091,TSN synchronization,time-aware bridge and end station,IEEE 802.1AS-2020,Clause 10 and Clause 11,partial,,Change advertised clock priority and path delay independently and capture role transitions at each port.
+F092,TSN reliability,stream identification function,IEEE 802.1CB-2017,Clause 6 and 9.1.1.5,partial,,Vary one stream identifier field at a time and inspect the selected stream before replication.
+F093,TSN reliability,replicating and eliminating functions,IEEE 802.1CB-2017,Clauses 7 and 8,partial,,Replay duplicates across a sequence rollover with either path lost and then restored. Bound the delivery window.
+F094,AUTOSAR CanTp subset,mixed receiver,AUTOSAR CP R24-11,SWS_CanTp_00095 and 00283,verified,cantp60-extension,For wider scope capture CTS at the remote peer and vary the incoming CAN identifier independently.
+F095,AUTOSAR CanTp subset,padded receiver,AUTOSAR CP R24-11,SWS_CanTp_00345 and 00346,partial,cantp60-short,Observe the error callback and failed reception indication if those interfaces become available.
+F096,AUTOSAR CanTp subset,segmented receiver,AUTOSAR CP R24-11,SWS_CanTp_00350,partial,,Vary only the first accepted frame length on one FD receiver. Probe intermediate CF sizes either side of the resulting width.
+F118,SOME/IP-TP,sender,AUTOSAR FO R22-11,PRS_SOMEIP_00735,verified,someip60-partition someip32-wire,For wider scope vary the transport limit on a transmitting endpoint and capture all datagrams.
+F122,SOME/IP-TP,receiver,AUTOSAR FO R22-11,PRS_SOMEIP_00741,verified,someip60-session,For wider scope repeat across expiry with another peer holding the previous Session ID.
+F123,SOME/IP-TP,receiver,AUTOSAR FO R22-11,PRS_SOMEIP_00742,verified,someip60-session,For wider scope replace a pending session with a different length and verify that no stale end offset survives.
+F126,SOME/IP-TP,receiver,AUTOSAR FO R22-11,PRS_SOMEIP_00745,partial,someip60-codes,For inconsistent inputs permute codes independently of arrival direction to distinguish a min or max rule from last use.
+F130,SOME/IP-TP,receiver,AUTOSAR FO R22-11,PRS_SOMEIP_00750,partial,,Document the unsupported interleaving case separately from the required session switch. Do not require old-session survival.
+F134,SOME/IP-TP,receiver,AUTOSAR FO R22-11,PRS_SOMEIP_00754,partial,someip60-alignment,Truncate the wire header at each byte and observe delivery and subsequent recovery through the decoder.
+F143,CanTp,FC sender,autosar-cantp-r24-11,7.3.6,verified,cantp30-flow,Keep this extended-address view aligned with the vehicle role. Measure mixed WAIT and overflow separately.
+F152,DoIP,router,autosar-doip-r24-11,profile,partial,,Identify the applicable activation response requirements. Contrast an accepted request with an unsupported activation type.
+F153,UDS,server,autosar-dcm-r24-11,profile,partial,,Separate pending response timing from session expiry. Bracket each configured deadline and capture the final reply.
+F155,SecOC,receiver,AUTOSAR CP R24-11 SecOC,7.10.3,partial,,Trace the configured freshness policy to the consumer indication with a known valid sequence and an out-of-window control.
+F156,CanNm,controller,AUTOSAR CP R24-11 CanNm,7.2.1,partial,,Compare active restart with passive startup from bus sleep and count the first local network messages.
+F157,UdpNm,controller,AUTOSAR CP R24-11 UdpNm,7.9,partial,,Change only the partial-network mask match and compare the repeat request indication and outgoing traffic.
+F159,TSN,bridge,ieee8021dg-2025,profile,partial,,Map each ingress policing action to the selected bridge options. Compare independent meter color transitions.
+F160,TSN,clock,ieee8021as-2020,10.7.3.1,partial,,Suppress Sync on one port and capture role selection after expiry and after a replacement master appears.
+F176,PC5,radio,TS 38.211 V16.9.0,4.2 and 4.3,partial,,Derive slot boundaries for two numerologies and compare actual pool opportunities across frame wrap.
+F178,PC5,receiver,TS 38.213 V16.11.0,16.3,partial,,Resolve the remaining feedback slot differences using matched pool and timing parameters before selecting expected slots.
+F179,PC5,selector,TS 38.214 V16.11.0,8.1.4,partial,,Place a sensed reservation just inside and outside each exclusion window and inspect candidates before selection.
+F180,PC5,MAC,TS 38.321 V16.13.0,5.22.1,partial,,Hold the grant fixed and vary feedback arrival across the retry decision. Observe retained and released resources.
+F181,PC5,RRC,TS 38.331 V16.21.0,SL-ResourcePool,partial,,"Decode an independent resource-pool configuration and compare the bitmap, subchannels and feedback occasions individually."
+F215,PC5,transmitter,TS 38.214 V16.11.0,8.1.3.2,partial,,Bracket a transport block size transition with and without a feedback occasion and compare the selected resource elements.
+F216,PC5,receiver,TS 38.214 V16.11.0,8.1.3,partial,,At fixed resources compare delivery and feedback for adjacent modulation and coding indices with a known channel input.
+F218,CAM,encoder,ETSI TS 103 900 V2.3.1,ASN.1 PDU,partial,,Generate independent CAM encodings with and without the low-frequency container and compare every encoded bit.
+F219,DENM,encoder,ETSI TS 103 831 V2.3.1,ASN.1 PDU,partial,,Vary DENM termination and optional containers independently and compare complete peer encodings.
+F220,CPM,encoder,ETSI TS 103 324 V2.1.1,ASN.1 PDU,partial,,Compare independent CPM encodings at the transition from one object to two and vary an optional field.
+F221,CanNm,controller,AUTOSAR CP R24-11 CanNm,SWS_CanNm_00341 and SWS_CanNm_00348,partial,,Toggle coordinator readiness on just one channel and count the corresponding indications at both edges.
+F222,CAM,decoder,ETSI TS 103 900 V2.3.1,ASN.1 PDU,partial,,Decode independent CAM variants with different container presence and check field values before re-encoding.
+F223,DENM,decoder,ETSI TS 103 831 V2.3.1,ASN.1 PDU,partial,,Decode independent active and terminated DENMs and compare action identifiers before re-encoding.
+F224,CPM,decoder,ETSI TS 103 324 V2.1.1,ASN.1 PDU,partial,,Decode CPM inputs with different object counts and verify per-object values before re-encoding.
+F228,GeoNetworking,location table owner,ETSI TS 103 836-4-1 V2.2.1,8.2.3,partial,,Refresh the same address before expiry and probe both original and revised deadlines independently of neighbor status.

@@ -1,0 +1,57 @@
+%description:
+SOME/IP-TP response sessions at rollover and malformed continuing segments
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+
+%activity:
+using namespace inet::someip;
+auto require = [](bool ok, const char *what) {
+    if (!ok)
+        throw cRuntimeError("Unexpected TP result for %s", what);
+};
+auto piece = [](Assembler& receiver, uint16_t session, uint8_t word, uint8_t value, size_t length = 16) {
+    Frame frame{0x1234, 0x3210, 7, session, 0xa0, 0, {0, 0, 0, word}};
+    frame.payload.insert(frame.payload.end(), length, value);
+    return receiver.accept(1, 30502, frame, 0);
+};
+auto complete = [](const std::optional<Frame>& result, uint16_t session, const Bytes& data) {
+    return result && result->session == session && result->type == 0x80 &&
+           result->service == 0x1234 && result->method == 0x3210 && result->client == 7 &&
+           result->code == 0 && result->payload == data;
+};
+Bytes replacement(16, 0x11);
+replacement.insert(replacement.end(), 16, 0x22);
+for (bool descending : {false, true}) {
+    // Change only the session and data. A stale complementary span would
+    // cause an early delivery on the first piece of the new original.
+    Assembler receiver(0x1234, 0x3210, 0x80, {32, 1, false});
+    uint8_t first = descending ? 16 : 1;
+    uint8_t second = descending ? 1 : 16;
+    require(!piece(receiver, 0xffff, second, 0xee), "old partial");
+    require(!piece(receiver, 1, first, descending ? 0x22 : 0x11), "new partial");
+    require(complete(piece(receiver, 1, second, descending ? 0x11 : 0x22), 1, replacement), "rollover");
+    require(!piece(receiver, 2, 1, 0x33), "after completion");
+    Bytes next(16, 0x33);
+    next.insert(next.end(), 16, 0x44);
+    require(complete(piece(receiver, 2, 16, 0x44), 2, next), "next response");
+}
+
+Bytes original(16, 0x11);
+original.insert(original.end(), 16, 0x55);
+original.insert(original.end(), 16, 0x22);
+for (size_t length : {15, 16, 17}) {
+    Assembler receiver(0x1234, 0x3210, 0x80, {48, 1, false});
+    require(!piece(receiver, 3, 1, 0x11), "prefix");
+    require(!piece(receiver, 3, 17, 0x55, length), "middle");
+    auto result = piece(receiver, 3, 32, 0x22);
+    require(length == 16 ? complete(result, 3, original) : !result, "tail");
+    if (length != 16)
+        require(!piece(receiver, 3, 17, 0x55), "late aligned middle");
+    require(!piece(receiver, 4, 1, 0x11), "fresh prefix");
+    require(complete(piece(receiver, 4, 16, 0x22), 4, replacement), "fresh response");
+}
+EV << "Verified TP session changes and alignment\n";
+
+%contains: stdout
+Verified TP session changes and alignment

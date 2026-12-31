@@ -1,13 +1,13 @@
 profile,source,locator,role,behavior,implementation,claims,remaining_check,status
 CAN,iso-11898-1-2024,6.6.14,receiver,Acceptance filtering and ACK,src/rodas/linklayer/can/mac/CanMac.cc,can-013,Contrast listen-only mode with rejection by the filter,partial
 CAN,iso-11898-1-2024,6.6.17.4,contender,Withdraw at the contested recessive bit,src/rodas/linklayer/can/mac/CanMac.cc,can-016 can-N01,Trace the same losing bid through retry under mixed identifier widths,partial
-CAN,iso-11898-1-2024,6.6.10.6,transmitter,Identical co-winners and missing ACK,src/rodas/linklayer/can/mac/CanMac.cc,can-018,Inject a third node with a single damaged reception,partial
+CAN,iso-11898-1-2024,6.6.10.6,transmitter,Identical co-winners and missing ACK,src/rodas/linklayer/can/mac/CanMac.cc,can-018 can-017,Inject a third node with a single damaged reception,partial
 ISO-TP,ISO 15765-2:2024,9.6.2,sender,FD Single Frame length escape,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-011,Exercise both sides of each data length transition,partial
 ISO-TP,ISO 15765-2:2024,9.6.2.2,receiver,Reject an SF declaring more bytes than available,src/rodas/transportlayer/isotp/IsoTp.cc,isotp-short isotp-short-profile isotp-fd-ranges,Check mixed addressing and further interior lengths,partial
 ISO-TP,ISO 15765-2:2024,9.6.4.3,receiver,Sequence progression and wrap,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-035 isotp-wrong-sn,Observe the upper error primitive separately from the signal,partial
 ISO-TP,ISO 15765-2:2024,10.3.4,endpoint,Extended address position,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-012,Obtain full mapping on printed page 39,unresolved
 ISO-TP,ISO 15765-2:2024,11.3.2,sender,Permitted filler values,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-038,Obtain padding rules on printed page 41,unresolved
-CanTp,autosar-cantp-r24-11,7.3.6,FC sender,Target in return direction SWS_CanTp_00283,src/rodas/transportlayer/isotp/IsoTp.cc,isotp-return,Observe WAIT and overflow in addition to CTS,partial
+CanTp,autosar-cantp-r24-11,7.3.6,FC sender,Target in return direction SWS_CanTp_00283,src/rodas/transportlayer/isotp/IsoTp.cc,isotp-return cantp30-flow,"Extended addressing only. CTS, WAIT and overflow carry the configured return target 0x33 or 0x77 at the raw peer on Classical CAN. Same observation as the vehicle assessment.",verified
 FlexRay,flexray-protocol-3.0.1,7.2.4.14,integrator,Startup pairs and timing on both channels,src/rodas/linklayer/flexray/FlexRayControllerStartup.cc,flexray-040,Compare mirrored channel faults and startup limits,partial
 LIN,LIN 2.2A,2.4.3,master,Switch schedule on slot boundary,src/rodas/linklayer/lin,mixed-054,Request at boundary and between two pending transitions,partial
 LIN,LIN 2.2A,2.6.3,master,Go-to-sleep request bytes,src/rodas/linklayer/lin,python-049,Separate logical wake from bus pulse duration,partial
@@ -30,8 +30,8 @@ NGV,ieee80211-2024,31.2.1,responder,ACK duration substitution,src/rodas/linklaye
 NGV,ieee80211-2024,27.3.11.7.3,PHY,NGV-SIG CRC order via Table 32-10,_scripts/inet-wireless.patch,radio-121 ngv-crc-order,Compare independent NGV serial bit vector,unresolved
 GeoNetworking,ETSI TS 103 836-4-1 V2.2.1,Table 36,source,Preserve two request dimensions,src/rodas/networklayer/geonetworking,radio-057,Confirm mapping against corrected text,unresolved
 GeoNetworking,etsi-ts-103836-4-2-v2.1.1,6.3.3,source,DCC-MCO field offset,src/rodas/networklayer/geonetworking,radio-090,Reconcile SHB field with Part 4-1 Table 13,unresolved
-BTP,ETSI TS 103 836-5-1 V2.1.1,7.2 and 7.3,source,A and B header order,src/rodas/transportlayer/btp,radio-005,Check additional transport ports and malformed lengths,partial
-CAM,ETSI TS 103 900 V2.3.1,6.1.4.2,vehicle,Sampling timestamp,src/rodas/applications/its/CamService.cc,radio-010,Exercise wrap during delayed generation,partial
+BTP,ETSI TS 103 836-5-1 V2.1.1,7.2 and 7.3,source,A and B header order,src/rodas/transportlayer/btp,radio-005 radio-091,Check additional transport ports and malformed lengths,partial
+CAM,ETSI TS 103 900 V2.3.1,6.1.4.2,vehicle,Sampling timestamp,src/rodas/applications/its/CamService.cc,radio-010 python-016 python-055,Exercise wrap during delayed generation,partial
 DENM,ETSI TS 103 831 V2.3.1,8.4.2,receiver,Refresh validity,src/rodas/applications/its/DenmService.cc,radio-022,Exercise simultaneous replacement and expiry,partial
 VAM,etsi-ts-103300-3-v2.4.1,7.2,originator,Cyclist encoding,src/rodas/applications/its/VamCodec.cc,vam-wire,Test remaining cluster geometries independently,partial
 CPM,etsi-ts-103324-v2.1.1,6.1.2,originator,Inclusion thresholds,src/rodas/applications/its/CpmService.cc,cpm-trigger,Compare threshold equality for multiple object classes,partial

@@ -1,0 +1,40 @@
+%description:
+Return codes of ascending and descending three-piece SOME/IP-TP errors
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+
+%activity:
+using namespace inet::someip;
+Bytes expected;
+for (unsigned i = 0; i < 48; ++i)
+    expected.push_back(i);
+for (bool descending : {false, true}) {
+    // Zero selects a diagnostic probe. Different codes by offset deliberately
+    // violate sender consistency so the receiver's choice becomes visible.
+    for (uint8_t uniform : {0, 1, 2, 3}) {
+        Assembler receiver(0x1234, 0x3210, 0x81, {48, 1, false});
+        for (int step = 0; step < 3; ++step) {
+            int index = descending ? 2 - step : step;
+            uint8_t code = uniform ? uniform : index + 1;
+            uint8_t word = index == 2 ? 32 : 16 * index + 1;
+            Frame frame{0x1234, 0x3210, 7, 42, 0xa1, code, {0, 0, 0, word}};
+            auto start = expected.begin() + 16 * index;
+            frame.payload.insert(frame.payload.end(), start, start + 16);
+            auto result = receiver.accept(1, 30502, frame, step);
+            if (step < 2) {
+                if (result)
+                    throw cRuntimeError("Premature TP error at step %d", step);
+            }
+            else {
+                int lastCode = uniform ? uniform : (descending ? 1 : 3);
+                if (!result || result->type != 0x81 || result->code != lastCode || result->payload != expected)
+                    throw cRuntimeError("Expected complete TP error with code %d", lastCode);
+            }
+        }
+    }
+}
+EV << "Verified TP error return codes\n";
+
+%contains: stdout
+Verified TP error return codes

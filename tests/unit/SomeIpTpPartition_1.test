@@ -1,0 +1,32 @@
+%description:
+SOME/IP-TP response partition at default and configured data limits
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+
+%activity:
+using namespace inet::someip;
+for (size_t limit : {16, 1376, 1392}) {
+    for (size_t length : {limit - 1, limit, limit + 1, 2 * limit - 1, 2 * limit, 2 * limit + 1}) {
+        Bytes data(length);
+        for (size_t i = 0; i < length; ++i)
+            data[i] = uint8_t(i ^ (i >> 8));
+        Frame frame{0x1234, 0x3210, 7, 11, 0x80, 0, data};
+        auto pieces = limit == 1392 ? frame.segment() : frame.segment(limit);
+        if (pieces.size() != (length + limit - 1) / limit)
+            throw cRuntimeError("Wrong number of TP pieces for %zu at %zu", length, limit);
+
+        for (size_t start = 0; start < length; start += limit) {
+            size_t end = std::min(start + limit, length);
+            size_t word = start | (end < length ? 1 : 0);
+            Bytes expected{0, 0, uint8_t(word >> 8), uint8_t(word)};
+            expected.insert(expected.end(), data.begin() + start, data.begin() + end);
+            if (pieces.at(start / limit).payload != expected)
+                throw cRuntimeError("Wrong TP span at %zu for %zu at %zu", start, length, limit);
+        }
+    }
+}
+EV << "Verified TP response partition\n";
+
+%contains: stdout
+Verified TP response partition

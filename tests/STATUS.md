@@ -1,11 +1,14 @@
 # RODAS test status and quality
 
+**[Review 60](reports/black-box/60/README.md) raises the verified count to 20 of 228 assessments.** Four new fixtures cover CanTp addressing and padding, SOME/IP-TP segmentation, session changes and error responses. The [priority list](reports/black-box/60/priorities.csv) identifies 37 partial assessments that still have pinned sources and only regression evidence.
+
 **[Reviews 45–59](reports/black-box/59/README.md) link current runs to 219 of 228 assessments.** All 232 native fixtures passed in release and debug. The [SOME/IP-TP feature map](../doc/project/evidence/protocol/someip-tp/features.md) supports Survey for that profile. Five new test files received independent reviews. The [standards assessment](reports/conformance/README.md) distinguishes the seven unresolved test claims from open requirements across protocol roles. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
 
 ## Execution evidence
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Standards review 60, 31 December 2026](reports/black-box/60/README.md) | [Eight native invocations and two release scenario checks](reports/black-box/60/executions.csv) passed. | [Mixed addressing](protocol/isotp/CanTpMixedPadding.test), [response sizes](unit/SomeIpTpPartition_1.test), [session replacement](unit/SomeIpTpSession_1.test), [return codes](unit/SomeIpTpReturnCode_1.test) and CAM timestamps. |
 | [Review 45 follow-up after 6d6ffe09](reports/black-box/45/6d6ffe09/README.md) | 292 affected invocations passed. | CAN sampling and CPM processing changed after the original review. |
 | [Standards reviews 45–59, 31 December 2026](reports/black-box/59/README.md) | [525 passing invocations](reports/black-box/45/executions.csv) across 288 files. | [Descending responses](reports/black-box/49/README.md), [receiver clocks](reports/black-box/50/README.md), [repeated WAIT sequences](reports/black-box/51/README.md), [location expiry](reports/black-box/56/README.md) and [sampling phase](reports/black-box/58/README.md). |
 | [Standards reviews 32–44, 31 December 2026](reports/black-box/34/README.md) | Five new tests passed in both builds. | [Sender permission](reports/black-box/32/README.md), [concurrent reassembly](reports/black-box/33/README.md), [redundant paths](reports/black-box/36/README.md), [duplex timing](reports/black-box/37/README.md) and [WAIT budgets](reports/black-box/38/README.md). |
@@ -73,16 +76,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**135 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
+**139 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
-| Supported | 38 | 343 |
-| Regression | 206 | 949 |
-| Mixed | 90 | — |
+| Supported | 40 | 350 |
+| Regression | 206 | 951 |
+| Mixed | 92 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **341** | **1299** |
+| **Total** | **345** | **1308** |
 
 ## Open claims
 
@@ -180,14 +183,14 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`tests/module`](#testsmodule) | 22 | 0 | 21 | 1 | 0 | 0 |
 | [`tests/protocol/can`](#testsprotocolcan) | 42 | 5 | 9 | 28 | 0 | 0 |
 | [`tests/protocol/flexray`](#testsprotocolflexray) | 70 | 28 | 28 | 14 | 0 | 0 |
-| [`tests/protocol/isotp`](#testsprotocolisotp) | 14 | 1 | 8 | 3 | 0 | 2 |
+| [`tests/protocol/isotp`](#testsprotocolisotp) | 15 | 2 | 8 | 3 | 0 | 2 |
 | [`tests/protocol/itsg5`](#testsprotocolitsg5) | 15 | 0 | 4 | 8 | 0 | 3 |
 | [`tests/protocol/itsg5/vanetza`](#testsprotocolitsg5vanetza) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/protocol/lin`](#testsprotocollin) | 3 | 0 | 0 | 3 | 0 | 0 |
 | [`tests/protocol/someip`](#testsprotocolsomeip) | 2 | 0 | 0 | 2 | 0 | 0 |
 | [`tests/protocol/wifi/itsg5`](#testsprotocolwifiitsg5) | 10 | 0 | 1 | 7 | 0 | 2 |
 | [`tests/runner`](#testsrunner) | 7 | 0 | 7 | 0 | 0 | 0 |
-| [`tests/unit`](#testsunit) | 27 | 2 | 12 | 13 | 0 | 0 |
+| [`tests/unit`](#testsunit) | 30 | 3 | 12 | 15 | 0 | 0 |
 
 ### `examples/automotive`
 
@@ -685,6 +688,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
+| [CanTpMixedPadding.test](protocol/isotp/CanTpMixedPadding.test) | gpt-6.2-sol | Supported | 3 | 0 | 0 | Select mixed SF and FF reception by address extension and return that extension in CTS |
 | [DiagnosticConfirmations.test](protocol/isotp/DiagnosticConfirmations.test) | gpt-6.2-sol | Regression | 0 | 1 | 0 | One unconfirmed data frame and terminal indication for a scripted diagnostic route |
 | [ExtendedFlowStatus.test](protocol/isotp/ExtendedFlowStatus.test) | gpt-6.2-sol | Mixed | 1 | 1 | 0 | First byte of extended Flow Control for the configured return target |
 | [Iso15765CanFdAndAddressing.test](protocol/isotp/Iso15765CanFdAndAddressing.test) | Baseline | Unresolved | 1 | 1 | 1 | Does extended addressing require the target in the first CAN data byte? |
@@ -795,7 +799,10 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [SomeIpReassembly_1.test](unit/SomeIpReassembly_1.test) | gpt-6.2-sol | Mixed | 4 | 1 | 0 | Active session boundaries and rejection of zero |
 | [SomeIpTpBoundary_1.test](unit/SomeIpTpBoundary_1.test) | gpt-6.1-terra | Supported | 1 | 0 | 0 | Serialized TP response bytes across two full payload segments |
 | [SomeIpTpIsolation_1.test](unit/SomeIpTpIsolation_1.test) | gpt-6.2-sol | Mixed | 3 | 1 | 0 | Reassemble four concurrent requests distinguished by IP address or port or client ID while ignoring the reserved bits |
+| [SomeIpTpPartition_1.test](unit/SomeIpTpPartition_1.test) | gpt-6.1-terra | Mixed | 1 | 1 | 0 | Fill continuing response pieces to the default 1392-byte data limit |
+| [SomeIpTpReturnCode_1.test](unit/SomeIpTpReturnCode_1.test) | gpt-6.2-sol | Mixed | 1 | 1 | 0 | Deliver the return code of complete three-piece error messages in both segment orders |
 | [SomeIpTpReverse_1.test](unit/SomeIpTpReverse_1.test) | gpt-6.2-sol | Supported | 2 | 0 | 0 | Prevent completion using an old suffix after a descending gap and accept a new three-piece response |
+| [SomeIpTpSession_1.test](unit/SomeIpTpSession_1.test) | gpt-6.2-sol | Supported | 2 | 0 | 0 | Start the next response across a session rollover on one peer tuple |
 | [SomeIpTransport_1.test](unit/SomeIpTransport_1.test) | gpt-6.2-sol | Regression | 0 | 6 | 0 | Subscription option index and selected fields |
 | [SumoRoadGeometry.test](unit/SumoRoadGeometry.test) | Baseline | Regression | 0 | 4 | 0 | Normal lane and junction geometry retains signed XY and drops elevation without reapplying offset |
 | [VamCodec_1.test](unit/VamCodec_1.test) | gpt-6.1-terra | Mixed | 1 | 3 | 0 | Encode one cyclist VAM and read its principal fields |

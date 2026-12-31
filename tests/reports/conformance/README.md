@@ -1,5 +1,12 @@
 # RODAS standards assessment
 
+**[Review 60](../black-box/60/README.md) brings the total to 20 verified
+and 169 partial assessments.** Nine of the 46 partial assessments with
+pinned sources and only regression evidence gained direct support.
+The [citation review](../black-box/60/citations.csv) links 27 existing
+claims to CAN, FlexRay, CAM and BTP roles. The other 95 require separate
+scope decisions.
+
 The [Review 45 follow-up](../black-box/45/6d6ffe09/README.md) refreshes
 292 executions after the CAN and CPM changes in `6d6ffe09`.
 

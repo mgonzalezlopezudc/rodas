@@ -1,0 +1,11 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/protocol/isotp/CanTpMixedPadding.test,b87338a9a0b4ce34d0d461583acd66f9a75e8fbde804da18d00da23a01e605e4,0,inet native can isotp,MODE=release tests/run-test tests/protocol/isotp/CanTpMixedPadding.test
+release,tests/unit/SomeIpTpPartition_1.test,93e7281a0037b381198a35525c2390cdde3f57991d2b9dc2ef6cf7f711db5904,0,inet native codec,MODE=release tests/run-test tests/unit/SomeIpTpPartition_1.test
+release,tests/unit/SomeIpTpReturnCode_1.test,dc01f934974855dd1f89f9a2cb9f3f757599d1791f71ffe36461eeac8d6c519c,0,inet native codec,MODE=release tests/run-test tests/unit/SomeIpTpReturnCode_1.test
+release,tests/unit/SomeIpTpSession_1.test,e9b34e5ec69a08996ec1a4ea509701e180cef7e4975c512a568926a5cf132c6e,0,inet native codec,MODE=release tests/run-test tests/unit/SomeIpTpSession_1.test
+debug,tests/protocol/isotp/CanTpMixedPadding.test,b87338a9a0b4ce34d0d461583acd66f9a75e8fbde804da18d00da23a01e605e4,0,inet native can isotp,MODE=debug tests/run-test tests/protocol/isotp/CanTpMixedPadding.test
+debug,tests/unit/SomeIpTpPartition_1.test,93e7281a0037b381198a35525c2390cdde3f57991d2b9dc2ef6cf7f711db5904,0,inet native codec,MODE=debug tests/run-test tests/unit/SomeIpTpPartition_1.test
+debug,tests/unit/SomeIpTpReturnCode_1.test,dc01f934974855dd1f89f9a2cb9f3f757599d1791f71ffe36461eeac8d6c519c,0,inet native codec,MODE=debug tests/run-test tests/unit/SomeIpTpReturnCode_1.test
+debug,tests/unit/SomeIpTpSession_1.test,e9b34e5ec69a08996ec1a4ea509701e180cef7e4975c512a568926a5cf132c6e,0,inet native codec,MODE=debug tests/run-test tests/unit/SomeIpTpSession_1.test
+release,examples/automotive/connected/check.py,8f8b045591c4d444c2252981c43f81e3e9aa899bb1ad2e1fd521befc3ec75fb1,0,inet launcher its radio sumo cam connected can flex,"(cd examples/automotive/connected && RODAS_MODE=release python3 check.py --results ""$D/connected"")"
+release,examples/automotive/merge/check.py,dcfe9d75be2faa3b565005774d87b761e9e6156c92e3f458cfe4acf9d5177a62,0,inet launcher its radio sumo cam merge,"(cd examples/automotive/merge && RODAS_MODE=release python3 check.py ""$D/merge"")"

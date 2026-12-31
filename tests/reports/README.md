@@ -1,5 +1,10 @@
 # Independent test reviews
 
+[Review 60](black-box/60/README.md) verifies five more assessments and
+adds bounded evidence to four others. Use the [priorities](black-box/60/priorities.csv)
+to select the next condition and the [citation review](black-box/60/citations.csv)
+to distinguish role matches from separate observations.
+
 The [Review 45 follow-up](black-box/45/6d6ffe09/README.md) refreshes
 292 executions after the CAN and CPM changes in `6d6ffe09`.
 
