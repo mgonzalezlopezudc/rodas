@@ -14,8 +14,7 @@ the vehicle passes.
 
 Use the [extended release build](../../../../README.md#extended-framework)
 and run from this directory. The script uses the OMNeT++ Python environment,
-NumPy and Matplotlib. The default interface to SUMO (TraCI) needs a local
-`sumo` executable.
+NumPy and Matplotlib. This showcase runs SUMO inside OMNeT++ by default.
 
 ```sh
 rodas --release -u Cmdenv -c General -r 0..3 --result-dir=results
@@ -32,13 +31,13 @@ deterministic run. There is no warm-up or sample exclusion. The grid points
 are spatial measurements within each run. They do not provide independent
 replications for confidence intervals.
 
-To compare with SUMO running inside OMNeT++, repeat the measurement
-in a separate directory.
+To compare with a separate SUMO process, repeat the measurement with
+TraCI and a local `sumo` executable.
 
 ```sh
-rodas --release -u Cmdenv -c General -r 0..3 '--*.sumoManager.backend="embedded"' --result-dir=embedded
-python3 plot.py embedded
-diff results/coverage.csv embedded/coverage.csv
+rodas --release -u Cmdenv -c General -r 0..3 '--*.sumoManager.backend="traci"' --result-dir=traci
+python3 plot.py traci
+diff results/coverage.csv traci/coverage.csv
 ```
 
 With OMNeT++ 6.5.0 and SUMO 1.25.0 the two backends produced identical

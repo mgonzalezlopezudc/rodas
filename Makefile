@@ -53,6 +53,8 @@ check-python:
 	PYTHONPATH="$(CURDIR)/python" python3 -m unittest discover -s examples/automotive/platform
 	python3 -m unittest discover -s showcases/flexray/tests
 	python3 -m unittest discover -s showcases/wireless/itsg5/replay
+	python3 -m unittest discover -s tests/misc/automotive
+	python3 -m unittest discover -s tests/misc/cellular
 	python3 -m unittest discover -s tests/misc/sumo -p test_buildings.py
 	python3 -m unittest discover -s tests/runner
 

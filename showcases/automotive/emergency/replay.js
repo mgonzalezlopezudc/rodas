@@ -24,7 +24,7 @@ const labels = {
     response: ["Speed response", "The first SUMO sample with a speed change is now available."]
 };
 
-let run, time, index, closest, stamp, start, end, frame, lastFrame, holdUntil;
+let run, acceptedReports, time, index, closest, stamp, start, end, frame, lastFrame, holdUntil;
 let overhead = false;
 for (const item of cases) {
     for (const id of ["run", "compare"]) $(id).add(new Option(item.name, item.name));
@@ -35,6 +35,21 @@ $("compare").selectedIndex = Math.max(0, cases.findIndex(item => item.name === "
 function separation([,x,y,,px,py]) {
     if ([x,y,px,py].includes(null)) return Infinity;
     return Math.hypot(Math.max(0,px-x,x-4.5-px),Math.max(0,Math.abs(py-y)-.9)) - .3;
+}
+
+// Count rows through t, including every update at the same timestamp.
+function upperBound(rows, t, column = 0) {
+    let lo = 0, hi = rows.length;
+    while (lo < hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (rows[mid][column] <= t) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}
+
+function latest(rows, t) {
+    return rows?.[upperBound(rows, t) - 1];
 }
 
 function reportTable() {
@@ -63,6 +78,8 @@ function reportTable() {
 
 function selectRun() {
     run = cases[$("run").selectedIndex];
+    // The table stays in measurement order even if reports arrive out of order.
+    acceptedReports = run.reports?.filter(([, ,t]) => t != null).sort((a,b) => a[2] - b[2]);
     if (run === cases[$("compare").selectedIndex])
         $("compare").selectedIndex = cases.findIndex(other => other !== run);
     for (const option of $("compare").options) option.disabled = option.value === run.name;
@@ -156,7 +173,7 @@ $("play").onclick = () => {
 $("reset").onclick = () => seek(start);
 $("time").oninput = event => seek(event.target.valueAsNumber);
 $("run").onchange = selectRun;
-$("compare").onchange = drawChart;
+$("compare").onchange = () => drawChart(latest(run.samples, time));
 $("view").onclick = () => {
     overhead = !overhead;
     $("view").setAttribute("aria-pressed", overhead);
@@ -197,10 +214,10 @@ function render() {
         time === closest[0] ? ["Closest approach", "This is the first sample at minimum clearance. Use the top view to compare the two footprints."] :
         time < closest[0] ? ["Approach", "The eastbound car and the walker approach the same crossing."] :
         ["After the encounter", "SUMO continues both trajectories independently. The simulation does not model impact dynamics."];
-    const sighting = run.visibility?.findLast(([t]) => t<=time)?.[1];
+    const sighting = latest(run.visibility, time)?.[1];
     $("local").textContent = sighting == null ? "—" : sighting ? "Visible" : "Unseen";
-    $("reports").textContent = run.reports?.filter(([, ,t]) => t != null && t<=time).length ?? "—";
-    const depth = run.queue?.findLast(([t]) => t<=time)?.[1];
+    $("reports").textContent = acceptedReports ? upperBound(acceptedReports, time, 2) : "—";
+    const depth = latest(run.queue, time)?.[1];
     $("depth").textContent = depth == null ? "—" : depth + (depth === 1 ? " packet" : " packets");
     $("stage").textContent = stage;
     $("detail").textContent = detail;
@@ -210,17 +227,17 @@ function render() {
         button.classList.toggle("done", i<=index);
         button.setAttribute("aria-current", i===index);
     });
-    const row = run.samples.findLastIndex(sample => sample[0] <= time);
+    const row = upperBound(run.samples, time) - 1;
     const a = run.samples[row], b = run.samples[row+1];
     const sample = a && b ? a.map((v,i) =>
         v == null || b[i] == null ? v : v + (b[i]-v)*(time-a[0])/(b[0]-a[0])) : a ?? [];
     $("speed").textContent = a?.[3] == null ? "—" : (a[3]*3.6).toFixed(1);
     $("street").setAttribute("aria-label", stage + ". " + detail + " Speed " + $("speed").textContent + " km/h.");
     drawStreet($("street"),scene,sample,overhead,active ? key : null,key === "brake" || key === "response");
-    drawChart();
+    drawChart(a);
 }
 
-function drawChart() {
+function drawChart(sample) {
     const canvas = $("chart");
     const c = canvas.getContext("2d");
     const W = canvas.clientWidth, H = canvas.clientHeight;
@@ -256,7 +273,7 @@ function drawChart() {
     c.lineWidth = 1;
     c.strokeStyle = "#102d43";
     c.beginPath(); c.moveTo(x(time),12); c.lineTo(x(time),H-27); c.stroke();
-    const p = run.samples.findLast(([t]) => t<=time)?.[1];
+    const p = sample?.[1];
     if (p != null) {
         c.beginPath(); c.arc(x(time),y(p-scene.crossingX),4,0,Math.PI*2); c.fill();
     }

@@ -1,5 +1,8 @@
 # Independent test reviews
 
+[Review 61](black-box/61/README.md) covers six new regression files for
+PC5 and emergency replay, braking analysis, CAN and the SUMO backends.
+
 [Review 60](black-box/60/README.md) verifies five more assessments and
 adds bounded evidence to four others. Use the [priorities](black-box/60/priorities.csv)
 to select the next condition and the [citation review](black-box/60/citations.csv)

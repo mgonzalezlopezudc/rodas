@@ -230,12 +230,16 @@ libraries. Each OMNeT++ process can have one active SUMO session.
   process to launch.
 
 Follow :doc:`/README` to load OMNeT++, INET and RODAS. Start this
-live traffic example at the RODAS root.
+live traffic example at the RODAS root. It uses embedded SUMO to avoid
+a socket round trip for each observation.
 
 .. code-block:: sh
 
    cd showcases/mobility/sumo/basic
    rodas --release -u Cmdenv -c General -r 0
+
+To run SUMO in a separate process, append
+``'--*.sumoManager.backend="traci"'`` to the simulation command.
 
 .. _ug:sec:sumo:hosts:
 

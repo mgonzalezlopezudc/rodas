@@ -1051,13 +1051,13 @@ void CanBus::resolveArbitration()
             !bits.empty() && wireValidation.errorType == CAN_ERR_NONE && !injectedErrorAffectsSampling;
 
         CanFrameBitstream samplingBitstream;
-        // Ports can alternate between two clock settings. The wire and transmitter
-        // timing are common to this frame, but propagation remains per port.
+        // All ports see the same transmitted waveform. Share samples for equal
+        // receiver clocks within this frame and apply propagation per port.
         struct SampledClock {
             CanReceiverTiming timing;
             CanSampledReception reception;
         };
-        std::optional<SampledClock> recent, previous;
+        std::vector<SampledClock> sampledClocks;
         std::vector<int> timingFailPorts;
         CanErrorType timingErrType = CAN_ERR_BIT;
         simtime_t timingErrDelay = SimTime(1.0 / txNom.get());
@@ -1107,20 +1107,16 @@ void CanBus::resolveArbitration()
                 const CanReceiverTiming timing{rxCfg.nominalBitrate, fmt == CAN_XL ? rxCfg.xlDataBitrate : rxCfg.fdDataBitrate,
                         rxCfg.timeQuanta, rxCfg.phaseSeg2, rxCfg.sjw, rxCfg.fdDataSamplePoint};
                 CanSampledReception received;
-                if (!observer && recent && sameReceiverTiming(timing, recent->timing))
-                    received = recent->reception;
-                else if (!observer && previous && sameReceiverTiming(timing, previous->timing)) {
-                    std::swap(recent, previous);
-                    received = recent->reception;
-                }
+                // A listener needs the full sequence of samples for each port.
+                const auto match = observer ? sampledClocks.end() : std::find_if(sampledClocks.begin(), sampledClocks.end(),
+                    [&](const auto& entry) { return sameReceiverTiming(entry.timing, timing); });
+                if (match != sampledClocks.end())
+                    received = match->reception;
                 else {
-                    // Observers expect a separate stream of samples for each port.
                     received = CanBitTiming::sampleFrame(*hdr, samplingBitstream, txNom, txData,
                         activeFrame->getNominalSamplePoint(), activeFrame->getFdDataSamplePoint(), timing, observer);
-                    if (!observer) {
-                        previous = recent;
-                        recent = SampledClock{timing, received};
-                    }
+                    if (!observer)
+                        sampledClocks.push_back({timing, received});
                 }
                 if (received.validation.recessiveResXl &&
                     (portProtocolExceptionHandling[i] || portRestrictedOperation[i] || !portErrorSignalling[i])) {

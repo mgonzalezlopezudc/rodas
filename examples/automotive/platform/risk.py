@@ -5,6 +5,7 @@ import argparse
 from collections import Counter
 import csv
 from itertools import product
+from math import comb
 import re
 from statistics import mean, median
 
@@ -154,14 +155,24 @@ def diagnose(path):
     for load in ("20", "4"):
         subset = [r for r in usable if r["load_ms"] == load]
         urgent = sum(r["decision"] == "urgent" for r in subset)
-        counts = Counter({(0, 0): 1})
+        changes = Counter()
+        baseline = 0
         for r in subset:
             slow = "fixed45" if float(r["effective_cbr"]) >= .2 else "fixed30"
+            relaxed = contacts[r["episode"], slow]
+            baseline += relaxed
+            changes[contacts[r["episode"], "fixed15"] - relaxed] += 1
+        # All choices within a group have the same effect on the contact total.
+        counts = Counter({(0, baseline): 1})
+        remaining = len(subset)
+        for change, size in changes.items():
+            remaining -= size
             updated = Counter()
             for (fast, total), ways in counts.items():
-                updated[fast, total + contacts[r["episode"], slow]] += ways
-                if fast < urgent:
-                    updated[fast + 1, total + contacts[r["episode"], "fixed15"]] += ways
+                # Leave at most one urgent decision per remaining episode.
+                needed = urgent - fast
+                for selected in range(max(0, needed - remaining), min(size, needed) + 1):
+                    updated[fast + selected, total + selected * change] += ways * comb(size, selected)
             counts = updated
         combined = Counter()
         for prior, n in totals.items():

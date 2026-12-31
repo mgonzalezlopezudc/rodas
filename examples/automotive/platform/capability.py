@@ -75,6 +75,10 @@ def measure(folder, i, policy, data):
     return row
 
 
+def relaxed_interval(source):
+    return 45 if float(source["effective_cbr"]) >= .2 else 30
+
+
 def replay(data, i, policy, error, draw=0):
     """Reuse the fixed branch selected from the pre-onset observations."""
     source = data[i, "risk"]
@@ -85,7 +89,7 @@ def replay(data, i, policy, error, draw=0):
     budget = (float(source["estimate_m"]) + speed**2 / (2 * lead) - speed**2 / (2 * rear)) / speed
     if budget <= .05:
         return 15, "urgent"
-    return (45 if float(source["effective_cbr"]) >= .2 else 30), "relaxed"
+    return relaxed_interval(source), "relaxed"
 
 
 def sweep(data, groups):
@@ -99,11 +103,22 @@ def sweep(data, groups):
                 if (interval, decision) != (live["interval_ms"], live["decision"]):
                     raise ValueError(f"{i}: replay disagrees with live {policy} decision")
             rows.append(data[i, f"fixed{interval}"])
-        # Repeat only the estimation errors. The same 128 episodes remain paired.
-        counts = []
-        for draw in range(1, 501):
-            counts.append(sum(int(data[i, f"fixed{replay(data, i, policy, error, draw)[0]}"]["contact"])
-                              for i in risk.EPISODES))
+        # Each episode and draw has its own seed. Skipping invariant outcomes
+        # leaves the other errors unchanged and keeps the episodes paired.
+        fixed_contacts = 0
+        counts = [0] * 500
+        for i, row in zip(risk.EPISODES, rows):
+            source = data[i, "risk"]
+            if error and source["estimate_m"]:
+                urgent = int(data[i, "fixed15"]["contact"])
+                relaxed = int(data[i, f"fixed{relaxed_interval(source)}"]["contact"])
+                if urgent != relaxed:
+                    for draw in range(1, len(counts) + 1):
+                        interval, _ = replay(data, i, policy, error, draw)
+                        counts[draw - 1] += urgent if interval == 15 else relaxed
+                    continue
+            fixed_contacts += int(row["contact"])
+        counts = [fixed_contacts + count for count in counts]
         pct = quantiles(counts, n=20, method="inclusive")
         results.append(dict(error=error, policy=policy, n=len(rows),
                             fast=sum(r["interval_ms"] == "15" for r in rows),

@@ -37,8 +37,8 @@ bool CanLatestValueQueue::canPushPacket(Packet *packet, const cGate *gate) const
     if (tryExtractKey(packet, newKey)) {
         int matchingCount = 0;
         b matchingLength = b(0);
-        for (int i = 0; i < getNumPackets(); ++i) {
-            Packet *existing = getPacket(i);
+        for (cQueue::Iterator it(queue); !it.end(); ++it) {
+            Packet *existing = check_and_cast<Packet *>(*it);
             CanArbitrationKey oldKey;
             if (tryExtractKey(existing, oldKey) && CanBitTiming::compareArbitrationPriority(oldKey, newKey) == 0) {
                 ++matchingCount;
@@ -59,8 +59,9 @@ void CanLatestValueQueue::pushPacket(Packet *packet, const cGate *gate)
     Enter_Method("pushPacket");
     CanArbitrationKey newKey;
     if (tryExtractKey(packet, newKey)) {
-        for (int i = getNumPackets() - 1; i >= 0; --i) {
-            Packet *existing = getPacket(i);
+        for (cQueue::Iterator it(queue, true); !it.end(); ) {
+            Packet *existing = check_and_cast<Packet *>(*it);
+            --it; // Advance before removing the current item.
             CanArbitrationKey oldKey;
             if (tryExtractKey(existing, oldKey) && CanBitTiming::compareArbitrationPriority(oldKey, newKey) == 0) {
                 removePacket(existing);

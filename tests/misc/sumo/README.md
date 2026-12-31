@@ -94,8 +94,19 @@ python3 "$RODAS_ROOT/tests/misc/sumo/check-showcase.py" cars.fcd.xml basic.elog
 To compare runs, pass the checker both event logs. It compares traffic and
 packet records in order. For a Qtenv comparison, record `General` and
 `NoRoadOverlay` with event logging enabled. To compare backends, make a second
-recording with `'--*.sumoManager.backend="embedded"'` and pass both logs to
+recording with `'--*.sumoManager.backend="traci"'` and pass both logs to
 the checker.
+
+For a direct comparison, use the extended release build and run the
+following command at the RODAS root after sourcing `setenv`.
+
+```bash
+TMPDIR="$PWD/out" python3 tests/misc/sumo/check-showcase-backends.py
+```
+
+The checker verifies the recorded backend for each run. It checks one MAC
+reception in the basic showcase and compares the times and powers of all
+59,696 samples in the four coverage runs.
 
 ## Visual inspection
 

@@ -20,7 +20,7 @@ constexpr uint16_t FD_DLC_TO_LEN[16] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 20, 24, 32, 48, 64
 };
 
-void appendBitsMsb(std::vector<uint8_t>& out, uint32_t value, int numBits)
+void appendBitsMsb(std::vector<uint8_t>& out, uint64_t value, int numBits)
 {
     for (int i = numBits - 1; i >= 0; --i)
         out.push_back(static_cast<uint8_t>((value >> i) & 1U));
@@ -159,70 +159,59 @@ bool CanBitTiming::isValidPayloadLength(CanFrameFormat format, uint16_t payloadL
     }
 }
 
-std::vector<uint8_t> CanBitTiming::buildArbitrationBits(const CanArbitrationKey& key)
-{
-    // Exact ISO 11898-1:2024 Clauses 6.6.17.4 and 6.6.17.5 on-wire arbitration bit sequence (MSB-first):
-    // Dominant = 0, Recessive = 1.
-    std::vector<uint8_t> bits;
-    bits.reserve(35);
+namespace {
 
+struct ArbitrationField
+{
+    uint64_t bits;
+    int length;
+
+    // Align the first transmitted bit with that of the longest field (FEFF).
+    // IDE, FDF or XLF distinguishes different formats before either field ends.
+    uint64_t priority() const { return bits << (34 - length); }
+};
+
+// ISO 11898-1:2024, 6.6.17.4 and 6.6.17.5. Use the same MSB-first fields
+// for the wire image and for queue comparisons, which only need their order.
+ArbitrationField packArbitration(const CanArbitrationKey& key)
+{
+    const uint64_t base = key.canId & CanBitTiming::CAN_SFF_MASK;
     switch (key.frameFormat) {
-        case CAN_CBFF:
-            appendBitsMsb(bits, key.canId & CAN_SFF_MASK, 11); // Base ID [10:0]
-            bits.push_back(key.rtr ? 1 : 0);                   // RTR (0=Data, 1=Remote)
-            bits.push_back(0);                                 // IDE = 0
-            bits.push_back(0);                                 // r0 = 0 (FDF position)
-            break;
-        case CAN_FBFF:
-            appendBitsMsb(bits, key.canId & CAN_SFF_MASK, 11); // Base ID [10:0]
-            bits.push_back(0);                                 // RRS = 0
-            bits.push_back(0);                                 // IDE = 0
-            bits.push_back(1);                                 // FDF = 1
-            bits.push_back(0);                                 // res = 0 (XLF position)
-            break;
-        case CAN_XL:
-            appendBitsMsb(bits, key.canId & CAN_SFF_MASK, 11); // Priority ID [10:0]
-            bits.push_back(key.rrs ? 1 : 0);
-            bits.push_back(0);                                 // IDE = 0
-            bits.push_back(1);                                 // FDF = 1
-            bits.push_back(1);                                 // XLF = 1
-            break;
+        case CAN_CBFF: // RTR, IDE, r0
+            return {(base << 3) | (key.rtr ? 0b100U : 0U), 14};
+        case CAN_FBFF: // RRS, IDE, FDF, res
+            return {(base << 4) | 0b0010U, 15};
+        case CAN_XL: // RRS, IDE, FDF, XLF
+            return {(base << 4) | (key.rrs ? 0b1011U : 0b0011U), 15};
         case CAN_CEFF:
-            appendBitsMsb(bits, (key.canId >> 18) & CAN_SFF_MASK, 11); // Base ID [28:18]
-            bits.push_back(1);                                         // SRR = 1
-            bits.push_back(1);                                         // IDE = 1
-            appendBitsMsb(bits, key.canId & 0x3FFFFU, 18);             // Ext ID [17:0]
-            bits.push_back(key.rtr ? 1 : 0);                           // RTR (0=Data, 1=Remote)
-            bits.push_back(0);                                         // r1 = 0 (FDF position)
-            break;
-        case CAN_FEFF:
-            appendBitsMsb(bits, (key.canId >> 18) & CAN_SFF_MASK, 11); // Base ID [28:18]
-            bits.push_back(1);                                         // SRR = 1
-            bits.push_back(1);                                         // IDE = 1
-            appendBitsMsb(bits, key.canId & 0x3FFFFU, 18);             // Ext ID [17:0]
-            bits.push_back(0);                                         // RRS = 0
-            bits.push_back(1);                                         // FDF = 1
-            bits.push_back(0);                                         // res = 0 (XLF position)
-            break;
+        case CAN_FEFF: {
+            const uint64_t baseId = (key.canId >> 18) & CanBitTiming::CAN_SFF_MASK;
+            const uint64_t prefix = (baseId << 20) | (0b11U << 18) | (key.canId & 0x3FFFFU); // SRR, IDE, extended ID
+            if (key.frameFormat == CAN_CEFF)
+                return {(prefix << 2) | (key.rtr ? 0b10U : 0U), 33}; // RTR, r1
+            return {(prefix << 3) | 0b010U, 34}; // RRS, FDF, res
+        }
         default:
             throw cRuntimeError("Unknown CAN frame format %d", static_cast<int>(key.frameFormat));
     }
+}
 
+} // namespace
+
+std::vector<uint8_t> CanBitTiming::buildArbitrationBits(const CanArbitrationKey& key)
+{
+    const auto field = packArbitration(key);
+    std::vector<uint8_t> bits;
+    bits.reserve(field.length);
+    appendBitsMsb(bits, field.bits, field.length);
     return bits;
 }
 
 int CanBitTiming::compareArbitrationPriority(const CanArbitrationKey& a, const CanArbitrationKey& b)
 {
-    const auto bitsA = buildArbitrationBits(a);
-    const auto bitsB = buildArbitrationBits(b);
-    const size_t n = std::min(bitsA.size(), bitsB.size());
-    for (size_t i = 0; i < n; ++i) {
-        if (bitsA[i] != bitsB[i])
-            return bitsA[i] < bitsB[i] ? -1 : 1; // 0 (dominant) wins over 1 (recessive)
-    }
-    if (bitsA.size() != bitsB.size())
-        return bitsA.size() < bitsB.size() ? -1 : 1;
-    return 0;
+    const auto left = packArbitration(a).priority();
+    const auto right = packArbitration(b).priority();
+    return (left > right) - (left < right); // Dominant zero wins.
 }
 
 int CanBitTiming::countDynamicStuffBits(const std::vector<uint8_t>& bits)

@@ -1,0 +1,108 @@
+%description:
+A full latest-value queue accepts replacements for seven arbitration keys
+with the same eleven leading identifier bits. Drain it in priority order.
+
+%file: QueueDriver.cc
+#include <array>
+#include "inet/common/packet/Packet.h"
+#include "inet/queueing/queue/PacketQueue.h"
+#include "rodas/linklayer/can/common/CanTag_m.h"
+
+using namespace inet;
+using namespace inet::can;
+
+namespace canqueuetest {
+
+class QueueDriver : public cSimpleModule
+{
+    void initialize() override
+    {
+        scheduleAt(SIMTIME_ZERO, new cMessage("fill"));
+    }
+
+    void handleMessage(cMessage *msg) override
+    {
+        delete msg;
+        auto queue = check_and_cast<queueing::PacketQueue *>(getParentModule()->getSubmodule("queue"));
+        auto input = queue->gate("in");
+        struct Key {
+            CanFrameFormat format;
+            uint32_t id;
+            bool remote;
+        };
+        // Expected priority order for a shared base identifier.
+        constexpr uint32_t base = 0x100;
+        constexpr uint32_t extended = (base << 18) | 1;
+        const std::array<Key, 7> keys = {{
+            {CAN_CBFF, base, false}, {CAN_FBFF, base, false}, {CAN_XL, base, false},
+            {CAN_CBFF, base, true}, {CAN_CEFF, extended, false},
+            {CAN_FEFF, extended, false}, {CAN_CEFF, extended, true}
+        }};
+        auto request = [](Key key, int marker) {
+            auto packet = new Packet("request", marker);
+            auto tag = packet->addTag<CanReq>();
+            tag->setFrameFormat(key.format);
+            tag->setCanId(key.id);
+            tag->setRtr(key.remote);
+            return packet;
+        };
+
+        // Distinct packet kinds identify both the key and the update generation.
+        for (int generation : {0, 1}) {
+            for (int i : {3, 5, 0, 2, 6, 1, 4}) {
+                auto packet = request(keys[i], 10 * generation + i);
+                if (!queue->canPushPacket(packet, input))
+                    throw cRuntimeError("Rejected key %d in generation %d", i, generation);
+                queue->pushPacket(packet, input);
+            }
+            if (queue->getNumPackets() != 7)
+                throw cRuntimeError("Expected seven distinct queued requests");
+            auto other = request({CAN_CEFF, extended + 1, false}, 99);
+            if (queue->canPushPacket(other, input))
+                throw cRuntimeError("Admitted a new extended identifier at capacity");
+            delete other;
+        }
+        for (int marker = 10; marker < 17; ++marker) {
+            auto packet = queue->pullPacket(queue->gate("out"));
+            if (packet->getKind() != marker)
+                throw cRuntimeError("Expected update %d, received %d", marker, packet->getKind());
+            delete packet;
+        }
+        if (!queue->isEmpty())
+            throw cRuntimeError("Unexpected extra request");
+        EV_INFO << "Latest CAN requests drained in priority order\n";
+    }
+};
+
+Define_Module(QueueDriver);
+
+} // namespace canqueuetest
+
+%file: QueueNetwork.ned
+import rodas.linklayer.can.common.CanLatestValueQueue;
+
+simple QueueDriver
+{
+    parameters:
+        @class(::canqueuetest::QueueDriver);
+}
+
+network QueueNetwork
+{
+    submodules:
+        driver: QueueDriver;
+        queue: CanLatestValueQueue {
+            parameters:
+                comparatorClass = "inet::can::CanIdPacketComparator";
+                packetCapacity = 7;
+        }
+    connections allowunconnected:
+}
+
+%inifile: omnetpp.ini
+[General]
+network = QueueNetwork
+cmdenv-express-mode = false
+
+%contains: stdout
+Latest CAN requests drained in priority order

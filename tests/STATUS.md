@@ -1,13 +1,16 @@
 # RODAS test status and quality
 
+**[Review 61](reports/black-box/61/README.md) adds six independently reviewed files covering fourteen model regressions.** They check PC5 and emergency replay, braking analysis, CAN and the SUMO backends.
+
 **[Review 60](reports/black-box/60/README.md) raises the verified count to 20 of 228 assessments.** Four new fixtures cover CanTp addressing and padding, SOME/IP-TP segmentation, session changes and error responses. The [priority list](reports/black-box/60/priorities.csv) identifies 37 partial assessments that still have pinned sources and only regression evidence.
 
-**[Reviews 45–59](reports/black-box/59/README.md) link current runs to 219 of 228 assessments.** All 232 native fixtures passed in release and debug. The [SOME/IP-TP feature map](../doc/project/evidence/protocol/someip-tp/features.md) supports Survey for that profile. Five new test files received independent reviews. The [standards assessment](reports/conformance/README.md) distinguishes the seven unresolved test claims from open requirements across protocol roles. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
+[Reviews 45–59](reports/black-box/59/README.md) linked 219 of 228 assessments to runs on that snapshot. All 232 native fixtures in that series passed in release and debug. The [SOME/IP-TP feature map](../doc/project/evidence/protocol/someip-tp/features.md) supports Survey for that profile. The [standards assessment](reports/conformance/README.md) distinguishes the seven unresolved test claims from open requirements across protocol roles. Use the [file inventory](#file-inventory) to find a test, then filter the [claim register](quality/claims.csv) by its repository path to see what the test observes, the source of each expectation and the limits of the evidence.
 
 ## Execution evidence
 
 | Scope | Recorded result | What it covers |
 | --- | --- | --- |
+| [Replay, braking and CAN, 31 December 2026](reports/black-box/61/README.md) | All six new files passed. | Two CAN fixtures in release, seven Python test methods including the Node.js replay harness and ten SUMO runs. |
 | [Standards review 60, 31 December 2026](reports/black-box/60/README.md) | [Eight native invocations and two release scenario checks](reports/black-box/60/executions.csv) passed. | [Mixed addressing](protocol/isotp/CanTpMixedPadding.test), [response sizes](unit/SomeIpTpPartition_1.test), [session replacement](unit/SomeIpTpSession_1.test), [return codes](unit/SomeIpTpReturnCode_1.test) and CAM timestamps. |
 | [Review 45 follow-up after 6d6ffe09](reports/black-box/45/6d6ffe09/README.md) | 292 affected invocations passed. | CAN sampling and CPM processing changed after the original review. |
 | [Standards reviews 45–59, 31 December 2026](reports/black-box/59/README.md) | [525 passing invocations](reports/black-box/45/executions.csv) across 288 files. | [Descending responses](reports/black-box/49/README.md), [receiver clocks](reports/black-box/50/README.md), [repeated WAIT sequences](reports/black-box/51/README.md), [location expiry](reports/black-box/56/README.md) and [sampling phase](reports/black-box/58/README.md). |
@@ -76,16 +79,16 @@ The five earlier weak CAN claims were either strengthened or narrowed. In partic
 
 ## Quality by test file
 
-**139 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
+**145 files** have a [recorded review](quality/reviews.csv). The remaining **206** match the [initial baseline](quality/baseline.sha256).
 
 | Classification | Files | Claims |
 | --- | ---: | ---: |
 | Supported | 40 | 350 |
-| Regression | 206 | 951 |
+| Regression | 212 | 965 |
 | Mixed | 92 | — |
 | Weak | 0 | 0 |
 | Unresolved | 7 | 7 |
-| **Total** | **345** | **1308** |
+| **Total** | **351** | **1322** |
 
 ## Open claims
 
@@ -156,7 +159,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`examples/automotive/management`](#examplesautomotivemanagement) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [`examples/automotive/merge`](#examplesautomotivemerge) | 1 | 0 | 0 | 1 | 0 | 0 |
 | [`examples/automotive/perception`](#examplesautomotiveperception) | 3 | 0 | 3 | 0 | 0 | 0 |
-| [`examples/automotive/platform`](#examplesautomotiveplatform) | 5 | 0 | 4 | 1 | 0 | 0 |
+| [`examples/automotive/platform`](#examplesautomotiveplatform) | 6 | 0 | 5 | 1 | 0 | 0 |
 | [`examples/automotive/policing`](#examplesautomotivepolicing) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/readiness`](#examplesautomotivereadiness) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`examples/automotive/reconnect`](#examplesautomotivereconnect) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -175,12 +178,12 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [`showcases/wireless/itsg5/replay`](#showcaseswirelessitsg5replay) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`showcases/wireless/itsg5/salzburg`](#showcaseswirelessitsg5salzburg) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests`](#tests) | 1 | 0 | 1 | 0 | 0 | 0 |
-| [`tests/misc/automotive`](#testsmiscautomotive) | 9 | 0 | 9 | 0 | 0 | 0 |
-| [`tests/misc/cellular`](#testsmisccellular) | 9 | 1 | 7 | 1 | 0 | 0 |
+| [`tests/misc/automotive`](#testsmiscautomotive) | 10 | 0 | 10 | 0 | 0 | 0 |
+| [`tests/misc/cellular`](#testsmisccellular) | 10 | 1 | 8 | 1 | 0 | 0 |
 | [`tests/misc/featurestate`](#testsmiscfeaturestate) | 1 | 0 | 1 | 0 | 0 | 0 |
 | [`tests/misc/someip`](#testsmiscsomeip) | 2 | 1 | 0 | 1 | 0 | 0 |
-| [`tests/misc/sumo`](#testsmiscsumo) | 31 | 0 | 30 | 1 | 0 | 0 |
-| [`tests/module`](#testsmodule) | 22 | 0 | 21 | 1 | 0 | 0 |
+| [`tests/misc/sumo`](#testsmiscsumo) | 32 | 0 | 31 | 1 | 0 | 0 |
+| [`tests/module`](#testsmodule) | 24 | 0 | 23 | 1 | 0 | 0 |
 | [`tests/protocol/can`](#testsprotocolcan) | 42 | 5 | 9 | 28 | 0 | 0 |
 | [`tests/protocol/flexray`](#testsprotocolflexray) | 70 | 28 | 28 | 14 | 0 | 0 |
 | [`tests/protocol/isotp`](#testsprotocolisotp) | 15 | 2 | 8 | 3 | 0 | 2 |
@@ -339,6 +342,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [check_sink.py](../examples/automotive/platform/check_sink.py) | Baseline | Regression | 0 | 4 | 0 | Stopped and crashed actuator |
 | [check_visualization.py](../examples/automotive/platform/check_visualization.py) | Baseline | Regression | 0 | 2 | 0 | Paired configuration |
 | [test_experiments.py](../examples/automotive/platform/test_experiments.py) | Baseline | Regression | 0 | 4 | 0 | Inventory and declared table paths |
+| [test_risk_analysis.py](../examples/automotive/platform/test_risk_analysis.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | For four synthetic matched episodes, the sensitivity table agrees with direct replay for the initial draw and the contact summaries over 500 redraws at all five radii and both estimated-capability policies. |
 
 ### `examples/automotive/policing`
 
@@ -471,6 +475,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [check_tsn27.py](misc/automotive/check_tsn27.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | 64 end-station filters and SDU boundary |
 | [check_tsn29.py](misc/automotive/check_tsn29.py) | gpt-6.2-sol | Regression | 0 | 5 | 0 | Bidirectional VLAN admission for untagged, priority tagged, and VLAN 10 frames |
 | [check_tsn_boundaries.py](misc/automotive/check_tsn_boundaries.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Measure primary receipt expiry after three updates with two timeout counts and check recovery |
+| [test_emergency_replay.py](misc/automotive/test_emergency_replay.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | At three seek times the replay controls show the most recent speed, visibility and queue depth and count non-null acceptances through the selected time. |
 
 ### `tests/misc/cellular`
 
@@ -485,6 +490,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [check_pc5_messages.py](misc/cellular/check_pc5_messages.py) | gpt-6.2-sol | Supported | 1 | 0 | 0 | Bounded PC5-S request accept and reject bytes |
 | [check_sidelink.py](misc/cellular/check_sidelink.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Priority-dependent candidates and slot clocks |
 | [check_window.py](misc/cellular/check_window.py) | gpt-6.2-sol | Regression | 0 | 2 | 0 | Compare the slot 810 selection windows and reset decisions |
+| [test_pc5_replay.py](misc/cellular/test_pc5_replay.py) | gpt-6.2-sol | Regression | 0 | 3 | 0 | Project control reports from overlapping half-open sensing windows in input order, including repeated slots. |
 
 ### `tests/misc/featurestate`
 
@@ -532,6 +538,7 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | [SumoVehicleGeometry.test](misc/sumo/SumoVehicleGeometry.test) | Baseline | Regression | 0 | 2 | 0 | A fixed 5.9 GHz path is obstructed only during the sampled truck crossing |
 | [check-followup-showcases.py](misc/sumo/check-followup-showcases.py) | Baseline | Regression | 0 | 20 | 0 | Vehicle marker invariance |
 | [check-intersections.py](misc/sumo/check-intersections.py) | Baseline | Regression | 0 | 9 | 0 | Trip coverage |
+| [check-showcase-backends.py](misc/sumo/check-showcase-backends.py) | gpt-6.1-terra | Regression | 0 | 2 | 0 | In the basic showcase General run 0 the default records embedded SUMO and the override records TraCI. Both record one reception from below at the follower MAC. |
 | [check-showcase.py](misc/sumo/check-showcase.py) | Baseline | Regression | 0 | 4 | 0 | Traffic tick and identity coverage with mobility pose fidelity |
 | [test_buildings.py](misc/sumo/test_buildings.py) | Baseline | Regression | 0 | 3 | 0 | Selected footprint |
 
@@ -540,6 +547,8 @@ The example column highlights one claim. The counts cover all claims in the [reg
 | Test | Review | Classification | Supported | Regression | Open | Example claim |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | [AutomotiveBusCanvasVisualizer_1.test](module/AutomotiveBusCanvasVisualizer_1.test) | Baseline | Regression | 0 | 2 | 0 | LIN panel switches with displayBus and reports the synthetic header and missing response |
+| [CanLatestValueQueue_1.test](module/CanLatestValueQueue_1.test) | gpt-6.1-terra | Regression | 0 | 2 | 0 | At packet capacity seven a latest-value queue accepts a second generation of seven mixed CAN arbitration keys and refuses an eighth extended identifier. |
+| [CanReceiverClockGroups_1.test](module/CanReceiverClockGroups_1.test) | gpt-6.2-sol | Regression | 0 | 2 | 0 | On one bus with three interleaved timing configurations, matching MACs report both identifiers from the PHY, nominally mismatched MACs report neither and data-rate mismatched MACs report only the Classical identifier. |
 | [FlexRayApplicationEvents_1.test](module/FlexRayApplicationEvents_1.test) | Baseline | Regression | 0 | 5 | 0 | All selected AB pairs after integration arrive exactly once |
 | [FlexRayApplicationMessageIdentity_1.test](module/FlexRayApplicationMessageIdentity_1.test) | gpt-6.2-sol | Regression | 0 | 4 | 0 | Sequence overflow at maximum plus one |
 | [FlexRayBufferRecording_1.test](module/FlexRayBufferRecording_1.test) | Baseline | Regression | 0 | 2 | 0 | Complete buffer TSV sequence |

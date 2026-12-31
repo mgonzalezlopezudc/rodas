@@ -2,6 +2,7 @@
 """Recalculate the pool, candidate sets and data-link outcomes in a Mode 2 log."""
 
 import argparse
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from math import isclose, log10, pi
 from pathlib import Path
@@ -53,6 +54,13 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def in_sensing_window(entries, window):
+    """Select by physical slot, then restore log order using the second field."""
+    first = bisect_left(entries, (window.start,))
+    last = bisect_left(entries, (window.stop,))
+    return sorted(entries[first:last], key=lambda item: item[1])
+
+
 def verify_pool(events, args, offsets):
     cycle_slots = CYCLE_SLOTS << args.numerology
     offset_indices = {offset: index for index, offset in enumerate(offsets)}
@@ -93,10 +101,24 @@ def verify_pool(events, args, offsets):
     monitored = defaultdict(list)
     missed = defaultdict(list)
     for occurrence, _ in events["unmonitored"]:
-        missed[occurrence["station"]].append(integer(occurrence, "physical"))
+        slots = missed[occurrence["station"]]
+        slots.append((integer(occurrence, "physical"), len(slots)))
+    for slots in missed.values():
+        slots.sort()
     for received, _ in events["receive"]:
         if integer(received, "control") and integer(received, "attempt") == 0:
             monitored[received["rx"]].append(received)
+
+    # Decode the physical slot only for stations that perform a selection.
+    reports_by_slot = {}
+
+    def sensed_reports(station, sensing):
+        if station not in reports_by_slot:
+            reports_by_slot[station] = sorted(
+                (integer(report, "physical"), position, report)
+                for position, report in enumerate(monitored[station])
+            )
+        return in_sensing_window(reports_by_slot[station], sensing)
 
     for result, resources in events["filter"]:
         horizon = range(integer(result, "windowStart"), integer(result, "windowEnd") + 1)
@@ -107,17 +129,15 @@ def verify_pool(events, args, offsets):
             for subchannel in range(integer(pool, "subchannels"))
         )
         sensing = range(integer(result, "senseStart"), integer(result, "senseEnd"))
+        window_misses = in_sensing_window(missed[result["tx"]], sensing)
         own_misses = {
             physical(logical(slot) + period)
             for period in set(periods.values())
-            for slot in missed[result["tx"]]
-            if slot in sensing and not integer(result, "reevaluation")
+            for slot, _ in window_misses
+            if not integer(result, "reevaluation")
         }
         overlap = []
-        for observed in monitored[result["tx"]]:
-            seen_slot = integer(observed, "physical")
-            if seen_slot not in sensing:
-                continue
+        for seen_slot, _, observed in sensed_reports(result["tx"], sensing):
             for repeat in range(integer(result, "repetitions")):
                 first_slot = logical(seen_slot) + periods[observed["tx"]] - repeat * periods[result["tx"]]
                 if first_slot >= 0:
@@ -153,8 +173,11 @@ def verify_links(events, attempts, args):
     combined = defaultdict(float)
     expected_feedback = {}
     by_resource = defaultdict(list)
+    data_tx_by_slot = defaultdict(set)
     for attempt in attempts.values():
         by_resource[attempt["physical"], attempt["subchannel"]].append(attempt)
+        if feedback:
+            data_tx_by_slot[attempt["physical"]].add(attempt["tx"])
 
     def milliwatts(dbm):
         return 10 ** (dbm / 10)
@@ -212,23 +235,25 @@ def verify_links(events, attempts, args):
                 expected_delivery[attempt["tree"], receiver] += 1
 
     require(delivered == expected_delivery, "application deliveries differ from reference decode")
+    feedback_by_slot = defaultdict(list)
     for index, event in feedback.items():
-        data_tx = {attempt["tx"] for attempt in attempts.values() if attempt["physical"] == event["physical"]}
+        feedback_by_slot[event["physical"]].append((index, event))
+
+    for index, event in feedback.items():
+        data_tx = data_tx_by_slot[event["physical"]]
         sent = -1 if event["tx"] in data_tx else expected_feedback[index]
         require(sent == integer(event, "sent"), f"{index} transmitted HARQ response differs")
         cochannel = [
             other
-            for other_index, other in feedback.items()
+            for other_index, other in feedback_by_slot[event["physical"]]
             if other_index != index
-            and other["physical"] == event["physical"]
             and other["tx"] != event["rx"]
             and attempts[index]["subchannel"] == attempts[other_index]["subchannel"]
             and integer(other, "sent") != -1
         ]
         distances = {
             frozenset((other["tx"], other["rx"])): float(other["distanceM"])
-            for other in feedback.values()
-            if other["physical"] == event["physical"]
+            for _, other in feedback_by_slot[event["physical"]]
         }
         links = [frozenset((other["tx"], event["rx"])) for other in cochannel]
         if all(link in distances for link in links):
