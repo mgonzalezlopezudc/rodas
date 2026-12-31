@@ -1,0 +1,114 @@
+%description:
+
+ISO 11898-1:2024 Clauses 6.6.10.2, 6.6.10.6 and 6.6.17.3–4.
+Two nodes start CBFF frames with identifier 0x555 together. The
+dominant RTR of the data frame wins over the recessive RTR of the
+remote frame. The losing node receives and acknowledges the data
+frame, then re-arbitrates its remote frame, which its peer receives
+and acknowledges.
+
+%includes:
+#include "ProtocolTest.h"
+#include "CanPhaseObserver.h"
+#include "rodas/linklayer/can/common/CanFrameHeader_m.h"
+
+%global:
+
+using namespace inet;
+using namespace inet::can;
+using namespace inet::protocoltest;
+
+Define_ProtocolTestProgram()
+{
+    auto isFrame = [](bool remote) {
+        return [remote](const MatchContext& c) {
+            auto h = c.event.packet->peekAtFront<CanFrameHeader>();
+            return h->getCanId() == 0x555 && h->getFrameFormat() == CAN_CBFF &&
+                h->getRtr() == remote && h->getDlc() == 1 &&
+                c.event.packet->getDataLength() == h->getChunkLength() + B(remote ? 0 : 1);
+        };
+    };
+    auto receiver = [](const char *mac) {
+        return on(mac).signal("packetReceivedFromLower");
+    };
+    auto completes = [](const char *mac) {
+        return on(mac).signal("canTransmissionConfirmed");
+    };
+    auto starter = [](int port) {
+        return on("bus").signal("frameStarter").filterValue(port);
+    };
+    auto ack = [](int port) {
+        return on("bus").signal("canAckContributor").filterValue(port);
+    };
+    auto loss = on("requester.can[0].mac").signal("canArbitrationLost");
+    return ProtocolTest("iso11898_remote_arbitration")
+        // SOF and 0x555 alternate, so the first difference is the unstuffed
+        // RTR at index 12. The negative sign identifies the recessive port 0.
+        .meanwhile(exactlyTimes(1, on("bus").signal("firstDifference").filterValue(-12)
+            .filterEvent([](const MatchContext& c) { return c.event.time == SimTime(1, SIMTIME_MS); }).within(0.003)))
+        .meanwhile(exactlyTimes(1, starter(1).within(0.003)))
+        .meanwhile(exactlyTimes(1, starter(0).within(0.003)))
+        .meanwhile(exactlyTimes(1, loss.within(0.003)))
+        .meanwhile(never(on("producer.can[0].mac").signal("canArbitrationLost").within(0.003)))
+        .meanwhile(exactlyTimes(1, ack(0).within(0.003)))
+        .meanwhile(exactlyTimes(1, ack(1).within(0.003)))
+        .meanwhile(exactlyTimes(1, receiver("requester.can[0].mac").within(0.003)))
+        .meanwhile(exactlyTimes(1, receiver("producer.can[0].mac").within(0.003)))
+        .meanwhile(exactlyTimes(1, completes("requester.can[0].mac").within(0.003)))
+        .meanwhile(exactlyTimes(1, completes("producer.can[0].mac").within(0.003)))
+        .meanwhile(never(on("requester.can[0].mac").signal("canTecChanged").within(0.003)))
+        .meanwhile(never(on("producer.can[0].mac").signal("canTecChanged").within(0.003)))
+        .once(starter(1).within(0.003))
+        .once(loss.filterEvent([](const MatchContext& c) {
+            return c.event.time == SimTime(1024, SIMTIME_US);
+        }).describe("remote sender loses at the RTR bit").within(0.002))
+        .once(ack(0).describe("arbitration loser acknowledges the data frame").within(0.002))
+        .once(receiver("requester.can[0].mac").filterEvent(isFrame(false)).within(0.002))
+        .once(starter(0).describe("remote sender re-arbitrates").within(0.002))
+        .once(ack(1).within(0.002))
+        .once(receiver("producer.can[0].mac").filterEvent(isFrame(true)).within(0.002));
+}
+
+%activity:
+EV << "iso11898_remote_arbitration compiled\n";
+
+%file: test.ned
+
+import rodas.node.can.CanNode;
+import rodas.protocoltest.RodasProtocolTester;
+
+network CanRemoteArbitrationNet
+{
+    submodules:
+        protocolTester: RodasProtocolTester;
+        bus: CanPhaseObserver;
+        requester: CanNode;
+        producer: CanNode;
+    connections:
+        requester.cang[0] <--> bus.port++;
+        producer.cang[0] <--> bus.port++;
+}
+
+%inifile: omnetpp.ini
+
+[General]
+network = CanRemoteArbitrationNet
+sim-time-limit = 4ms
+seed-set = 0
+
+*.bus.enableAckTiming = true
+*.bus.reportArbitrationLossAtBitTime = true
+*.bus.nominalBitrate = 500kbps
+*.*.can[0].bitrate = 500kbps
+*.requester.app[0].rtr = true
+*.requester.app[0].dlc = 1
+*.producer.app[0].payloadLength = 1B
+*.producer.app[0].fillByte = 0x55
+*.*.numApps = 1
+*.*.app[0].frameFormat = "cbff"
+*.*.app[0].canId = 0x555
+*.*.app[0].startTime = 1ms
+*.*.app[0].sendCount = 1
+
+%contains: stdout
+PROTOCOLTEST iso11898_remote_arbitration: PASS

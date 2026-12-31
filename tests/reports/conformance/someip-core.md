@@ -1,5 +1,7 @@
 # SOME/IP-TP Core readiness
 
+**[Review 64](../black-box/64/README.md) records Core for the declared roles.** The audit below preserves the earlier evidence boundary.
+
 [Review 63](../black-box/63/README.md) follows this baseline audit. It resolves
 the final span limit, exercises the nine response sizes over UDP, checks
 five matching fields and compares complete protected notifications at two

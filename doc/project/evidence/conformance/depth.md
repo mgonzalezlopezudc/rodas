@@ -14,13 +14,13 @@ Consult the [source gaps](status.md#source-gaps) before qualifying a new pass.
 
 ## Assessment priorities
 
-The [targets](depth.csv) apply to the roles below. The [cross-protocol review](../../../../tests/reports/black-box/59/README.md)
-records one Survey and the reasons five levels remain undeclared. Other profiles have no assigned target.
+The [targets](depth.csv) apply to the roles below. Since the [earlier assessment](../../../../tests/reports/black-box/59/README.md),
+SOME/IP-TP has reached Core and FlexRay TT-D has reached Survey. Other profiles have no assigned target.
 
 ### SOME/IP-TP
 
 The [feature map](../protocol/someip-tp/features.md) traces all 36 transport
-rows and their active claims. Survey applies to that scope. Consult the [AUTOSAR FO R22-11 transport register](../../../../tests/reports/conformance/someip.csv).
+rows and their active claims. [Core](../../../../tests/reports/black-box/64/README.md) covers the codec, assembler, UDP response harness and production wheel notifications. Session allocation applies to the wheel publisher. The library covers concurrent peers and multiple message IDs. Consult the [AUTOSAR FO R22-11 transport register](../../../../tests/reports/conformance/someip.csv).
 The Edge target covers the UDP sender and receiver in §4.2.1.4 and the
 referenced message types. Compare serialized bytes around segment boundaries
 and check that the configured policy controls segmentation. At the receiver,
@@ -29,7 +29,7 @@ Keep configurable conflict cancellation separate from default behavior.
 
 ### ISO-TP
 
-Before qualifying the [Classical and FD transfers](../standard/iso/15765-2-2024/requirements.csv),
+The [15-fixture replay](../../../../tests/reports/black-box/67/README.md) keeps simulator timing separate from the open ISO requirements. Before qualifying the [Classical and FD transfers](../standard/iso/15765-2-2024/requirements.csv),
 obtain the complete 2024 edition. Resolve extended addressing and padding,
 then exercise length transitions, Flow Control, wrong sequence numbers and
 timeouts in both directions. Exclude experimental XL transport and keep the
@@ -37,14 +37,14 @@ AUTOSAR CanTp subset separate.
 
 ### CAN
 
-For [ISO 11898-1:2024](../standard/iso/11898-1-2024/requirements.csv),
+The [remote arbitration review](../../../../tests/reports/black-box/65/README.md) covers equal base identifiers. For [ISO 11898-1:2024](../standard/iso/11898-1-2024/requirements.csv),
 compare base and extended frame encodings and controller decisions during
 arbitration, error confinement and restart. Inject errors on one receiver
 while observing the others. Exclude CAN XL, FD Light and electrical limits.
 
 ### FlexRay
 
-Use the [TT-D catalog](../standard/flexray/protocol-3.0.1/catalog.md) to
+[Survey](../../../../tests/reports/black-box/68/README.md) maps 72 startup and correction claims, including accelerated model controls. Use the [TT-D catalog](../standard/flexray/protocol-3.0.1/catalog.md) to
 trace startup and synchronization through channel loss and recovery.
 For Dynamics, specify clock tolerances and sampling instants before
 measuring correction across cycles. Electrical qualification remains separate.

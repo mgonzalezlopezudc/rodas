@@ -1,0 +1,237 @@
+%description:
+Erase the second coordinator beacon on the receive branch of participant 1.
+Both participants offer one frame during the missed beacon. Observe actual PHY
+transmissions and opportunity IDs through the next beacon and subsequent cycle.
+
+%file: BeaconRecovery.cc
+#include <algorithm>
+#include <array>
+#include <vector>
+
+#include <omnetpp.h>
+#include "inet/physicallayer/wired/ethernet/EthernetPlca.h"
+
+using namespace omnetpp;
+using namespace inet::physicallayer;
+
+class SecondBeaconLoss : public cDatarateChannel
+{
+    int beacons = 0;
+    int64_t lostTransmission = -1;
+
+    Result processMessage(cMessage *message, const SendOptions& options, simtime_t time) override
+    {
+        auto signal = check_and_cast<EthernetSignalBase *>(message);
+        if (signal->getKind() == BEACON && !signal->isUpdate() && ++beacons == 2)
+            lostTransmission = signal->getTransmissionId();
+        if (lostTransmission != -1 && signal->getTransmissionId() == lostTransmission) {
+            Result dropped;
+            dropped.discard = true;
+            return dropped;
+        }
+        return cDatarateChannel::processMessage(message, options, time);
+    }
+};
+Define_Channel(SecondBeaconLoss);
+
+class BeaconRecoveryProbe : public cSimpleModule, public cListener
+{
+    struct Transmission {
+        simtime_t time;
+        int kind;
+        int opportunity;
+    };
+    struct Participant {
+        cModule *phy = nullptr;
+        cModule *plca = nullptr;
+        cModule *appIo = nullptr;
+        int currentId = -1;
+        std::vector<std::pair<simtime_t, int>> ids;
+        std::vector<simtime_t> receivedBeacons;
+        std::vector<simtime_t> offeredFrames;
+        std::vector<Transmission> transmissions;
+    };
+
+    std::array<Participant, 2> participants;
+    std::vector<simtime_t> sentBeacons;
+    cModule *coordinatorPhy = nullptr;
+    simtime_t firstAffectedHold = -1;
+    const simsignal_t dataState = registerSignal("dataStateChanged");
+    const simsignal_t idSignal = registerSignal("curID");
+    const simsignal_t receiveStart = registerSignal("receptionStarted");
+    const simsignal_t transmitStart = registerSignal("transmissionStarted");
+    const simsignal_t packetSent = registerSignal("packetSent");
+
+    void initialize() override
+    {
+        auto network = getParentModule();
+        coordinatorPhy = network->getModuleByPath("coordinator.eth[0].phy");
+        coordinatorPhy->subscribe(transmitStart, this);
+        for (int i = 0; i < 2; ++i) {
+            auto host = network->getSubmodule("participant", i);
+            auto& tap = participants[i];
+            tap.phy = host->getModuleByPath(".eth[0].phy");
+            tap.plca = host->getModuleByPath(".eth[0].plca");
+            tap.appIo = host->getModuleByPath(".app[0].io");
+            tap.phy->subscribe(receiveStart, this);
+            tap.phy->subscribe(transmitStart, this);
+            tap.plca->subscribe(idSignal, this);
+            tap.appIo->subscribe(packetSent, this);
+        }
+        participants[0].plca->subscribe(dataState, this);
+    }
+
+    void receiveSignal(cComponent *source, simsignal_t signal, intval_t value, cObject *) override
+    {
+        if (signal == dataState) {
+            if (value == EthernetPlca::DS_HOLD && firstAffectedHold < SIMTIME_ZERO)
+                firstAffectedHold = simTime();
+            return;
+        }
+        for (auto& tap : participants) {
+            if (source == tap.plca) {
+                tap.currentId = value;
+                tap.ids.emplace_back(simTime(), value);
+            }
+        }
+    }
+
+    void receiveSignal(cComponent *source, simsignal_t signal, cObject *value, cObject *) override
+    {
+        if (source == coordinatorPhy) {
+            if (check_and_cast<EthernetSignalBase *>(value)->getKind() == BEACON)
+                sentBeacons.push_back(simTime());
+            return;
+        }
+        for (auto& tap : participants) {
+            if (source == tap.appIo)
+                tap.offeredFrames.push_back(simTime());
+            if (source == tap.phy) {
+                int kind = check_and_cast<EthernetSignalBase *>(value)->getKind();
+                if (signal == receiveStart && kind == BEACON)
+                    tap.receivedBeacons.push_back(simTime());
+                if (signal == transmitStart)
+                    tap.transmissions.push_back({simTime(), kind, tap.currentId});
+            }
+        }
+    }
+
+    void require(bool condition, const char *description)
+    {
+        if (!condition)
+            throw cRuntimeError("%s", description);
+    }
+
+    void checkFrame(const Participant& tap, int nodeId, simtime_t from, simtime_t until)
+    {
+        require(tap.transmissions.size() == 2, "Expected exactly one COMMIT and one data transmission per participant");
+        const auto& commit = tap.transmissions[0];
+        const auto& data = tap.transmissions[1];
+        require(commit.kind == COMMIT && data.kind == DATA && from < commit.time &&
+                commit.time <= data.time && data.time < until &&
+                commit.opportunity == nodeId && data.opportunity == nodeId,
+                "COMMIT and data must use the participant's own opportunity in the expected cycle");
+    }
+
+    using cListener::finish;
+
+    void finish() override
+    {
+        require(sentBeacons.size() >= 4, "Expected at least four coordinator beacons");
+        // Both receiver paths cover 1.5 m at 2e8 m/s.
+        auto arrivals = sentBeacons;
+        for (auto& arrival : arrivals)
+            arrival += SimTime(7500, SIMTIME_PS);
+        const auto missed = arrivals[1];
+        const auto recovered = arrivals[2];
+        const auto nextCycle = arrivals[3];
+        const auto& affected = participants[0];
+        const auto& peer = participants[1];
+        require(peer.receivedBeacons == arrivals, "The unaffected peer must receive every coordinator beacon");
+        arrivals.erase(arrivals.begin() + 1);
+        require(affected.receivedBeacons == arrivals, "Participant 1 must miss only the second beacon");
+        for (const auto& tap : participants)
+            require(tap.offeredFrames.size() == 1 && missed < tap.offeredFrames.front() &&
+                    tap.offeredFrames.front() < missed + SimTime(2, SIMTIME_US),
+                    "Expected one offered frame per participant during the second beacon");
+
+        auto peerIdOne = std::find_if(peer.ids.begin(), peer.ids.end(), [missed, recovered](const auto& sample) {
+            return missed < sample.first && sample.first < recovered && sample.second == 1;
+        });
+        require(peerIdOne != peer.ids.end() && affected.offeredFrames.front() <= firstAffectedHold &&
+                firstAffectedHold < peerIdOne->first,
+                "The affected frame must enter PLCA's hold state before the healthy view of opportunity 1");
+
+        bool reachedPastLastId = false;
+        int recoveryResets = 0;
+        simtime_t resetTime;
+        for (const auto& [time, id] : affected.ids) {
+            if (missed <= time && time < recovered) {
+                require(id != 0 && id != 1, "The affected participant must not restart the cycle or reuse ID 1 after the lost beacon");
+                reachedPastLastId |= id > 2;
+            }
+            if (recovered <= time && time < nextCycle && id == 0) {
+                ++recoveryResets;
+                resetTime = time;
+            }
+        }
+        require(reachedPastLastId, "Expected ID progression beyond the configured opportunities after the loss");
+        require(recoveryResets == 1, "Expected one reset to opportunity 0 after the next beacon");
+        checkFrame(peer, 2, missed, recovered);
+        checkFrame(affected, 1, resetTime, nextCycle);
+        EV << "PLCA single-beacon loss and recovery verified\n";
+        EV << "Missed beacon arrival would have been at " << missed
+           << ", peer COMMIT at " << peer.transmissions[0].time
+           << ", recovery beacon arrival at " << recovered
+           << ", recovered COMMIT at " << affected.transmissions[0].time << "\n";
+    }
+};
+Define_Module(BeaconRecoveryProbe);
+
+%file: test.ned
+import inet.node.ethernet.EthernetMultidropLink;
+import inet.node.ethernet.EthernetPlcaHost;
+import inet.physicallayer.wired.common.WireJunction;
+
+channel DropSecondBeacon extends EthernetMultidropLink
+{
+    @class(::SecondBeaconLoss);
+}
+
+simple BeaconRecoveryProbe
+{
+    @class(::BeaconRecoveryProbe);
+}
+
+network BeaconRecoveryNetwork
+{
+    submodules:
+        coordinator: EthernetPlcaHost;
+        participant[2]: EthernetPlcaHost;
+        bus: WireJunction;
+        probe: BeaconRecoveryProbe;
+    connections:
+        coordinator.ethg++ <--> EthernetMultidropLink { length = 1m; } <--> bus.port++;
+        bus.port$o++ --> DropSecondBeacon { length = 50cm; } --> participant[0].ethg$i++;
+        participant[0].ethg$o[0] --> EthernetMultidropLink { length = 50cm; } --> bus.port$i[1];
+        bus.port++ <--> EthernetMultidropLink { length = 50cm; } <--> participant[1].ethg++;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = BeaconRecoveryNetwork
+sim-time-limit = 200us
+*.*.eth[0].plca.plca_node_count = 3
+*.coordinator.eth[0].plca.local_nodeID = 0
+*.participant[0].eth[0].plca.local_nodeID = 1
+*.participant[1].eth[0].plca.local_nodeID = 2
+*.participant[*].numApps = 1
+*.participant[*].app[0].typename = "EthernetSourceApp"
+*.participant[*].app[0].io.interface = "eth0"
+*.participant[*].app[0].io.remoteAddress = "coordinator"
+*.participant[*].app[0].source.packetLength = 8B
+*.participant[*].app[0].source.initialProductionOffset = 12us
+*.participant[*].app[0].source.productionInterval = 1s
+
+%contains: stdout
+PLCA single-beacon loss and recovery verified

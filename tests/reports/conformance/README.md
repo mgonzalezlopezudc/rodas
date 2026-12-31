@@ -1,8 +1,11 @@
 # RODAS standards assessment
 
-**[Review 63](../black-box/63/README.md) verifies six more SOME/IP-TP conditions.** The register now has 26 verified and 163 partial assessments.
+**[SOME/IP-TP reached Core](../black-box/64/README.md) and [FlexRay TT-D reached Survey](../black-box/68/README.md).** The register now has 29 verified and 160 partial assessments across 228 rows.
+[CAN arbitration](../black-box/65/README.md) and [PLCA recovery](../black-box/66/README.md) have new fixtures. The [ISO-TP replay](../black-box/67/README.md) leaves the source-dependent verdicts open.
 
-The [SOME/IP-TP Core audit](someip-core.md) identifies the mandatory UDP and receiver checks still needed beyond Survey.
+**[Review 63](../black-box/63/README.md) verifies six more SOME/IP-TP conditions.** That snapshot had 26 verified and 163 partial assessments.
+
+The [SOME/IP-TP Core audit](someip-core.md) records the gaps that led to Reviews 63 and 64.
 
 [Review 62](../black-box/62/README.md) adds direct evidence for PLCA coordinator status. The assessment remains partial because live PHY control and management access are still open.
 
@@ -18,7 +21,7 @@ The [Review 45 follow-up](../black-box/45/6d6ffe09/README.md) refreshes
 
 **[Reviews 45–59](../black-box/59/README.md) link 219 of 228 assessments to fresh executions.**
 [Descending gap controls](../black-box/49/README.md) bring the number of verified conditions to 15.
-The [profile summary](../../../doc/project/evidence/conformance/status.md) records Survey for
+The [profile summary](../../../doc/project/evidence/conformance/status.md) recorded Survey for
 SOME/IP-TP and leaves five achieved levels undeclared. Use the
 [feature inventory](../black-box/46/README.md) to trace a claim to its role,
 then consult the [source decisions](../black-box/47/README.md) before interpreting a passing run.

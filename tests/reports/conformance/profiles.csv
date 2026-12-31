@@ -1,6 +1,6 @@
 profile,source,locator,role,behavior,implementation,claims,remaining_check,status
 CAN,iso-11898-1-2024,6.6.14,receiver,Acceptance filtering and ACK,src/rodas/linklayer/can/mac/CanMac.cc,can-013,Contrast listen-only mode with rejection by the filter,partial
-CAN,iso-11898-1-2024,6.6.17.4,contender,Withdraw at the contested recessive bit,src/rodas/linklayer/can/mac/CanMac.cc,can-016 can-N01,Trace the same losing bid through retry under mixed identifier widths,partial
+CAN,iso-11898-1-2024,6.6.17.4,contender,Withdraw at the contested recessive bit,src/rodas/linklayer/can/mac/CanMac.cc,can-016 can-N01 can-R65A can-R65B,Trace the same losing bid through retry under mixed identifier widths,partial
 CAN,iso-11898-1-2024,6.6.10.6,transmitter,Identical co-winners and missing ACK,src/rodas/linklayer/can/mac/CanMac.cc,can-018 can-017,Inject a third node with a single damaged reception,partial
 ISO-TP,ISO 15765-2:2024,9.6.2,sender,FD Single Frame length escape,src/rodas/transportlayer/isotp/IsoTp.cc,mixed-011,Exercise both sides of each data length transition,partial
 ISO-TP,ISO 15765-2:2024,9.6.2.2,receiver,Reject an SF declaring more bytes than available,src/rodas/transportlayer/isotp/IsoTp.cc,isotp-short isotp-short-profile isotp-fd-ranges,Check mixed addressing and further interior lengths,partial

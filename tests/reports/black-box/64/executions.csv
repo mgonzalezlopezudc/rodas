@@ -1,0 +1,5 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/misc/someip/check_reordered.py,8d17daa720c0303633eecca6027c7273ae3ac42c00953b6a8ba488b31225de0b,0,inet launcher codec wheel vectors,python3 tests/misc/someip/check_reordered.py --mode release
+release,tests/unit/SomeIpTpIdentity_1.test,44cce0eda841de9c00b7c8c4151ba61c37b2e17d7502fbfc84a69e3835391e20,0,inet native codec,MODE=release tests/run-test tests/unit/SomeIpTpIdentity_1.test
+debug,tests/misc/someip/check_reordered.py,8d17daa720c0303633eecca6027c7273ae3ac42c00953b6a8ba488b31225de0b,0,inet launcher codec wheel vectors,python3 tests/misc/someip/check_reordered.py --mode debug
+debug,tests/unit/SomeIpTpIdentity_1.test,44cce0eda841de9c00b7c8c4151ba61c37b2e17d7502fbfc84a69e3835391e20,0,inet native codec,MODE=debug tests/run-test tests/unit/SomeIpTpIdentity_1.test

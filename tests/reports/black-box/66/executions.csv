@@ -1,0 +1,5 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/module/PlcaBeaconRecovery.test,b5bba602aa7091e70346c5dcc5a333e97f257e1de3904be637176e350144f752,0,inet native plca,MODE=release tests/run-test tests/module/PlcaBeaconRecovery.test
+release,tests/module/PlcaStatus.test,4890a82f2e21a5864cc28aef6a38f3d18ce22cd027e121826dc8d9b16d56d00f,0,inet native plca,MODE=release tests/run-test tests/module/PlcaStatus.test
+debug,tests/module/PlcaBeaconRecovery.test,b5bba602aa7091e70346c5dcc5a333e97f257e1de3904be637176e350144f752,0,inet native plca,MODE=debug tests/run-test tests/module/PlcaBeaconRecovery.test
+debug,tests/module/PlcaStatus.test,4890a82f2e21a5864cc28aef6a38f3d18ce22cd027e121826dc8d9b16d56d00f,0,inet native plca,MODE=debug tests/run-test tests/module/PlcaStatus.test

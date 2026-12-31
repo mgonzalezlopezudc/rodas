@@ -1,5 +1,8 @@
 # Independent test reviews
 
+**[SOME/IP-TP reached Core](black-box/64/README.md) and [FlexRay TT-D reached Survey](black-box/68/README.md).** The register now has 29 verified and 160 partial assessments across 228 rows.
+[CAN arbitration](black-box/65/README.md) and [PLCA recovery](black-box/66/README.md) have new fixtures. The [ISO-TP replay](black-box/67/README.md) leaves the source-dependent verdicts open.
+
 [Review 63](black-box/63/README.md) checks SOME/IP-TP final segments, UDP matching and complete wheel notifications at two clients.
 
 [Review 62](black-box/62/README.md) checks PLCA coordinator activation and refreshes the CAN and ISO-TP debug evidence.
