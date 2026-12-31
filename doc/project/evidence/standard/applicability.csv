@@ -18,7 +18,10 @@ etsi/asn1-etsi-its-dsrc-v2.3.1,MAPEM/SPATEM/SREM/SSEM,supporting,The TimeMark de
 etsi/asn1-srem-pdu-descriptions-v2.3.1,SREM/SSEM,supporting,Signal request structure for TS 103 301 V2.3.1.
 etsi/asn1-ssem-pdu-descriptions-v2.3.1,SREM/SSEM,supporting,Signal status structure for TS 103 301 V2.3.1.
 etsi/asn1-vam-pdu-descriptions-vdraft-0.0.4-2.2.1,VAM,supporting,TS 103 300-3 V2.4.1 Table A.1 confirms the digest and ASN.1 OID of the file with the historical draft comment. The codec and independent vectors use this schema.
+etsi/en-302571-v2.1.1,ITS-G5,supporting,EN 303 797 V2.1.1 clauses 4.3.3 and 5.1 cite the radio requirements and tests in this edition.
+etsi/tr-103300-1-v2.3.1,VAM,supporting,TS 103 300-3 V2.4.1 clause 5.4.2.4 refers to the VRU station description in clause 4.4.
 etsi/ts-102894-2-v2.1.1,CPM,supporting,TS 103 324 V2.1.1 clause 2.1 reference [3] explicitly selects this CDD edition. Its Table B.1 identifies the exact module used by the CPM vectors.
+etsi/ts-103300-2-v2.3.1,VAM,supporting,TS 103 300-3 V2.4.1 clause 4.1 cites the vulnerable road user profiles in clause 6.1.
 etsi/ts-103836-4-1-v2.1.1,GeoNetworking,supporting,The comparison in wireless.md traces the area dimension ambiguity across editions. V2.2.1 governs the assessment.
 etsi/ts-103899-v2.1.1,GeoNetworking,supporting,The area definitions inform the GeoBroadcast interpretation in wireless.md.
 flexray/protocol-conformance-3.0.1,FlexRay,supporting,The independent frame vectors in vehicle.md use PCTS headers and channel CRCs.
@@ -34,11 +37,18 @@ ieee/802.1asdr-2024,TSN,supporting,Sections 10.3 and 10.7.3.1 update clock role 
 ieee/802.1ba-2021,TSN,supporting,IEEE 802.1DG §7.3 uses §6.6 for the frame accounting assumptions in credit-based shaper latency calculations. The automotive scope selects no separate AVB System profile.
 ieee/802.1cb-2017-cor1-2026,TSN,supporting,"Sections 6.2, 6.7 and 9.1.1.1 inform unmatched handles and tagged IP identification. The dated IEEE 802.1CB-2017 assessment governs, and the corrigendum leaves Clauses 7–8 intact."
 ieee/802.1dc-2024,TSN,supporting,The SR-B discussion in pcs-28.md checks the 802.1DG reference to maximum SDU filtering.
+ieee/802.1q-2014,TSN,supporting,IEEE 802.1CB-2017 refers to the Extended Internal Sublayer Service in clause 6.9 of this edition.
+ieee/802.1q-2018,TSN,supporting,IEEE 802.1AS-2020 uses the priority-tagged frame and traffic class definitions in 3.184 and 3.268 of this edition.
 ieee/802.1q-2022,TSN,supporting,The bridge registration analysis in tsn-29.md uses clause 8.8.4.
+ieee/802.3-2018,TSN,supporting,IEEE 802.1AS-2020 cites this edition for Ethernet timing and multipoint MAC control.
+iso/iec-7498-1-1994,OCB,supporting,The IEEE 802.11-2020 definition of fragmentation cites the definition of segmenting in 5.8.1.9.
 linux/can,CAN,supporting,SocketCAN frame layout for comparison with captured CAN frames.
 linux/can-isotp,ISO-TP,supporting,Socket options for the Linux peer comparison described in isotp.md.
 linux/iso15765-2,ISO-TP,supporting,Linux transport behavior provides a comparison while the ISO edition remains unpinned.
 linux/socketcan-can,CAN,supporting,SocketCAN interface documentation for the raw CAN peer.
+nist/sp-800-56a-r2,OCB,excluded,IEEE 802.11-2020 cites the withdrawn revision in authentication procedures outside the OCB profile.
+nist/sp-800-56a-r3,OCB,excluded,Revision 3 is available for comparison. The historical IEEE 802.11 citations explicitly name Revision 2.
 nxp/tja1081-rev5,FlexRay,excluded,The digital PHY scope in the FlexRay model notes excludes transceiver pin measurements.
 nxp/tja1085-rev2,FlexRay,excluded,The digital PHY scope in the FlexRay model notes excludes coupler electrical qualification.
+opengroup/1003.1-2004-ch08,OCB,supporting,The IEEE 802.11 Time Zone field uses the TZ definition in 8.3. The archive contains only Chapter 8.
 wireshark/packet-socketcan,CAN,supporting,Decoder for comparison with the LINKTYPE_CAN_SOCKETCAN capture format.

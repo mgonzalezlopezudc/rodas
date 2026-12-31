@@ -103,6 +103,25 @@ release applies before choosing between the indexed V2.1.1 and V2.2.1.
 For a FlexRay panel such as Figure 17b, the target opens Figure 17 and
 `raw_text` retains the panel letter.
 
+## Check a disputed citation
+
+IEEE 802.1AS-2020 clause 12.5.1.2 cites 6.3.3.2 of IEEE 802.11-2016.
+Cor 1 replaces that reference with clause 6.4.3.2 of IEEE 802.1AS-2020.
+The similar note in clause 12.5.1.4.5 falls outside this correction.
+Compare the two notes before citing the corrected clause.
+
+```sh
+index=../rodas-standards/processed/ieee
+process-standards refs clause 12.5.1.2 --document ieee8021as-2020 --output "$index"
+process-standards refs clause 12.5.1.4.5 --document ieee8021as-2020 --output "$index"
+```
+
+For reviewed discrepancies, `refs --json` preserves the printed reference
+as unresolved and adds `citation_review`. A verdict of `corrigendum` identifies
+a published correction. Treat `related` passages as reading aids. An `open`
+verdict means the intended destination remains uncertain. These notes
+create no incoming links in `referenced-by`.
+
 ## Choose between repeated IEEE labels
 
 Use `refs` to see which occurrence a reviewed citation identifies. To
