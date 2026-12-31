@@ -5,7 +5,7 @@ const runs = window.INTERSECTION.cases;
 const reference = runs.find(r => r.name === "Unbraked");
 let run, time, start, end, playing = false, previousFrame;
 let visibleEvents = [], currentRow = -1;
-let pendingIntervals, acceptance;
+let pendingIntervals, brakingIntervals, commands, acceptance, playbackStates, hasTrust;
 
 function context(canvas) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -24,11 +24,15 @@ function context(canvas) {
 // that serial is accepted. FirstOnly, for example, ignores later risk changes.
 function classifyRequests() {
     pendingIntervals = [];
+    brakingIntervals = [];
+    commands = [];
+    playbackStates = [];
     acceptance = new Map();
     const withdrawals = new Set();
-    let active = false, withdrawalTime, pending;
+    let brakeStart, withdrawalTime, pending, valid = 0, rejected = 0;
     for (const event of run.events) {
         const [t,key,value] = event;
+        if (key === "serial" || key === "accept") commands.push(event);
         if (key === "risk" && value === 0) withdrawalTime = t;
         if (key === "serial" && t === withdrawalTime) withdrawals.add(value);
         if (key === "accept") {
@@ -40,7 +44,7 @@ function classifyRequests() {
                 }
                 else acceptance.set(event,"Cancellation accepted");
             }
-            else if (!active && pending == null) {
+            else if (brakeStart == null && pending == null) {
                 pending = t;
                 acceptance.set(event,"Brake pending");
             }
@@ -48,10 +52,29 @@ function classifyRequests() {
         if (key === "brake") {
             if (pending != null) pendingIntervals.push([pending,t]);
             pending = null;
-            active = true;
+            brakeStart = t;
         }
-        if (key === "release") active = false;
+        else if (key === "release") {
+            if (brakeStart != null) brakingIntervals.push([brakeStart,t]);
+            brakeStart = null;
+        }
+        else if (key === "trust") value ? valid++ : rejected++;
+        else continue;
+        playbackStates.push([t,brakeStart != null,valid,rejected]);
     }
+    if (brakeStart != null) brakingIntervals.push([brakeStart,run.samples.at(-1)[0]]);
+    hasTrust = valid + rejected > 0;
+}
+
+// A seek includes every event at the selected time, even when moving backwards.
+function lastAtOrBefore(rows, t) {
+    let lo = 0, hi = rows.length;
+    while (lo < hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (rows[mid][0] <= t) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo - 1;
 }
 
 function describe(event) {
@@ -100,7 +123,7 @@ function showEvents() {
 }
 
 function highlight() {
-    const index = visibleEvents.findLastIndex(([t]) => t <= time);
+    const index = lastAtOrBefore(visibleEvents, time);
     if (index === currentRow) return;
     const list = $("events");
     list.children[currentRow]?.removeAttribute("aria-current");
@@ -145,18 +168,10 @@ function trace() {
     c.fillStyle = "#ff947b";
     for (const [from,to] of pendingIntervals)
         c.fillRect(x(from),68,x(to)-x(from),9);
-    let onset;
     c.fillStyle = "#ffc571";
-    for (const [t,key] of run.events) {
-        if (key === "brake") onset = t;
-        if (key === "release" && onset != null) {
-            c.fillRect(x(onset),87,x(t)-x(onset),9);
-            onset = null;
-        }
-    }
-    if (onset != null) c.fillRect(x(onset),87,x(end)-x(onset),9);
-    for (const [t,key] of run.events) {
-        if (key !== "serial" && key !== "accept") continue;
+    for (const [from,to] of brakingIntervals)
+        c.fillRect(x(from),87,x(to)-x(from),9);
+    for (const [t,key] of commands) {
         c.fillStyle = key === "serial" ? "#cbb3ff" : "#6ae7ca";
         c.fillRect(x(t)-1,key === "serial" ? 104 : 123,2,12);
     }
@@ -165,7 +180,7 @@ function trace() {
 }
 
 function interpolate(samples) {
-    const i = Math.max(0,samples.findLastIndex(([t]) => t <= time));
+    const i = Math.max(0,lastAtOrBefore(samples, time));
     const [t, sample, lights] = samples[i];
     const [nextTime, next] = samples[i+1] ?? [t+1,{}];
     const actors = {};
@@ -185,20 +200,14 @@ function draw() {
     const ahead = baseline && actors.car ? baseline[0]-actors.car[0] : 0;
     $("reference").hidden = ahead<.5;
     $("reference").textContent = "Unbraked · " + ahead.toFixed(1) + " m ahead";
-    let braking = false, valid = 0, rejected = 0;
-    for (const [at,key,value] of run.events) {
-        if (at > time) break;
-        if (key === "brake") braking = true;
-        if (key === "release") braking = false;
-        if (key === "trust") value ? valid++ : rejected++;
-    }
+    const [,braking,valid,rejected] = playbackStates[lastAtOrBefore(playbackStates, time)] ?? [0,false,0,0];
     $("time").value = time;
     $("clock").textContent = time.toFixed(3) + " s";
     $("speed").textContent = actors.car ? (actors.car[3]*3.6).toFixed(1) : "—";
     const pending = pendingIntervals.some(([from,to]) => from<=time && time<to);
     $("brake").textContent = braking ? "Braking" : pending ? "Pending" : "";
     $("trust").textContent = valid+rejected ? "Trust checks so far · " + valid + " passed, " + rejected + " failed" :
-        run.events.some(e => e[1] === "trust") ? "No trust checks yet" : "No trust checks recorded";
+        hasTrust ? "No trust checks yet" : "No trust checks recorded";
     const states = [lights?.[3],lights?.[2]].map(lightState);
     $("signals").innerHTML = states.map(([color,name],i) =>
         '<span><i style="background:'+color+'"></i>' + (i ? "Northbound " : "Eastbound ") + name + '</span>').join(" ");

@@ -5,6 +5,7 @@ This is not an XSD validator. The network and each actor's route are supplied
 by the caller because an empty RoadNetwork has no road geometry of its own.
 """
 import argparse
+from collections import Counter
 import json
 import math
 from pathlib import Path
@@ -335,11 +336,12 @@ def load(pathname, network, routes):
     if any(not math.isclose(value * 10, round(value * 10), abs_tol=1e-8)
            for value in [stop, *(event['trigger']['value'] for event in timed)]):
         story.fail('event and stop times must lie on the 0.1 s SUMO step grid')
+    action_counts = Counter(event['actor'] for event in events)
     for event in events:
         if event['action']['type'] == 'trajectory':
             if event['trigger']['type'] != 'time' or event['trigger']['value'] + event['action']['value'][-1][0] > stop:
                 story.fail('trajectory must use a timed trigger and finish by stop')
-            if sum(other['actor'] == event['actor'] for other in events) != 1:
+            if action_counts[event['actor']] != 1:
                 story.fail('trajectory actor cannot have another scripted action')
     keys = [(event['trigger']['value'], event['actor']) for event in timed]
     if len(keys) != len(set(keys)):

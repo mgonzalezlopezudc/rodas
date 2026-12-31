@@ -12,7 +12,19 @@ namespace {
 // extensions are outside this codec's profile and fail closed.
 enum Field { ID = 8192, VELOCITY = 4096, ANGLES = 1024, LENGTH = 32, QUALITY = 8, CLASS = 2 };
 
-void putObject(UperWriter& w, const Object& o)
+constexpr int objectCountBits = 9;
+constexpr size_t longLengthThreshold = 128;
+
+// Use the same field widths as the encoder after it has validated the report.
+struct ObjectBitCounter {
+    size_t size = 0;
+    void bits(uint64_t, int width) { size += width; }
+    void flag(bool) { ++size; }
+    void integer(int64_t, UperRange range) { size += range.width(); }
+};
+
+template<typename Writer>
+void putObject(Writer& w, const Object& o)
 {
     w.bits(ID | (o.speedCms >= 0 ? VELOCITY : 0) | (o.yawDecideg >= 0 ? ANGLES : 0) |
            (o.lengthDm >= 0 ? LENGTH : 0) | (o.quality >= 0 ? QUALITY : 0) |
@@ -115,12 +127,20 @@ Object getObject(UperReader& r)
     return o;
 }
 
+// The open type pads its two counts and object fields to whole octets before
+// adding the length. Its container ID is part of the fixed segment overhead.
+size_t objectPayloadBytes(size_t objectBits)
+{
+    const size_t bytes = (2 * objectCountBits + objectBits + 7) / 8;
+    return bytes + (bytes < longLengthThreshold ? 1 : 2);
+}
+
 void container(UperWriter& w, int id, const Bytes& data)
 {
     w.integer(id, {1, 16});
     if (data.size() >= 16384)
         throw cRuntimeError("CPM container too large");
-    if (data.size() < 128)
+    if (data.size() < longLengthThreshold)
         w.octets(data);
     else {
         w.bits(0x8000 | data.size(), 16);
@@ -170,8 +190,8 @@ Bytes encode(const Report& m)
         container(w, 3, sensor.bytes());
     }
     UperWriter objects;
-    objects.bits(m.totalObjects, 9);
-    objects.bits(m.objects.size(), 9);
+    objects.bits(m.totalObjects, objectCountBits);
+    objects.bits(m.objects.size(), objectCountBits);
     std::set<uint16_t> ids;
     for (const auto& o : m.objects) {
         if (!ids.insert(o.id).second)
@@ -269,21 +289,28 @@ std::vector<Bytes> assemble(const Report& report, size_t budget)
     piece.objects.clear();
     piece.segments = 8; // Fixed-width field. Reserve it before packing.
     std::vector<Report> parts;
-    if (encode(piece).size() > budget || report.objects.empty())
+    const auto emptySize = encode(piece).size();
+    if (emptySize > budget || report.objects.empty())
         throw cRuntimeError("CPM metadata exceeds budget");
+    size_t overhead = emptySize - objectPayloadBytes(0);
+    size_t objectBits = 0;
     for (const auto& o : report.objects) {
-        piece.objects.push_back(o);
-        if (encode(piece).size() > budget) {
-            piece.objects.pop_back();
+        ObjectBitCounter count;
+        putObject(count, o);
+        if (overhead + objectPayloadBytes(objectBits + count.size) > budget) {
             if ((piece.objects.empty() && piece.sensorRadiusDm < 0) || piece.segment == 8)
                 throw cRuntimeError("CPM set exceeds supported budget");
             parts.push_back(piece);
-            piece.objects = {o};
+            piece.objects.clear();
             piece.sensorRadiusDm = -1;
             ++piece.segment;
-            if (encode(piece).size() > budget)
+            overhead = encode(piece).size() - objectPayloadBytes(0);
+            objectBits = 0;
+            if (overhead + objectPayloadBytes(count.size) > budget)
                 throw cRuntimeError("CPM object exceeds budget");
         }
+        piece.objects.push_back(o);
+        objectBits += count.size;
     }
     parts.push_back(piece);
     std::vector<Bytes> result;
@@ -298,11 +325,18 @@ bool ObservationHistory::filter(Report& report, int64_t nowMs)
 {
     if (report.timeMs > nowMs || nowMs - report.timeMs >= 1000)
         return false;
-    for (auto it = latest.begin(); it != latest.end(); )
-        if (nowMs - it->second >= 60000)
-            it = latest.erase(it);
-        else
-            ++it;
+    constexpr int64_t retentionMs = 60000;
+    if (nowMs >= oldestMeasurementMs && nowMs - oldestMeasurementMs >= retentionMs) {
+        oldestMeasurementMs = INT64_MAX;
+        for (auto it = latest.begin(); it != latest.end(); ) {
+            if (nowMs - it->second >= retentionMs)
+                it = latest.erase(it);
+            else {
+                oldestMeasurementMs = std::min(oldestMeasurementMs, it->second);
+                ++it;
+            }
+        }
+    }
     auto stale = [&](const Object& o) {
         auto time = report.timeMs + o.deltaMs;
         if (o.deltaMs == -2048 || o.deltaMs == 2047 || time > nowMs || time < 0)
@@ -311,6 +345,7 @@ bool ObservationHistory::filter(Report& report, int64_t nowMs)
         if (!inserted && it->second >= time)
             return true;
         it->second = time;
+        oldestMeasurementMs = std::min(oldestMeasurementMs, time);
         return false;
     };
     report.objects.erase(std::remove_if(report.objects.begin(), report.objects.end(), stale), report.objects.end());

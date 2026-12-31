@@ -2,6 +2,7 @@
 """Offline analysis of FlexRay application-level latency, deadline misses, goodput, and Age of Information."""
 
 import argparse
+from collections import defaultdict
 import csv
 from decimal import Decimal
 import json
@@ -80,8 +81,8 @@ def _parse_events(events_path, cfg):
     expected_header = ["time", "source", "event", "streamId", "sequence", "channel", "usefulBytes", "rejectionReason"]
     stream_expected_source = {int(s["streamId"]): s["source"] for s in cfg.get("streams", [])}
     seen_gen_source = {}
-    generated = {}  # (stream_id, seq) -> (gen_time, useful_bytes, source)
-    events = []
+    generated = defaultdict(dict)  # stream_id -> sequence -> (generation time, useful bytes)
+    arrivals = defaultdict(list)  # (stream_id, destination) -> arrivals in trace order
     prev_time = None
 
     with Path(events_path).open("r", encoding="utf-8", newline="") as f:
@@ -96,7 +97,7 @@ def _parse_events(events_path, cfg):
         for line_no, row in enumerate(reader, start=2):
             if len(row) != 8:
                 raise ValueError(f"Line {line_no}: expected 8 TSV columns, got {len(row)}")
-            t_str, source, ev, sid_str, seq_str, ch, ub_str, reason = row
+            t_str, source, ev, sid_str, seq_str, ch, ub_str, _ = row
             t = _dec(t_str, f"time@{line_no}")
             if prev_time is not None and t < prev_time:
                 raise ValueError(f"Non-monotonic timestamp {t} < {prev_time} at line {line_no}")
@@ -114,23 +115,20 @@ def _parse_events(events_path, cfg):
                 prev_src = seen_gen_source.setdefault(sid, source)
                 if prev_src != source:
                     raise ValueError(f"Multiple generating hosts for stream {sid}: {prev_src!r} vs {source!r}")
-                if (sid, seq) in generated:
+                if seq in generated[sid]:
                     raise ValueError(f"Duplicate generation record for ({sid}, {seq}) at line {line_no}")
-                generated[(sid, seq)] = (t, ub, source)
+                generated[sid][seq] = (t, ub)
             elif ev in ("received", "accepted"):
                 if sid is None or seq is None:
                     raise ValueError(f"Line {line_no}: {ev} missing streamId or sequence")
-                if (sid, seq) not in generated:
+                if seq not in generated[sid]:
                     raise ValueError(f"Line {line_no}: {ev} references unknown generation ({sid}, {seq})")
-                gen_time = generated[(sid, seq)][0]
+                gen_time = generated[sid][seq][0]
                 if t < gen_time:
                     raise ValueError(f"Line {line_no}: negative latency ({t} < {gen_time}) for ({sid}, {seq})")
-                if ub is None:
-                    ub = generated[(sid, seq)][1]
+                arrivals[sid, source].append((t, ev, seq, ch))
 
-            events.append((t, source, ev, sid, seq, ch, ub, reason))
-
-    return generated, events
+    return generated, arrivals
 
 
 def _latency_summary(samples):
@@ -223,7 +221,7 @@ def _compute_aoi(accepted_events, stream_msgs, T0, T1):
 def analyze_application_run(manifest_path, events_path, experiment_config):
     manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     T0, Tg, T1 = _validate_manifest(manifest, experiment_config)
-    generated, events = _parse_events(events_path, experiment_config)
+    generated, arrivals = _parse_events(events_path, experiment_config)
 
     window_duration = T1 - T0
     results = {}
@@ -234,11 +232,7 @@ def analyze_application_run(manifest_path, events_path, experiment_config):
         if deadline is not None and deadline < Decimal(0):
             raise ValueError(f"Negative deadline for stream {sid}")
 
-        stream_msgs = {
-            seq: (gen_time, ub)
-            for (g_sid, seq), (gen_time, ub, _) in generated.items()
-            if g_sid == sid
-        }
+        stream_msgs = generated.get(sid, {})
 
         for dest in stream.get("destinations", []):
             first_acc = {}
@@ -246,9 +240,7 @@ def analyze_application_run(manifest_path, events_path, experiment_config):
             acc_events_in_trace = []
             warmup_before_t0 = False
 
-            for t, source, ev, e_sid, seq, ch, ub, _ in events:
-                if e_sid != sid or source != dest:
-                    continue
+            for t, ev, seq, ch in arrivals.get((sid, dest), ()):
                 if ev == "accepted":
                     if t <= T1:
                         acc_events_in_trace.append((t, seq))

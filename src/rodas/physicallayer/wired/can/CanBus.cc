@@ -1051,10 +1051,13 @@ void CanBus::resolveArbitration()
             !bits.empty() && wireValidation.errorType == CAN_ERR_NONE && !injectedErrorAffectsSampling;
 
         CanFrameBitstream samplingBitstream;
-        // The wire and transmitter timing are common to all receivers of this frame.
-        CanReceiverTiming previousTiming{};
-        CanSampledReception received;
-        bool canReuseSamples = false;
+        // Ports can alternate between two clock settings. The wire and transmitter
+        // timing are common to this frame, but propagation remains per port.
+        struct SampledClock {
+            CanReceiverTiming timing;
+            CanSampledReception reception;
+        };
+        std::optional<SampledClock> recent, previous;
         std::vector<int> timingFailPorts;
         CanErrorType timingErrType = CAN_ERR_BIT;
         simtime_t timingErrDelay = SimTime(1.0 / txNom.get());
@@ -1103,12 +1106,21 @@ void CanBus::resolveArbitration()
                 }
                 const CanReceiverTiming timing{rxCfg.nominalBitrate, fmt == CAN_XL ? rxCfg.xlDataBitrate : rxCfg.fdDataBitrate,
                         rxCfg.timeQuanta, rxCfg.phaseSeg2, rxCfg.sjw, rxCfg.fdDataSamplePoint};
-                // Observers expect a separate stream of samples for each port.
-                if (observer || !canReuseSamples || !sameReceiverTiming(timing, previousTiming)) {
+                CanSampledReception received;
+                if (!observer && recent && sameReceiverTiming(timing, recent->timing))
+                    received = recent->reception;
+                else if (!observer && previous && sameReceiverTiming(timing, previous->timing)) {
+                    std::swap(recent, previous);
+                    received = recent->reception;
+                }
+                else {
+                    // Observers expect a separate stream of samples for each port.
                     received = CanBitTiming::sampleFrame(*hdr, samplingBitstream, txNom, txData,
                         activeFrame->getNominalSamplePoint(), activeFrame->getFdDataSamplePoint(), timing, observer);
-                    previousTiming = timing;
-                    canReuseSamples = !observer;
+                    if (!observer) {
+                        previous = recent;
+                        recent = SampledClock{timing, received};
+                    }
                 }
                 if (received.validation.recessiveResXl &&
                     (portProtocolExceptionHandling[i] || portRestrictedOperation[i] || !portErrorSignalling[i])) {
