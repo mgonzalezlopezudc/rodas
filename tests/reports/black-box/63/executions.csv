@@ -1,0 +1,33 @@
+mode,fixture,sha256,exit,groups,command
+release,tests/unit/SomeIpMessageTypes_1.test,eecaadcfc0b8471dba343e09d3afbeb81d169622308bcc5816e967a4b5c0cf9e,0,inet native codec wheel,MODE=release tests/run-test tests/unit/SomeIpMessageTypes_1.test
+release,tests/unit/SomeIpReassembly_1.test,899adeac607efe782a2ce201ab76bfc06f91fa70b85e7d3588bf540369093420,0,inet native codec wheel,MODE=release tests/run-test tests/unit/SomeIpReassembly_1.test
+release,tests/unit/SomeIpTpBoundary_1.test,f89007185fcf0579fb24a278a5874d0d900b3262e3a2af12fa4a3e980908f835,0,inet native codec wheel,MODE=release tests/run-test tests/unit/SomeIpTpBoundary_1.test
+release,tests/unit/SomeIpTpIsolation_1.test,48033af970276cf84b89bfd5cdfab22a17df14262db20facd644f4f35969b785,0,inet native codec wheel,MODE=release tests/run-test tests/unit/SomeIpTpIsolation_1.test
+release,tests/unit/SomeIpTpPartition_1.test,93e7281a0037b381198a35525c2390cdde3f57991d2b9dc2ef6cf7f711db5904,0,inet native codec wheel,MODE=release tests/run-test tests/unit/SomeIpTpPartition_1.test
+release,tests/unit/SomeIpTpReceiveLimits_1.test,c7dda9cb35b9aa6d73d7267053c88dc2a4b2ae6cee4579f1b5523aefc9863d14,0,inet native codec wheel,MODE=release tests/run-test tests/unit/SomeIpTpReceiveLimits_1.test
+release,tests/unit/SomeIpTpReturnCode_1.test,dc01f934974855dd1f89f9a2cb9f3f757599d1791f71ffe36461eeac8d6c519c,0,inet native codec wheel,MODE=release tests/run-test tests/unit/SomeIpTpReturnCode_1.test
+release,tests/unit/SomeIpTpReverse_1.test,9946c9bb484d1ba76517a28dc8c8fd2e93d9b2eb00ec499d445ef5b27b0e0c3e,0,inet native codec wheel,MODE=release tests/run-test tests/unit/SomeIpTpReverse_1.test
+release,tests/unit/SomeIpTpSession_1.test,e9b34e5ec69a08996ec1a4ea509701e180cef7e4975c512a568926a5cf132c6e,0,inet native codec wheel,MODE=release tests/run-test tests/unit/SomeIpTpSession_1.test
+release,tests/unit/SomeIpTransport_1.test,b32622e546236c58830b1c053df7438261cba80f7f7b45a718d892b6b85d1f9e,0,inet native codec wheel,MODE=release tests/run-test tests/unit/SomeIpTransport_1.test
+release,tests/protocol/someip/SomeIpDiscovery.test,3a2b3da3087d95c9220343bbdc4ad08f77ee89064d897bd3ca6c37a47dd87f11,0,inet native codec wheel,MODE=release tests/run-test tests/protocol/someip/SomeIpDiscovery.test
+release,tests/protocol/someip/SomeIpProvider.test,c7a4c50067cd9068f91d00cffe9cfcef0fd6c647f3759e4c8cd708bd7f8253f3,0,inet native codec wheel,MODE=release tests/run-test tests/protocol/someip/SomeIpProvider.test
+release,tests/module/SomeIpTpUdp.test,dc405c54aea38108344d81266ca10502041b651db9a0fd8dab729e7b76b4f5bb,0,inet native codec wheel,MODE=release tests/run-test tests/module/SomeIpTpUdp.test
+release,tests/misc/someip/check_boundaries.py,ece261938a1d84118e10e069fdf9a210386e42346c171d74a864d11d66e669b4,0,inet launcher codec wheel vectors,python3 tests/misc/someip/check_boundaries.py --mode release
+release,tests/misc/someip/check_policy.py,da768697cffb0916d0720932f71bc90f314d3126896cb8b2823c2344c187277d,0,inet launcher codec wheel,python3 tests/misc/someip/check_policy.py --mode release
+release,tests/misc/someip/check_tp.py,0af67276d33ebc7e2d7f12d394c1e8dd6689cd2ce5c84d26651193ed44f4ef8f,0,inet launcher codec wheel,python3 tests/misc/someip/check_tp.py --mode release
+debug,tests/unit/SomeIpMessageTypes_1.test,eecaadcfc0b8471dba343e09d3afbeb81d169622308bcc5816e967a4b5c0cf9e,0,inet native codec wheel,MODE=debug tests/run-test tests/unit/SomeIpMessageTypes_1.test
+debug,tests/unit/SomeIpReassembly_1.test,899adeac607efe782a2ce201ab76bfc06f91fa70b85e7d3588bf540369093420,0,inet native codec wheel,MODE=debug tests/run-test tests/unit/SomeIpReassembly_1.test
+debug,tests/unit/SomeIpTpBoundary_1.test,f89007185fcf0579fb24a278a5874d0d900b3262e3a2af12fa4a3e980908f835,0,inet native codec wheel,MODE=debug tests/run-test tests/unit/SomeIpTpBoundary_1.test
+debug,tests/unit/SomeIpTpIsolation_1.test,48033af970276cf84b89bfd5cdfab22a17df14262db20facd644f4f35969b785,0,inet native codec wheel,MODE=debug tests/run-test tests/unit/SomeIpTpIsolation_1.test
+debug,tests/unit/SomeIpTpPartition_1.test,93e7281a0037b381198a35525c2390cdde3f57991d2b9dc2ef6cf7f711db5904,0,inet native codec wheel,MODE=debug tests/run-test tests/unit/SomeIpTpPartition_1.test
+debug,tests/unit/SomeIpTpReceiveLimits_1.test,c7dda9cb35b9aa6d73d7267053c88dc2a4b2ae6cee4579f1b5523aefc9863d14,0,inet native codec wheel,MODE=debug tests/run-test tests/unit/SomeIpTpReceiveLimits_1.test
+debug,tests/unit/SomeIpTpReturnCode_1.test,dc01f934974855dd1f89f9a2cb9f3f757599d1791f71ffe36461eeac8d6c519c,0,inet native codec wheel,MODE=debug tests/run-test tests/unit/SomeIpTpReturnCode_1.test
+debug,tests/unit/SomeIpTpReverse_1.test,9946c9bb484d1ba76517a28dc8c8fd2e93d9b2eb00ec499d445ef5b27b0e0c3e,0,inet native codec wheel,MODE=debug tests/run-test tests/unit/SomeIpTpReverse_1.test
+debug,tests/unit/SomeIpTpSession_1.test,e9b34e5ec69a08996ec1a4ea509701e180cef7e4975c512a568926a5cf132c6e,0,inet native codec wheel,MODE=debug tests/run-test tests/unit/SomeIpTpSession_1.test
+debug,tests/unit/SomeIpTransport_1.test,b32622e546236c58830b1c053df7438261cba80f7f7b45a718d892b6b85d1f9e,0,inet native codec wheel,MODE=debug tests/run-test tests/unit/SomeIpTransport_1.test
+debug,tests/protocol/someip/SomeIpDiscovery.test,3a2b3da3087d95c9220343bbdc4ad08f77ee89064d897bd3ca6c37a47dd87f11,0,inet native codec wheel,MODE=debug tests/run-test tests/protocol/someip/SomeIpDiscovery.test
+debug,tests/protocol/someip/SomeIpProvider.test,c7a4c50067cd9068f91d00cffe9cfcef0fd6c647f3759e4c8cd708bd7f8253f3,0,inet native codec wheel,MODE=debug tests/run-test tests/protocol/someip/SomeIpProvider.test
+debug,tests/module/SomeIpTpUdp.test,dc405c54aea38108344d81266ca10502041b651db9a0fd8dab729e7b76b4f5bb,0,inet native codec wheel,MODE=debug tests/run-test tests/module/SomeIpTpUdp.test
+debug,tests/misc/someip/check_boundaries.py,ece261938a1d84118e10e069fdf9a210386e42346c171d74a864d11d66e669b4,0,inet launcher codec wheel vectors,python3 tests/misc/someip/check_boundaries.py --mode debug
+debug,tests/misc/someip/check_policy.py,da768697cffb0916d0720932f71bc90f314d3126896cb8b2823c2344c187277d,0,inet launcher codec wheel,python3 tests/misc/someip/check_policy.py --mode debug
+debug,tests/misc/someip/check_tp.py,0af67276d33ebc7e2d7f12d394c1e8dd6689cd2ce5c84d26651193ed44f4ef8f,0,inet launcher codec wheel,python3 tests/misc/someip/check_tp.py --mode debug

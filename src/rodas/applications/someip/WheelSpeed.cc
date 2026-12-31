@@ -325,8 +325,20 @@ class WheelSpeed : public automotive::TcpEndpoint, public UdpSocket::ICallback
                      simTime() < available && (par("multicast") ? dst == group : !dst.isMulticast())) {
                 if (transport == "tp") {
                     auto complete = assembler.accept(src.toIpv4().getInt(), port, Frame::decode(bytes), simTime().inUnit(SIMTIME_MS));
-                    if (complete)
-                        receiveFrame(complete->encode());
+                    if (complete) {
+                        auto restored = complete->encode();
+                        if (par("traceTpHandoff")) {
+                            static constexpr char hex[] = "0123456789abcdef";
+                            std::string text;
+                            text.reserve(2 * restored.size());
+                            for (auto byte : restored) {
+                                text += hex[byte >> 4];
+                                text += hex[byte & 15];
+                            }
+                            EV_INFO << "TP handoff " << getFullPath() << " " << text << endl;
+                        }
+                        receiveFrame(restored);
+                    }
                 }
                 else
                     receiveFrame(bytes);

@@ -1,0 +1,19 @@
+mode,fixture,sha256,exit,groups,command
+debug,tests/module/PlcaStatus.test,4890a82f2e21a5864cc28aef6a38f3d18ce22cd027e121826dc8d9b16d56d00f,0,inet native plca,MODE=debug tests/run-test tests/module/PlcaStatus.test
+release,examples/automotive/edge/check.py,4c840c220916b632e9ce829d947506b17fc0059bb7e4d7585b9a227365561e94,0,inet launcher plca can,python3 examples/automotive/edge/check.py
+release,tests/misc/automotive/check_ethernet28.py,fae7d5e0859927a7e3461ed50add9e0bb7ea538bdfb7e6a4d3d553fa83608cfc,0,inet launcher clock tsn plca helper,python3 tests/misc/automotive/check_ethernet28.py
+release,tests/module/PlcaStatus.test,4890a82f2e21a5864cc28aef6a38f3d18ce22cd027e121826dc8d9b16d56d00f,0,inet native plca,MODE=release tests/run-test tests/module/PlcaStatus.test
+debug,tests/module/CanLatestValueQueue_1.test,858cbd5b3ab192fc93e9946d8258ac5040ef206c1aaf0ddebf228f7ab92bb775,0,inet native can,MODE=debug tests/run-test tests/module/CanLatestValueQueue_1.test
+debug,tests/module/CanReceiverClockGroups_1.test,6aaf92b01585712b6f4152c73e0297b205ff2154eaba0c05d82709a5f00c0a7a,0,inet native can,MODE=debug tests/run-test tests/module/CanReceiverClockGroups_1.test
+debug,tests/protocol/can/Iso11898AcceptanceFilter.test,e86ab8629d0ff2c6d7050aba35bab41315b383b4aff0ad2a9d9856e5f50eac06,0,inet native can,MODE=debug tests/run-test tests/protocol/can/Iso11898AcceptanceFilter.test
+debug,tests/protocol/can/Iso11898DlcService.test,31684cfb4a5a706d57d25798f070c978fc9b641d99d2a834db18fe427273a347,0,inet native can,MODE=debug tests/run-test tests/protocol/can/Iso11898DlcService.test
+debug,tests/protocol/can/Iso11898FaultInjection.test,7f1d22d176cf99646f1c278073c631f546534b6f85734d0c9ee553d68d24b763,0,inet native can,MODE=debug tests/run-test tests/protocol/can/Iso11898FaultInjection.test
+debug,tests/protocol/can/Iso11898FdAckTiming.test,fb7dba16217513aa4b6536a3adefa5f2ee579748a7810818a5a74f09544c33f8,0,inet native can,MODE=debug tests/run-test tests/protocol/can/Iso11898FdAckTiming.test
+debug,tests/protocol/isotp/CanTpMixedPadding.test,b87338a9a0b4ce34d0d461583acd66f9a75e8fbde804da18d00da23a01e605e4,0,inet native can isotp,MODE=debug tests/run-test tests/protocol/isotp/CanTpMixedPadding.test
+debug,tests/protocol/isotp/ExtendedFlowStatus.test,263f5e3ebb8620ec734b967f7a8c04e54ad7305900ff341cf773dab1eb4a3b82,0,inet native can isotp,MODE=debug tests/run-test tests/protocol/isotp/ExtendedFlowStatus.test
+debug,tests/protocol/isotp/Iso15765ExtendedReply.test,8f7d17194f897565bd7aee6a1bcc36a3e1439743301f40fc415b2f0359e0ba82,0,inet native can isotp,MODE=debug tests/run-test tests/protocol/isotp/Iso15765ExtendedReply.test
+debug,tests/protocol/isotp/Iso15765FlowControlAndTimers.test,c5ed067def251ec2fe864d39ced56d24db807a27c84fa2e1eaa5b85ebee5f381,0,inet native can isotp,MODE=debug tests/run-test tests/protocol/isotp/Iso15765FlowControlAndTimers.test
+debug,tests/protocol/isotp/Iso15765SingleAndMultiFrame.test,3e7ed3497a79e9b405fedbdb5077399d81b617acda0faef13e68550877457c91,0,inet native can isotp,MODE=debug tests/run-test tests/protocol/isotp/Iso15765SingleAndMultiFrame.test
+debug,tests/protocol/isotp/IsoTpLinkLengths.test,701b385dfc2bd0202ab147339a1af06f5d341db170f61106787d84e4338d471f,0,inet native can isotp,MODE=debug tests/run-test tests/protocol/isotp/IsoTpLinkLengths.test
+debug,tests/unit/CanBitTiming_1.test,b6d0154050422a4599c1bc9a06cc313612ceb4ee6eec3d6b7db9792e728b24c4,0,inet native can,MODE=debug tests/run-test tests/unit/CanBitTiming_1.test
+debug,tests/unit/CanFrameVectors_1.test,42c40209c83879d22567bd6713de39f7c109c6ec4470e280aeb78a4bae30eb6e,0,inet native can,MODE=debug tests/run-test tests/unit/CanFrameVectors_1.test

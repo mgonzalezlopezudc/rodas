@@ -1,5 +1,11 @@
 # RODAS standards assessment
 
+**[Review 63](../black-box/63/README.md) verifies six more SOME/IP-TP conditions.** The register now has 26 verified and 163 partial assessments.
+
+The [SOME/IP-TP Core audit](someip-core.md) identifies the mandatory UDP and receiver checks still needed beyond Survey.
+
+[Review 62](../black-box/62/README.md) adds direct evidence for PLCA coordinator status. The assessment remains partial because live PHY control and management access are still open.
+
 **[Review 60](../black-box/60/README.md) brings the total to 20 verified
 and 169 partial assessments.** Nine of the 46 partial assessments with
 pinned sources and only regression evidence gained direct support.

@@ -1,0 +1,75 @@
+%description:
+SOME/IP-TP response data at the UDP and reassembled payload limits
+
+%includes:
+#include "rodas/applications/someip/SomeIpTransport.h"
+#include <algorithm>
+
+%activity:
+using namespace inet::someip;
+auto require = [](bool ok, const char *label, size_t size) {
+    if (!ok)
+        throw cRuntimeError("TP %s at %zu bytes", label, size);
+};
+// Build the wire input independently of Frame::segment and Frame::encode.
+auto original = [](size_t size) {
+    Bytes bytes{0x12, 0x34, 0x32, 0x10, 0, 0, 0, 0, 0, 7, 0, 11, 1, 1, 0x80, 0};
+    for (int i = 0; i < 4; ++i)
+        bytes[7 - i] = uint8_t((size + 8) >> (8 * i));
+    for (size_t i = 0; i < size; ++i)
+        bytes.push_back(uint8_t(i ^ (i >> 8)));
+    return bytes;
+};
+auto datagram = [](const Bytes& bytes, size_t offset, size_t length, bool more) {
+    Bytes data(bytes.begin(), bytes.begin() + 16);
+    data[4] = data[5] = 0;
+    data[6] = uint8_t((length + 12) >> 8);
+    data[7] = uint8_t(length + 12);
+    data[14] = 0xa0;
+    uint32_t word = offset | (more ? 1 : 0);
+    for (int i = 3; i >= 0; --i)
+        data.push_back(uint8_t(word >> (8 * i)));
+    data.insert(data.end(), bytes.begin() + 16 + offset, bytes.begin() + 16 + offset + length);
+    return data;
+};
+auto receive = [&](const Bytes& bytes, size_t span, size_t lastOffset, size_t capacity, bool deliver) {
+    size_t size = bytes.size() - 16;
+    for (bool reverse : {false, true}) {
+        Assembler receiver(0x1234, 0x3210, 0x80, {capacity, 1, false});
+        for (size_t step = 0; step <= lastOffset; step += span) {
+            size_t offset = reverse ? lastOffset - step : step;
+            bool more = offset < lastOffset;
+            auto wire = datagram(bytes, offset, more ? span : size - offset, more);
+            auto result = receiver.accept(1, 30502, Frame::decode(wire), step / span);
+            require(bool(result) == (deliver && step == lastOffset), "completion", size);
+            if (result)
+                require(result->encode() == bytes, "restored bytes", size);
+        }
+    }
+};
+for (size_t tail = 1391; tail <= 1397; ++tail)
+    receive(original(1392 + tail), 1392, 1392, 4096, tail <= 1396);
+for (size_t size : {47, 48, 49})
+    receive(original(size), 16, 32, 48, size <= 48);
+for (size_t size : {65527, 65528, 65529})
+    receive(original(size), 1392, 65424, 65528, size <= 65528);
+
+// Compare every serialized piece, including the final one, in emission order.
+for (size_t size : {1391, 1392, 1393, 1399, 1400, 1401, 2783, 2784, 2785, 65527, 65528}) {
+    auto bytes = original(size);
+    auto pieces = Frame::decode(bytes).segment();
+    require(pieces.size() == (size + 1391) / 1392, "piece count", size);
+    for (size_t offset = 0; offset < size; offset += 1392) {
+        size_t length = std::min<size_t>(1392, size - offset);
+        auto expected = datagram(bytes, offset, length, offset + length < size);
+        require(pieces.at(offset / 1392).encode() == expected, "piece bytes", size);
+    }
+}
+Frame large{0x1234, 0x3210, 7, 11, 0x80, 0, Bytes(65529)};
+bool rejected = false;
+try { large.segment(); } catch (const std::invalid_argument&) { rejected = true; }
+require(rejected, "oversize original", 65529);
+EV << "Verified TP response receive and transmit limits\n";
+
+%contains: stdout
+Verified TP response receive and transmit limits

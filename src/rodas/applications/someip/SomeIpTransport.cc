@@ -177,7 +177,9 @@ std::optional<Frame> Assembler::accept(uint32_t address, uint16_t port, Frame f,
             buffers.erase(it);
         return {};
     };
-    if (f.payload.size() <= 4 || f.payload.size() > 1396)
+    // R22-11 00729-00730: the four-byte TP word shares the 1400-byte UDP
+    // payload budget. Only continuing data must end on a 16-byte boundary.
+    if (f.payload.size() <= 4 || f.payload.size() > 1400)
         return malformed();
     auto header = read(f.payload, 0, 4);
     size_t pos = header & ~15u, length = f.payload.size() - 4;

@@ -27,6 +27,14 @@ class StatusStimulus : public cSimpleModule, public cListener
         input(15000, EthernetPlca::CS_RESYNC);
         input(27010, EthernetPlca::CS_SYNCING);
         input(28000, EthernetPlca::CS_DISABLE);
+
+        // A coordinator becomes active before the beacon ends.
+        input(29000, EthernetPlca::CS_RECOVER);
+        input(29100, EthernetPlca::CS_SEND_BEACON);
+        input(29102, EthernetPlca::CS_SYNCING);
+        input(30000, EthernetPlca::CS_RECOVER);
+        input(43008, EthernetPlca::CS_SEND_BEACON);
+        input(43010, EthernetPlca::CS_SYNCING);
     }
 
     void handleMessage(cMessage *msg) override
@@ -45,7 +53,8 @@ class StatusStimulus : public cSimpleModule, public cListener
         using Samples = std::vector<std::pair<simtime_t, bool>>;
         Samples expected = {{SIMTIME_ZERO, false}, {SimTime(100, SIMTIME_US), true},
             {SimTime(27009, SIMTIME_US), false}, {SimTime(27010, SIMTIME_US), true},
-            {SimTime(28000, SIMTIME_US), false}};
+            {SimTime(28000, SIMTIME_US), false},
+            {SimTime(29100, SIMTIME_US), true}};
         if (enabled != expected || disabled != Samples{{SIMTIME_ZERO, false}})
             throw cRuntimeError("Unexpected PLCA status sequence");
         EV << "PLCA status transitions verified\n";
@@ -73,7 +82,7 @@ network StatusNetwork
 %inifile: omnetpp.ini
 [General]
 network = StatusNetwork
-sim-time-limit = 30ms
+sim-time-limit = 45ms
 
 %contains: stdout
 PLCA status transitions verified

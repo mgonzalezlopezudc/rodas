@@ -46,7 +46,8 @@ class PlcaStatus : public SimpleModule, public cListener
         // A silent line need not cause a RESYNC transition in INET.
         if (par("watchReceivedBeacons").boolValue() && state != EthernetPlca::CS_DISABLE)
             return;
-        if (state == EthernetPlca::CS_SYNCING) {
+        // IEEE 802.3cg Figure 148-3 sets plca_active at the start of a coordinator beacon.
+        if (state == EthernetPlca::CS_SEND_BEACON || state == EthernetPlca::CS_SYNCING) {
             cancelEvent(expiry);
             update(true);
         }

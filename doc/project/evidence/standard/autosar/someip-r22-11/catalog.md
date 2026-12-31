@@ -21,6 +21,11 @@ rows only. Numbers below omit the PRS_SOMEIP_ prefix.
 | 00747, 00749 | Both monotone directions are required. A detected gap cancels the current assembly. Arbitrary permutations have no equivalent acceptance requirement. |
 | 00752–00754 | Later overlapping bytes replace earlier values by default. Cancellation on changed bytes is an option that can be disabled. Detect obvious malformed inputs and handle them safely. The example of a bad nonfinal length does not prescribe one recovery policy for every malformed input. |
 
+For the UDP payload limit on p. 26, count the four-byte TP word inside
+the 1,400-byte budget. A final span can carry 1,396 data bytes because
+00729 requires alignment only when another segment follows. See the
+[receiver boundary checks](../../../../../../tests/reports/black-box/63/README.md).
+
 The archive check in [the matrix generator](../../../../../../_scripts/conformance-matrix.py)
 verifies the section digest and set of identifiers. That check cannot
 validate the interpretations above. Compare each role with its

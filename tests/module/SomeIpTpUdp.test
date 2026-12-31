@@ -1,0 +1,174 @@
+%description:
+SOME/IP-TP response codec over UDP and receiver matching at the configured interface
+
+%file: TpPeer.cc
+#include "inet/common/packet/Packet.h"
+#include "inet/common/packet/chunk/BytesChunk.h"
+#include "inet/networklayer/common/L3AddressResolver.h"
+#include "inet/networklayer/common/L3AddressTag_m.h"
+#include "inet/transportlayer/common/L4PortTag_m.h"
+#include "inet/transportlayer/contract/udp/UdpSocket.h"
+#include "rodas/applications/someip/SomeIpTransport.h"
+
+namespace inet::someip {
+
+class TpPeer : public cSimpleModule
+{
+    struct Expected { Bytes wire, completed; };
+    std::vector<Expected> expected;
+    size_t received = 0;
+    UdpSocket socket;
+    Assembler receiver{0x1234, 0x3210, 0x80};
+
+    void offer(Bytes bytes)
+    {
+        socket.sendTo(new Packet("response", makeShared<BytesChunk>(bytes)),
+                      L3AddressResolver().resolve("sink"), 30502);
+    }
+
+    // Receiver expectations use literal headers and explicit span positions.
+    void prepare(bool sender)
+    {
+        uint8_t session = 0;
+        for (size_t size : {1391, 1392, 1393, 1399, 1400, 1401, 2783, 2784, 2785}) {
+            ++session;
+            Bytes data(size);
+            for (size_t i = 0; i < size; ++i)
+                data[i] = uint8_t((i >> 8) ^ i ^ session);
+            if (sender) {
+                Frame response{0x1234, 0x3210, 7, session, 0x80, 0, data};
+                for (auto& piece : response.segment())
+                    offer(piece.encode());
+                continue;
+            }
+            Bytes original{0x12,0x34,0x32,0x10,0,0,uint8_t((size+8)>>8),uint8_t(size+8),
+                           0,7,0,session,1,1,0x80,0};
+            original.insert(original.end(), data.begin(), data.end());
+            for (size_t offset : {0, 1392, 2784}) {
+                if (offset >= size)
+                    break;
+                size_t length = std::min<size_t>(1392, size - offset);
+                bool more = offset + length < size;
+                Bytes wire{0x12,0x34,0x32,0x10,0,0,uint8_t((length+12)>>8),uint8_t(length+12),
+                           0,7,0,session,1,1,0xa0,0,0,0,uint8_t(offset>>8),uint8_t(offset + more)};
+                wire.insert(wire.end(), data.begin()+offset, data.begin()+offset+length);
+                expected.push_back({wire, more ? Bytes{} : original});
+            }
+        }
+        // A foreign prefix could complete the pending tail if a key field were ignored.
+        for (int field : {0, 3, 12, 13, 14}) {
+            ++session;
+            Bytes tail{0x12,0x34,0x32,0x10,0,0,0,13,0,7,0,session,1,1,0xa0,0,0,0,0,16,0xbb};
+            Bytes prefix{0x12,0x34,0x32,0x10,0,0,0,28,0,7,0,session,1,1,0xa0,0,0,0,0,1};
+            prefix.insert(prefix.end(), 16, 0xaa);
+            auto foreign = prefix;
+            foreign[field] ^= field == 14 ? 0x80 : 1; // TP_REQUEST also permits E_OK.
+            Bytes restored{0x12,0x34,0x32,0x10,0,0,0,25,0,7,0,session,1,1,0x80,0};
+            restored.insert(restored.end(), 16, 0xaa);
+            restored.push_back(0xbb);
+            if (sender) {
+                offer(tail);
+                offer(foreign);
+                offer(prefix);
+            }
+            else {
+                expected.push_back({tail, {}});
+                expected.push_back({foreign, {}});
+                expected.push_back({prefix, restored});
+            }
+        }
+    }
+
+    void initialize() override
+    {
+        scheduleAt(SimTime(1, SIMTIME_MS), new cMessage("bind"));
+    }
+
+    void handleMessage(cMessage *msg) override
+    {
+        if (msg->isSelfMessage()) {
+            if (msg->isName("bind")) {
+                socket.setOutputGate(gate("socketOut"));
+                socket.bind(30502);
+                if (getParentModule()->isName("source"))
+                    scheduleAt(SimTime(5, SIMTIME_MS), new cMessage("send"));
+                else
+                    prepare(false);
+            }
+            else
+                prepare(true);
+            delete msg;
+            return;
+        }
+        std::unique_ptr<Packet> packet(check_and_cast<Packet *>(msg));
+        auto bytes = packet->peekDataAsBytes()->getBytes();
+        auto src = packet->getTag<L3AddressInd>()->getSrcAddress();
+        auto port = packet->getTag<L4PortInd>()->getSrcPort();
+        if (src != L3AddressResolver().resolve("source") || port != 30502 ||
+            received >= expected.size() || bytes != expected[received].wire)
+            throw cRuntimeError("Unexpected UDP input %zu", received);
+        std::optional<Frame> frame;
+        try {
+            frame = Frame::decode(bytes);
+        }
+        catch (const std::invalid_argument&) {
+            if (bytes[12] == 1 && bytes[13] == 1)
+                throw;
+        }
+        std::optional<Frame> result;
+        if (frame)
+            result = receiver.accept(src.toIpv4().getInt(), port, *frame, simTime().inUnit(SIMTIME_MS));
+        if ((result ? result->encode() : Bytes{}) != expected[received].completed)
+            throw cRuntimeError("Unexpected reassembly at UDP input %zu", received);
+        ++received;
+    }
+
+    void finish() override
+    {
+        if (getParentModule()->isName("sink")) {
+            if (received != expected.size() || received != 32)
+                throw cRuntimeError("Received %zu UDP inputs", received);
+            EV << "Verified all 32 UDP inputs and response completions\n";
+        }
+    }
+};
+Define_Module(TpPeer);
+
+} // namespace inet::someip
+
+%file: test.ned
+import inet.applications.contract.IApp;
+import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
+import inet.node.ethernet.Eth100M;
+import inet.node.inet.StandardHost;
+
+simple TpPeer like IApp
+{
+    parameters:
+        @class(::inet::someip::TpPeer);
+    gates:
+        input socketIn @labels(UdpCommand/up);
+        output socketOut @labels(UdpCommand/down);
+}
+
+network TpNetwork
+{
+    submodules:
+        configurator: Ipv4NetworkConfigurator;
+        source: StandardHost;
+        sink: StandardHost;
+    connections:
+        source.ethg++ <--> Eth100M <--> sink.ethg++;
+}
+
+%inifile: omnetpp.ini
+[General]
+network = TpNetwork
+sim-time-limit = 20ms
+**.ipv4.arp.typename = "GlobalArp"
+*.source.numApps = 1
+*.sink.numApps = 1
+**.app[0].typename = "TpPeer"
+
+%contains: stdout
+Verified all 32 UDP inputs and response completions

@@ -1,5 +1,9 @@
 # Independent test reviews
 
+[Review 63](black-box/63/README.md) checks SOME/IP-TP final segments, UDP matching and complete wheel notifications at two clients.
+
+[Review 62](black-box/62/README.md) checks PLCA coordinator activation and refreshes the CAN and ISO-TP debug evidence.
+
 [Review 61](black-box/61/README.md) covers six new regression files for
 PC5 and emergency replay, braking analysis, CAN and the SUMO backends.
 

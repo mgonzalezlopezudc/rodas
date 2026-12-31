@@ -16,6 +16,8 @@ simple WheelSpeed extends SimpleModule like IApp
         bool tpSegmentationEnabled = default(true);
         // Receiver policy for protected telemetry, including the E2E header.
         int tpMaxPayloadBytes = default(65528);
+        // Log restored SOME/IP bytes before application and E2E validation.
+        bool traceTpHandoff = default(false);
         bool tpCancelOnConflict = default(false);
         string actuator = default("");
         bool multicast = default(false);
